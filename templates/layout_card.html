@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylecard.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <div class="top-header">
+        {% block header %}{% endblock %}
+    </div>
+
+    <div class="content-wrapper has-bottom-bar">
+        {% block content %}{% endblock %}
+    </div>
+
+    <nav class="bottom-bar" aria-label="Navegación inferior">
+        <a href="{{ url_for('index') }}" class="bottom-item{% if request.endpoint == 'index' %} active{% endif %}">
+            <img src="{{ url_for('static', filename='media/home-blue.svg' if request.endpoint == 'index' else 'media/home-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
+            <span>Inicio</span>
+        </a>
+        <a href="{{ url_for('Ajustes') }}" class="bottom-item{% if request.endpoint == 'Ajustes' %} active{% endif %}">
+            <img src="{{ url_for('static', filename='media/settings-blue.svg' if request.endpoint == 'Ajustes' else 'media/settings-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
+            <span>Ajustes</span>
+        </a>
+    </nav>
+    <script src="{{ url_for('static', filename='back-nav.js') }}" defer></script>
+</body>
+</html>

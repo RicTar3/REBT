@@ -1,0 +1,1055 @@
+﻿{% extends "layout_card.html" %} {% block title %}ITC-BT-10{% endblock %} {%
+block header %}
+<div class="card-header">
+  <h1>Previsión de cargas</h1>
+  <a href="{{ url_for('index') }}" class="btn-volver"> &larr; Volver </a>
+</div>
+{% endblock %} {% block content %}
+
+<main class="vertical-slider">
+  <!-- CARD 0 · CÁLCULO VIVIENDAS -->
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <!--   CARD 0  -->
+        <div class="content-card">
+          <div class="card-inner">
+            <!-- Titulo card y button -->
+            <div class="title-row">
+              <h2>Viviendas (P<sub>VIV</sub>)</h2>
+            </div>
+            <p class="note-text"><strong
+                >Desliza a la derecha para ver tabla de coeficientes</strong></p>
+            
+
+            <!-- FORMULA -->
+            <div class="formula-card">
+              <div class="formula-label">Fórmula:</div>
+
+              <div class="formula-main">
+                <span
+                  ><strong>P<sub>VIV</sub></strong> =</span
+                >
+                <span class="paren">(</span>
+
+                <div class="fraction">
+                  <div class="numerator">
+                    <strong>N<sub>b</sub></strong> · Potencia IGA +
+                    <strong>N<sub>e</sub></strong> · Potencia IGA
+                  </div>
+                  <div class="denominator">
+                    <strong>N<sub>b</sub></strong> +
+                    <strong>N<sub>e</sub></strong>
+                  </div>
+                </div>
+
+                <span class="paren">)</span>
+                <span>
+                  <strong> &sdot; </strong>&thinsp;<strong
+                    >k<sub>s</sub></strong
+                  ></span
+                >
+              </div>
+            </div>
+            
+
+            
+            
+            <div class="section">
+              <div class="section-title">Tu c&aacute;lculo:</div>
+            <p class="note-text">
+                          Introduce el número de viviendas con electrificación básica
+                          (N<sub>b</sub>) y elevada (N<sub>e</sub>), selecciona la potencia
+                          del IGA correspondiente y el coeficiente de
+                          simultaneidad (k<sub>s</sub>). Si necesitas otro grupo, pulsa +.
+                          <br />
+                        </p>
+              <div class="formula pv-formula">
+                <span class="symbol">P<sub>viv</sub> =</span>
+                <span class="paren">(</span>
+
+                <div class="fraction">
+                  <div class="numerator pv-numerator">
+                    <div id="pvBasicList" class="pv-list">
+                      <span class="pv-term">
+                        <span class="editable pv-count">0</span><strong> &middot; </strong>
+                        <select class="pv-power" data-tipo="basica">
+                          <option value="5750">5.750</option>
+                          <option value="7360">7.360</option>
+                        </select>
+                        <button type="button" class="pv-add-btn" data-tipo="basica" title="A&ntilde;adir grupo b&aacute;sico">+</button>
+                      </span>
+                    </div>
+                    <strong class="pv-mid-plus"> + </strong>
+                    <div id="pvElevatedList" class="pv-list">
+                      <span class="pv-term">
+                        <span class="editable pv-count">0</span><strong> &middot; </strong>
+                        <select class="pv-power" data-tipo="elevada">
+                          <option value="9200">9.200</option>
+                          <option value="11500">11.500</option>
+                          <option value="14490">14.490</option>
+                        </select>
+                        <button type="button" class="pv-add-btn" data-tipo="elevada" title="A&ntilde;adir grupo elevado">+</button>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="denominator">
+                    <span id="nViv">0</span>
+                  </div>
+                </div>
+
+                <span class="paren">)</span>
+              </div>
+
+              <div class="formula pv-result-formula">
+                <span
+                  >P<sub>viv</sub><strong> &middot; </strong>k<sub>s</sub> =&ensp;
+                </span>
+                <span id="pMedia"> 0 </span><strong>&ensp;&middot;&ensp;</strong>
+                <span id="ks" class="editable">0</span>
+              </div>
+              <p id="ksFormulaLine" class="formula-note pv-ks-note hidden">
+                Para más de 21 viviendas:
+                k<sub>s</sub> = 15,3 + (<span id="ksFormulaN">0</span> - 21)
+                &middot; 0,5 = <span id="ksFormulaValue">0</span>
+              </p>
+
+              <hr class="section-separator" />
+            <p class="resultado">
+              Potencia total P<sub>VIV</sub>:
+              <strong><span id="pv">0</span> W</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+        <!-- Card 0.1 · Coeficientes -->
+        <div class="content-card">
+          <div class="card-inner">
+            <h4>Coeficientes de simultaneidad</h4>
+            <table class="tabla-coeficientes">
+              <thead>
+                <tr>
+                  <th>n</th>
+                  <th>k<sub>s</sub></th>
+                  <th>n</th>
+                  <th>k<sub>s</sub></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>12</td>
+                  <td>9,9</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>13</td>
+                  <td>10,6</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>14</td>
+                  <td>11,3</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>3,8</td>
+                  <td>15</td>
+                  <td>11,9</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>4,6</td>
+                  <td>16</td>
+                  <td>12,5</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>5,4</td>
+                  <td>17</td>
+                  <td>13,1</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td>6,2</td>
+                  <td>18</td>
+                  <td>13,7</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>7</td>
+                  <td>19</td>
+                  <td>14,3</td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td>7,8</td>
+                  <td>20</td>
+                  <td>14,8</td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td>8,5</td>
+                  <td>21</td>
+                  <td>15,3</td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td>9,2</td>
+                  <td>&gt;21*</td>
+                  <td>15,3 + (n-21)·0,5</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="info-text">* Se aplica cuando hay más de 21 viviendas</p>
+          </div>
+        </div>
+        <!-- Card 0.2 · Potencias -->
+        <div class="content-card">
+          <div class="card-inner">
+            <h4>Potencias por electrificación</h4>
+            <table class="tabla-potencias">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Potencia</th>
+                  <th>IGA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="fila-basica-1">
+                  <td>Básica</td>
+                  <td>5.750 W</td>
+                  <td>25 A</td>
+                </tr>
+                <tr class="fila-basica-2">
+                  <td>Básica</td>
+                  <td>7.360 W</td>
+                  <td>32 A</td>
+                </tr>
+                <tr class="fila-elevada-1">
+                  <td>Elevada</td>
+                  <td>9.200 W</td>
+                  <td>40 A</td>
+                </tr>
+                <tr class="fila-elevada-2">
+                  <td>Elevada</td>
+                  <td>11.500 W</td>
+                  <td>50 A</td>
+                </tr>
+                <tr class="fila-elevada-3">
+                  <td>Elevada</td>
+                  <td>14.490 W</td>
+                  <td>63 A</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 4 · CÁLCULO LOCALES/OFICINAS ------------------------------------------------------------------------------->
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner">
+            <!-- contenido -->
+
+            <div class="title-row">
+              <h2>Locales/Oficinas (P<sub>LC</sub>)</h2>
+            </div>
+            <p class="note-text"><strong
+                >Desliza a la derecha para ver instrucción</strong></p>
+
+            <!-- FORMULA -->
+            <div class="formula-card">
+              <div class="formula-label">Fórmula</div>
+
+              <div class="formula-main">
+                <span class="symbol"><strong>
+                P<sub>LC</sub></strong> = Área/locales · 100 W/m²</span>
+              </div>
+
+              <p class="formula-note">Potencia mínima por local = 3450 W</p>
+            </div>
+            
+            <div class="section">
+            <div class="section-title">Tu cálculo:</div>
+            <p class="note-text">
+              Introduce la superficie de cada local. Si el resultado de un local
+              es inferior a
+              <strong>3.450 W</strong>, se aplicará automáticamente ese valor
+              mínimo.
+            </p>
+
+            <div class="table-scroll">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Local</th>
+                    <th>Superficie (m²)</th>
+                    <th>Coef</th>
+                    <th>Potencia aplicada (W)</th>
+                  </tr>
+                </thead>
+                <tbody id="lcTable">
+                  <tr>
+                    <td>1</td>
+                    <td>
+                      <input
+                        type="number"
+                        step="0.1"
+                        class="input-full lc-area"
+                        placeholder="0"
+                      />
+                    </td>
+                    <td>
+                      <span class="coef-fijo">100 W/m²</span>
+                    </td>
+                    <td>
+                      <span class="lc-out">0</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <button id="addLc" class="btn-add">+ Añadir local</button>
+
+            <hr class="section-separator" />
+
+            <div class="resultado">
+              <div>
+                Potencia total P<sub>LC</sub>:
+                <strong><span id="pLcTotal">0</span> W</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- CARD 1 · CÁLCULO ASCENSORES ---------------------------------------------------------------------------->
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner">
+            <!-- Titulo card y button -->
+            <div class="title-row">
+              <h2>Servicios generales - Ascensores(P<sub>ASC</sub>)</h2>
+            </div>
+            <p class="note-text"><strong
+                >Desliza a la derecha para ver tabla de potencias</strong></p>
+
+              <div class="formula-card">
+              <div class="formula-label">Fórmula</div>
+
+              <div class="formula-main">
+                <span class="symbol"><strong>
+                P<sub>ASC</sub></strong> = Ascensor(es) + (Mayor · Coeficiente)</span>
+              </div>
+            </div>
+
+            
+            <div class="section">
+              <div class="section-title">Tu cálculo:</div>
+            <p class="note-text">
+              Introduce la potencia de cada ascensor (kW) según la tabla. El coeficiente de
+              <strong>1,3</strong> se aplicará solo al ascensor de mayor
+              potencia.
+            </p>
+
+            <div class="table-scroll">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Ascensor</th>
+                    <th>Potencia (kW)</th>
+                    
+                  </tr>
+                </thead>
+                <tbody id="ascTable">
+                  <tr>
+                    <td>1</td>
+                    <td>
+                      <input
+                        type="number"
+                        step="0.1"
+                        class="input-full asc-input"
+                        placeholder="0"
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <button id="addAsc" class="btn-add">+ Añadir ascensor</button>
+
+            <div class="resultado">
+              <div>
+                Suma total:
+                <span id="ascSum">0</span> kW
+              </div>
+
+              <div>
+                Mayor potencia:
+                <span id="ascMax">0</span> kW
+              </div>
+
+            
+              <hr class="section-separator" />
+
+              <div class="resultado">
+                Potencia total P<sub>ASC</sub>:
+                <strong><span id="pAscTotal">0</span> W</strong>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- CARD 1.1 · TABLA POTENCIAS -->
+        <div class="content-card">
+          <div class="card-inner">
+            <h4>Potencias de ascensores y montacargas</h4>
+
+            <div class="tabla-asc">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Tipo</th>
+                    <th>Carga (kg)</th>
+                    <th>Nº personas</th>
+                    <th>Velocidad</th>
+                    <th>Potencia</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>ITA-1</td>
+                    <td>400</td>
+                    <td>5</td>
+                    <td>0,63 m/s</td>
+                    <td>4,5 kW</td>
+                  </tr>
+                  <tr>
+                    <td>ITA-2</td>
+                    <td>400</td>
+                    <td>5</td>
+                    <td>1,00 m/s</td>
+                    <td>7,5 kW</td>
+                  </tr>
+                  <tr>
+                    <td>ITA-3</td>
+                    <td>630</td>
+                    <td>8</td>
+                    <td>1,00 m/s</td>
+                    <td>11,5 kW</td>
+                  </tr>
+                  <tr>
+                    <td>ITA-4</td>
+                    <td>630</td>
+                    <td>8</td>
+                    <td>1,60 m/s</td>
+                    <td>18,5 kW</td>
+                  </tr>
+                  <tr>
+                    <td>ITA-5</td>
+                    <td>1.000</td>
+                    <td>13</td>
+                    <td>1,60 m/s</td>
+                    <td>29,5 kW</td>
+                  </tr>
+                  <tr>
+                    <td>ITA-6</td>
+                    <td>1.000</td>
+                    <td>13</td>
+                    <td>2,50 m/s</td>
+                    <td>46,0 kW</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 1.2 · COEFICIENTE -->
+        <div class="content-card">
+          <div class="card-inner">
+            <h4>Coeficiente - Ascensores</h4>
+
+            <div class="coef-box">
+              <p class="coef-title">
+                Para el cálculo de la máxima intensidad de la corriente de
+                arranque:
+              </p>
+
+              <ul>
+                <li>
+                  La intensidad nominal a plena carga se multiplica por
+                  <span class="highlight">1,3</span>.
+                </li>
+
+                <li>
+                  En caso de existir varios ascensores, el coeficiente
+                  <span class="highlight">1,3</span>
+                  se aplica
+                  <strong>únicamente al ascensor de mayor potencia</strong>.
+                </li>
+
+                <li>El resto de ascensores se suman sin coeficiente.</li>
+              </ul>
+
+              <p class="nota">(Apdo. 6 de la ITC-BT-47)</p>
+
+              <div class="ejemplo">
+                <strong>Ejemplo:</strong><br />
+                Ascensores: 7,5 kW · 11,5 kW · 18,5 kW<br />
+                P<sub>SG</sub> = (18,5 · 1,3) + 11,5 + 7,5
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CARD 2 · CÁLCULO GRUPO PRESION --------------------------------------------------------------------------->
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner">
+            <!-- contenido -->
+
+            <div class="title-row">
+              <h2>Servicios generales - Grupo de presión (P<sub>GP</sub>)</h2>
+            </div>
+            <p class="note-text"><strong
+                >Desliza a la derecha para ver instrucción</strong></p>
+
+              <div class="formula-card">
+              <div class="formula-label">Fórmula</div>
+
+              <div class="formula-main">
+                <span class="symbol"><strong>
+                P<sub>GP</sub></strong> = Grupo(s) + (Mayor · Coeficiente)</span>
+              </div>
+            </div>
+
+
+            <div class="section">
+              <div class="section-title">Tu cálculo:</div>
+              <p class="note-text">
+                Introduce la potencia de cada grupo (W o CV). El coeficiente
+                <strong>1,25</strong> se aplicará solo al grupo de mayor
+                potencia.
+              </p>
+
+              <div class="table-scroll">
+                <table class="tabla">
+                  <thead>
+                    <tr>
+                      <th>Grupo</th>
+                      <th>Potencia</th>
+                      <th>Unidad</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gpTable">
+                    <tr>
+                      <td>1</td>
+                      <td>
+                        <input
+                          type="number"
+                          step="0.1"
+                          class="input-full gpPower"
+                          placeholder="0"
+                        />
+                      </td>
+                      <td>
+                        <select class="select-small gpUnit">
+                          <option value="w">W</option>
+                          <option value="cv">CV</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <button id="addGp" class="btn-add">+ Añadir grupo</button>
+
+              <div class="gp-results">
+                <div>Suma total: <span id="gpSuma">0</span> W</div>
+                <div>Mayor potencia: <span id="gpMayor">0</span> W</div>
+                
+                <hr class="section-separator" />
+
+                <div class="resultado">
+                  Potencia total P<sub>GP</sub>:
+                  <strong><span id="gpResultado">0</span> W</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- CARD 2.1 · explicación -->
+
+        <div class="content-card">
+          <div class="card-inner">
+            <!-- contenido -->
+            <p>1 CV = 736 W</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CARD 3 · CÁLCULO ALUMBRADO ------------------------------------------------------------------------------>
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner">
+            <!-- contenido -->
+
+            <div class="title-row">
+              <h2>Servicios generales - Alumbrado (P<sub>AL</sub>)</h2>
+            </div>
+            <p class="note-text"><strong
+                >Desliza a la derecha para ver tabla de potencias</strong></p>
+
+            <div class="formula-card">
+              <div class="formula-label">Fórmula</div>
+              <div class="formula-main">
+                <span class="symbol"><strong>
+                P<sub>AL</sub>
+                </strong> = Superficie · W/m²</span>
+                </div>
+                
+                  </div>
+
+
+
+            <div class="section">
+              <div class="section-title">Tu cálculo:</div>
+
+              <div class="table-scroll">
+                <table class="tabla">
+                  <thead>
+                    <tr>
+                      <th>Zona</th>
+                      <th>Superficie (m²)</th>
+                      <th>W/m²</th>
+                      <th>Tipo</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alTable">
+                    <tr>
+                      <td>1</td>
+                      <td>
+                        <input
+                          type="number"
+                          class="input-full alArea"
+                          placeholder="0"
+                        />
+                      </td>
+                      <td>
+                        <input
+                          type="number"
+                          step="0.1"
+                          class="input-full alCoef"
+                          placeholder="0"
+                        />
+                      </td>
+                      <td>
+                        <select class="select-small alType">
+                          <option value="normal">
+                            Incandescencia / halógena
+                          </option>
+                          <option value="descarga">Fluorescencia / LED</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <button id="addAl" class="btn-add">+ Añadir zona</button>
+
+              <p class="note-text">
+                Nota: Para lámparas de descarga (fluorescencia y LED) se aplica
+                un coeficiente de <strong>1,8</strong> según Apdo. 3.1,
+                ITC-BT-44.
+              </p>
+            
+              <div class="al-breakdown">
+
+  <div>Potencia incandescencia:
+    <strong><span id="pInc">0</span> W</strong>
+  </div>
+
+  <div>Potencia fluorescencia (base):
+    <strong><span id="pFluBase">0</span> W</strong>
+  </div>
+
+  <div id="coefLine" class="hidden">
+    Incremento coeficiente 1,8:
+    <strong><span id="pFluCoef">0</span> W</strong>
+  </div>
+
+</div>
+
+            <hr class="section-separator" />
+
+            <p class="resultado">
+              Potencia total P<sub>al</sub>:
+              <strong><span id="pAlTotal">0</span> W</strong>
+            </p>
+          </div>
+          </div>
+        </div>
+        <!-- CARD 3.1 · tabla alumbrado-->
+        <div class="content-card">
+          <div class="card-inner">
+            <h4 class="card-subtitle">Potencias de alumbrado</h4>
+
+            <div class="table-scroll">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Zona</th>
+                    <th>Tipo</th>
+                    <th>Potencia</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Portal</td>
+                    <td>Incandescencia</td>
+                    <td>15 W/m²</td>
+                  </tr>
+                  <tr>
+                    <td>Escalera</td>
+                    <td>Incandescencia</td>
+                    <td>7 W/m²</td>
+                  </tr>
+                  <tr>
+                    <td>Portal</td>
+                    <td>Fluorescencia</td>
+                    <td>8 W/m²</td>
+                  </tr>
+                  <tr>
+                    <td>Escalera</td>
+                    <td>Fluorescencia</td>
+                    <td>4 W/m²</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="formula-note">
+                  Para lámparas de incandescencia y halógenas: <strong>15 W/m²</strong>
+                  en portal y <strong>7 W/m²</strong> en escalera.
+                  <br /><br />
+                  Para lámparas de descarga (fluorescencia y LED): <strong>8 W/m²</strong>
+                  en portal y <strong>4 W/m²</strong> en escalera.
+                  <br /><br />
+                  Para lámparas de descarga (fluorescencia y LED) se aplica
+                un coeficiente de <strong>1,8</strong> según Apdo. 3.1,
+                ITC-BT-44.
+                  </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 5 · CÁLCULO GARAJE ------------------------------------------------------------------------------------------------------------------------>
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner">
+            <div class="title-row">
+              <h2>Garaje (P<sub>G</sub>)</h2>
+            </div>
+            <p class="note-text"><strong
+                >Desliza a la derecha para ver instrucción</strong></p>
+            
+            <!-- contenido -->
+
+            <div class="garaje-container">
+              <!-- BLOQUE FORMULA -->
+              <div class="formula-card">
+                <div class="formula-label">Fórmula</div>
+
+                <div class="formula-main">
+                  <span class="symbol"><strong>
+                  P<sub>G</sub></strong> = Superficie · W/m²</span>
+                </div>
+
+
+                <p class="note-text">
+                  Potencia mínima por garaje: <strong>3.450 W</strong>
+                </p>
+              </div>
+              
+              <div class="section">
+              <div class="section-title">Tu cálculo:</div>
+              <p class="note-text">
+                Introduce la superficie de cada planta del garaje. Si el
+                resultado es inferior al mínimo reglamentario, se aplicará
+                mínimo automáticamente.
+              </p>
+
+              <!-- TABLA -->
+              <div class="table-scroll">
+                <table class="tabla">
+                  <thead>
+                    <tr>
+                      <th>Planta</th>
+                      <th>Superficie (m²)</th>
+                      <th>Ventilación</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gTable">
+                    <tr>
+                      <td>1</td>
+                      <td>
+                        <input
+                          type="number"
+                          class="input-full g-input"
+                          placeholder="0"
+                        />
+                      </td>
+                      <td>
+                        <select class="select-small ventilation">
+                          <option value="10">Natural (10 W/m²)</option>
+                          <option value="20">Forzada (20 W/m²)</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            
+
+              <button id="addG" class="btn-add">+ Añadir planta</button>
+
+              <!-- RESULTADOS -->
+               <hr class="section-separator" />
+
+              <div class="form-block">
+                <div> Superficie natural: <span id="gSuperficie">0</span> m²</div>
+                <div> Superficie forzada: <span id="gSuperficieF">0</span> m²</div>
+                <div> Potencia ventilación natural: <span id="gPotNatural">0</span> W</div>
+                <div> Potencia ventilación forzada: <span id="gPotForzada">0</span> W</div>
+              </div>
+                <div class="resultado">
+                  Potencia total P<sub>G</sub>:
+                  <strong><span id="pGTotal">0</span> W</strong>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <!-- CARD 3.1 · tabla alumbrado-->
+        <div class="content-card">
+          <div class="card-inner">
+            <h4 class="card-subtitle">Potencias de alumbrado</h4>
+
+            <div class="table-scroll">
+              <table class="tabla">              
+                <tbody>
+                  <tr>
+                    <td>Ventilación natural</td>
+                    
+                    <td><strong>10 W/m²</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Ventilación forzada</td>
+                    
+                    <td><strong>20 W/m²</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+              <br />
+              <p class="note-text">
+                  Potencia mínima por garaje: <strong>3.450 W</strong>
+                </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CARD 6 · CÁLCULO PUNTOS DE RECARGA --------------------------------------------------------------------->
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner">
+            <div class="title-row">
+              <h2>Puntos de recarga de vehículos eléctricos (P<sub>ve</sub>)</h2>
+            </div>
+            <p class="note-text"><strong
+                >Desliza a la derecha para ver instrucción</strong></p>
+            <!-- contenido -->
+
+            <!-- FORMULA -->
+            <div class="formula-card">
+              <div class="formula-label">Fórmula</div>
+
+              <div class="formula-main">
+                <span class="symbol"><strong>
+                P<sub>ve </sub></strong> = (0,10 · N · 3.680) · F<sub>s</sub>
+              </div>
+
+              <p class="formula-note">
+                N = nº total de plazas de aparcamiento<br />
+                3.680 W = potencia por plaza
+              </p>
+            </div>
+            
+
+            <!-- FORM -->
+             <div class="section">
+              <div class="section-title">Tu cálculo:</div>
+              <p class="note-text">
+                Introduce el número total de plazas de aparcamiento (N) y
+                selecciona el esquema de recarga (con o sin SPL). El factor F<sub>s</sub>
+                se aplicará automáticamente según el esquema seleccionado.
+              </p>
+
+            <div class="form-block">
+              <div class="form-row">
+                <label>Plazas (N):</label>
+                <input
+                  id="vePlazas"
+                  type="number"
+                  class="input-small"
+                  placeholder="0"
+                />
+              </div>
+
+              <div class="form-row">
+                <label>Esquema:</label>
+                <select id="veMode" class="select-small">
+                  <option value="sin">Sin SPL</option>
+                  <option value="con">Con SPL</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label>Factor F<sub>s</sub>:</label>
+                <span id="veFs">1</span>
+              </div>
+
+              <div class="form-row">
+                <label>Base (10% · N · 3.680):</label>
+                <span id="veBase">0</span>
+                <span>W</span>
+              </div>
+            </div>
+
+            <hr class="section-separator" />
+
+            <p class="resultado">
+              Resultado:
+              <strong><span id="pVeTotal">0</span> W</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <!-- CARD 7 · RESUMEN TOTAL ---------------------------------------------------------------------------------->
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner">
+            <div class="title-row">
+              <h2>Resumen de previsión de carga</h2>
+            </div>
+            <hr class="section-separator" />
+            <div class="resumen-list">
+              <div class="resumen-row">
+                <span>Viviendas (P<sub>V</sub>)</span>
+                <strong><span id="rPV">0</span> W</strong>
+              </div>
+              <hr class="section-separator" />
+
+              <div class="resumen-row">
+                <span>Ascensores (P<sub>SG</sub>)</span>
+                <strong><span id="rAsc">0</span> W</strong>
+              </div>
+              <hr class="section-separator" />
+
+              <div class="resumen-row">
+                <span>Grupo de presión (P<sub>GP</sub>)</span>
+                <strong><span id="rGP">0</span> W</strong>
+              </div>
+              <hr class="section-separator" />
+
+              <div class="resumen-row">
+                <span>Alumbrado (P<sub>AL</sub>)</span>
+                <strong><span id="rAL">0</span> W</strong>
+              </div>
+              <hr class="section-separator" />
+
+              <div class="resumen-row">
+                <span>Locales y oficinas (P<sub>LC</sub>)</span>
+                <strong><span id="rLC">0</span> W</strong>
+              </div>
+              <hr class="section-separator" />
+
+              <div class="resumen-row">
+                <span>Garaje (P<sub>G</sub>)</span>
+                <strong><span id="rG">0</span> W</strong>
+              </div>
+              <hr class="section-separator" />
+
+              <div class="resumen-row">
+                <span>Puntos de recarga (P<sub>VE</sub>)</span>
+                <strong><span id="rVE">0</span> W</strong>
+              </div>
+              <hr class="section-separator" />
+
+              <div class="resumen-total">
+                <span>TOTAL</span>
+                <strong><span id="rTotal">0</span> W</strong>
+              </div>
+            </div>
+            <hr class="section-separator" />
+
+            <p class="note-text">
+              Este resumen se actualiza automáticamente a medida que completas
+              cada cálculo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='BT10.js') }}"></script>
+
+{% endblock %}
+
+
+
+
+

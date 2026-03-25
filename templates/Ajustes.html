@@ -1,0 +1,29 @@
+﻿{% extends "layout_card.html" %}
+
+{% block title %}Ajustes{% endblock %}
+
+{% block header %}
+<div class="card-header">
+  <h1>Ajustes</h1>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="cards-row">
+      <article class="content-card" aria-label="Ajustes de la aplicación">
+        <div class="card-inner">
+          <h2>Preferencias</h2>
+          <p class="note-text">Opciones globales de la app.</p>
+<form method="post" action="{{ url_for('logout') }}" class="logout-form">
+            <button type="submit" class="logout-btn">Cerrar sesión</button>
+          </form>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+{% endblock %}
+

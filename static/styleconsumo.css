@@ -1,0 +1,111 @@
+:root {
+  --bg-page: #f3f4f6;
+  --bg-card: #ffffff;
+  --border: #d1d5db;
+  --text: #111827;
+  --muted: #374151;
+  --blue: #2563eb;
+  --green: #16a34a;
+}
+
+.consumo-row {
+  overflow-x: hidden;
+  justify-content: center;
+}
+
+.consumo-card {
+  flex: 0 0 min(100%, 720px);
+  min-width: min(100%, 720px);
+  max-width: 720px;
+}
+
+.consumo-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.consumo-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 0.875rem;
+}
+
+.consumo-card label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.consumo-card input,
+.consumo-card select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 0.95rem;
+}
+
+.input-row input {
+  width: 100%;
+}
+
+.consumo-card hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 4px 0;
+}
+
+.resultado-texto {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.energia-color {
+  color: var(--blue);
+}
+
+.coste-color {
+  color: var(--green);
+}
+
+#explicacionEnergia {
+  color: var(--muted);
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+#explicacionEnergia p {
+  margin: 8px 0;
+}
+
+#explicacionEnergia ul {
+  margin: 8px 0 12px 20px;
+  padding: 0;
+}
+
+.exp-highlight {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .consumo-card {
+    flex-basis: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+}

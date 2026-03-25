@@ -1,0 +1,82 @@
+﻿{% extends "layout_card.html" %}
+
+{% block title %}Consumo Energético{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styleconsumo.css') }}">
+<meta name="theme-color" content="#2563eb">
+{% endblock %}
+
+{% block header %}
+<div class="card-header">
+  <h1>Cálculo de Consumo Energético</h1>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row consumo-row">
+        <div class="content-card consumo-card">
+          <div class="card-inner consumo-inner">
+
+            <h2>Energía consumida (E)</h2>
+
+            <div class="form-stack">
+              <div>
+                <label for="potencia">Potencia</label>
+                <div class="input-row">
+                  <input id="potencia" type="text" inputmode="decimal" placeholder="Ej: 1500">
+                  <select id="unidadPotencia">
+                    <option value="W">W</option>
+                    <option value="kW">kW</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="tiempo">Tiempo de uso</label>
+                <div class="input-row">
+                  <input id="tiempo" type="text" inputmode="decimal" placeholder="Ej: 5">
+                  <select id="unidadTiempo">
+                    <option value="h">Horas</option>
+                    <option value="min">Minutos</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="precio">Precio de la electricidad (&euro;/kWh) - opcional</label>
+                <input id="precio" type="text" step="0.01" inputmode="decimal" placeholder="Ej: 0.20">
+              </div>
+
+              <hr>
+
+              <p class="resultado-texto">
+                Energía:
+                <strong class="energia-color">
+                  <span id="resultadoEnergia">0</span>
+                </strong>
+              </p>
+
+              <p class="resultado-texto">
+                Coste:
+                <strong class="coste-color">
+                  <span id="resultadoCoste">0</span>
+                </strong>
+              </p>
+
+              <div id="explicacionEnergia"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='consumo.js') }}" defer></script>
+{% endblock %}

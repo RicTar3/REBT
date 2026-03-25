@@ -1,0 +1,643 @@
+﻿:root {
+  --font-main: "Magisans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body, input, select, textarea, button {
+  font-family: var(--font-main);
+}
+/* 1) RESET Y BASE GLOBAL ------------------------------------------*/
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #e7edf6;
+    background-image: url("media/bolt-pattern.svg");
+    background-repeat: repeat;
+    background-size: 108px 108px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2) LAYOUT GENERAL----------------------------------------------- */
+
+.top-header {
+  background: white;
+  padding: 10px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.card-header h1 {
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0;
+  text-align: center;
+}
+
+
+.vertical-slider {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+
+.vertical-page {
+  height: 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+}
+
+.content-wrapper {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-row {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.content-card {
+  flex: 0 0 100%;
+  min-width: 100%;
+  min-height: 92%;
+  height: auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-row h2 {
+    font-size: 20px;
+    margin:0;
+}
+
+
+/* 3) COMPONENTES BASE (UNIFICADOS)------------------------------------------- */
+
+.card-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.info-text {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.section {
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.note,
+.note-text {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 3px;
+}
+
+.paren {
+    margin: 0 2px;
+    opacity: 0.4;
+    display: flex;
+    align-items: center;
+    font-size: 2em;
+    line-height: 1;
+    font-weight: 100;
+    transform: scaleY(1.6) translateY(-2px);
+    font-family: "Segoe UI";
+    
+
+}
+
+/* 4) BOTONES---------------------------------------------------------------*/
+
+.btn-volver {
+  display: inline-block;
+  background-color: #e5e5e5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  color: #333;
+  white-space: nowrap;
+}
+
+.btn-volver:hover {
+  background-color: #d4d4d4;
+}
+
+.btn-add {
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  width: 100%;
+  text-align: center;
+  background-color: #e3f0ff;
+  color: #1e4db7;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-add:hover {
+  background-color: #cfe4ff;
+}
+
+/* 5) INPUTS Y SELECTS-------------------------------------------------------*/
+
+
+.editable {
+    display: inline-block;
+    min-width: 2rem;
+    padding: 4px 2px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    text-align: center;
+    font-family: monospace;
+}
+
+
+.input-small {
+  width: 90px;
+  padding: 6px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.input-full {
+  width: 100%;
+  padding: 6px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+select,
+.select-small {
+  padding: 3px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.70rem;
+}
+
+/* Ocultar flechas */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+
+/* Utilidades compartidas del formulario */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+.form-group.full-width,
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 2px 0;
+}
+
+/* Locales - estilo mínimo */
+
+.lc-raw {
+  color: #9ca3af;
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+
+.lc-min {
+  font-weight: 600;
+  color: #b45309;
+}
+
+/* 
+   6) TABLAS (UNIFICADAS)--------------------------------------- */
+
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  table-layout: fixed;
+}
+
+.tabla input,
+.tabla select {
+    width: 100%;
+    max-width: 100%;
+}
+
+.tabla th,
+.tabla td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.tabla thead {
+  background-color: #f2f2f2;
+}
+
+.coef-fijo {
+    display: inline-block;
+    padding: 2px;
+    background: #f3f4f6;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Tabla de coeficientes */
+.tabla-coeficientes,
+.tabla-potencias {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1px;
+  font-size: 0.95rem;
+}
+
+.tabla-coeficientes th,
+.tabla-potencias th {
+  text-align: left;
+  font-weight: 600;
+  padding: 5px 6px;
+  border-bottom: 2px solid #e5e7eb;
+  color: #374151;
+}
+
+.tabla-coeficientes td,
+.tabla-potencias td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #f1f1f1;
+  color: #4b5563;
+}
+
+.tabla-coeficientes td:nth-child(1),
+.tabla-coeficientes th:nth-child(1),
+.tabla-coeficientes td:nth-child(3),
+.tabla-coeficientes th:nth-child(3) {
+  background: #f3f4f6;
+}
+
+/* Tabla de potencias */
+.fila-basica-1 {
+  background: rgba(37, 99, 235, 0.08);
+}
+.fila-basica-2 {
+  background: rgba(37, 99, 235, 0.14);
+}
+.fila-elevada-1 {
+  background: rgba(16, 185, 129, 0.08);
+}
+.fila-elevada-2 {
+  background: rgba(16, 185, 129, 0.14);
+}
+.fila-elevada-3 {
+  background: rgba(16, 185, 129, 0.20);
+}
+
+/*  7) FORMULAS!!!!!---------------------------------------------*/
+
+.formula {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-family: ui-monospace, monospace;
+  font-size: clamp(11px, 2.5vw, 14px);
+  letter-spacing: -0.5px;
+}
+
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.numerator {
+  border-bottom: 1px solid #999;
+  padding: 2px 2px;
+}
+
+.pv-numerator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.pv-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.pv-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.pv-term + .pv-term::before {
+  content: "+";
+  margin-right: 4px;
+  color: #4b5563;
+}
+
+.pv-mid-plus {
+  color: #4b5563;
+}
+
+.pv-add-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #2563eb;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+
+.pv-add-btn:hover {
+  background: #e8f0ff;
+}
+
+.denominator {
+  padding: 2px 6px;
+}
+
+.pv-formula,
+.pv-result-formula {
+  width: 100%;
+  gap: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  justify-content: flex-start;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.pv-formula .fraction {
+  min-width: max-content;
+}
+
+.pv-formula .pv-power {
+  width: 4.2rem;
+  padding: 2px;
+  font-size: 0.66rem;
+}
+
+.pv-ks-note {
+  margin: 6px 0 0;
+}
+
+.pv-formula .editable,
+.pv-result-formula .editable {
+  min-width: 1.6rem;
+  padding: 3px 2px;
+}
+
+@media (max-width: 480px) {
+  .pv-formula,
+  .pv-result-formula {
+    font-size: 10px;
+    letter-spacing: -0.7px;
+  }
+
+  .pv-formula .pv-numerator,
+  .pv-formula .pv-list,
+  .pv-formula .pv-term {
+    gap: 2px;
+  }
+
+  .pv-formula .pv-term + .pv-term::before {
+    margin-right: 2px;
+  }
+
+  .pv-formula .pv-power {
+    width: 3.7rem;
+    font-size: 0.6rem;
+  }
+
+  .pv-formula .pv-add-btn {
+    width: 16px;
+    height: 16px;
+  }
+
+  .pv-formula .pv-mid-plus {
+    margin: 0 1px;
+  }
+
+  .pv-formula .denominator,
+  .pv-result-formula .editable {
+    padding: 2px 2px;
+  }
+}
+
+.formula-card {
+  background: #f8f9fb;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding:6px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+.formula-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.formula-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  font-size: 0.7rem;
+  font-weight: 400;
+  margin-bottom: 3px;
+}
+
+.formula-note {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* 8) RESULTADOS-----------------------------------------------------------*/
+
+
+
+.resultado-final {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.section-separator {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 10px 0;
+}
+
+/* Resultados y resumen */
+
+.resumen-row,
+.resumen-total {
+  display: flex;
+  justify-content: space-between; /* separa izquierda y derecha!!!!!!!!!!!!! */
+  align-items: center;
+}
+
+.resumen-row strong,
+.resumen-total strong {
+  text-align: right;
+  min-width: 100px; /* para que todos queden alineados visualmente */
+}
+
+/* Ajuste de cabecera */
+html, body { margin: 0; padding: 0; }
+.top-header { position: sticky; top: 0; z-index: 50; }
+
+
+
+/* Navegación inferior */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  height: 62px;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+}
+
+.bottom-item {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  color: #6b7280;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.bottom-item .nav-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.bottom-item.active {
+  color: #2563eb;
+}
+
+.has-bottom-bar {
+  padding-bottom: 70px;
+}
+
+
+
+
+.logout-form {
+  margin-top: 1rem;
+}
+

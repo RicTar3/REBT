@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas REBT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <h1>Herramientas REBT - Baja Tensión</h1>
+    <p>Calculadoras técnicas según el Reglamento Electrotécnico de Baja Tensión</p>
+
+    {% if current_user %}
+    <div class="header-user">
+        <span class="header-user-name">Sesión: {{ current_user['username'] }}</span>
+        <form method="post" action="{{ url_for('logout') }}">
+            <button type="submit" class="logout-btn">Cerrar sesión</button>
+        </form>
+    </div>
+    {% endif %}
+</header>
+
+<main class="card-grid">
+
+    <a href="{{ url_for('BT10') }}" class="tool-card">
+        <div class="overlay"></div>
+        <div class="card-content">
+            <div>
+                <h2>Previsión de cargas</h2>
+                <p>Previsión de carga de viviendas, locales, servicios generales y VE.</p>
+            </div>
+            <span class="btn">Abrir</span>
+        </div>
+    </a>
+
+    <a href="{{ url_for('Consumo') }}" class="tool-card">
+        <div class="overlay"></div>
+        <div class="card-content">
+            <div>
+                <h2>Consumo Energético</h2>
+                <p>Cálculo de consumo energético.</p>
+            </div>
+            <span class="btn">Abrir</span>
+        </div>
+    </a>
+
+    <div class="tool-card disabled">
+        <div class="card-content">
+            <div>
+                <h2>Sección y Caída de Tensión</h2>
+                <p>Cálculo de la sección del conductor y la caída de tensión.</p>
+            </div>
+            <span class="btn disabled-btn">Próximamente</span>
+        </div>
+    </div>
+
+    <div class="tool-card disabled">
+        <div class="card-content">
+            <div>
+                <h2>Intensidad y Potencia</h2>
+                <p>Cálculo de intensidad y potencia.</p>
+            </div>
+            <span class="btn disabled-btn">Próximamente</span>
+        </div>
+    </div>
+
+    <div class="tool-card disabled">
+        <div class="card-content">
+            <div>
+                <h2>Cortocircuito</h2>
+                <p>Cálculo de corrientes de cortocircuito.</p>
+            </div>
+            <span class="btn disabled-btn">Próximamente</span>
+        </div>
+    </div>
+
+</main>
+
+<nav class="bottom-bar" aria-label="Navegación inferior">
+    <a href="{{ url_for('index') }}" class="bottom-item active" aria-current="page">
+        <img src="{{ url_for('static', filename='media/home-blue.svg' if request.endpoint == 'index' else 'media/home-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
+        <span>Inicio</span>
+    </a>
+    <a href="{{ url_for('Ajustes') }}" class="bottom-item">
+        <img src="{{ url_for('static', filename='media/settings-blue.svg' if request.endpoint == 'Ajustes' else 'media/settings-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
+        <span>Ajustes</span>
+    </a>
+</nav>
+</body>
+</html>
+
+
