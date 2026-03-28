@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-
+<!-- Página de inicio -->
 <header class="header">
     <h1>Herramientas REBT - Baja Tensión</h1>
     <p>Calculadoras técnicas según el Reglamento Electrotécnico de Baja Tensión</p>
@@ -21,7 +21,7 @@
     </div>
     {% endif %}
 </header>
-
+<!-- Contenido principal -->
 <main class="card-grid">
 
     <a href="{{ url_for('BT10') }}" class="tool-card">
@@ -78,6 +78,10 @@
 
 </main>
 
+
+
+
+<!-- Barra de navegación -->
 <nav class="bottom-bar" aria-label="Navegación inferior">
     <a href="{{ url_for('index') }}" class="bottom-item active" aria-current="page">
         <img src="{{ url_for('static', filename='media/home-blue.svg' if request.endpoint == 'index' else 'media/home-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">

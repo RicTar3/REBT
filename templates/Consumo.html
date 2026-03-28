@@ -13,7 +13,7 @@
   <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
 </div>
 {% endblock %}
-
+<!-- Contenido -->
 {% block content %}
 <main class="vertical-slider">
   <section class="vertical-page">
@@ -24,6 +24,9 @@
 
             <h2>Energía consumida (E)</h2>
 
+            <!-- Formulario de entrada -->
+             
+            <!--Potencia y tiempo de uso -->
             <div class="form-stack">
               <div>
                 <label for="potencia">Potencia</label>
@@ -35,7 +38,8 @@
                   </select>
                 </div>
               </div>
-
+                
+              <!-- Tiempo de uso-->
               <div>
                 <label for="tiempo">Tiempo de uso</label>
                 <div class="input-row">
@@ -46,7 +50,7 @@
                   </select>
                 </div>
               </div>
-
+              <!-- Precio opcional -->
               <div>
                 <label for="precio">Precio de la electricidad (&euro;/kWh) - opcional</label>
                 <input id="precio" type="text" step="0.01" inputmode="decimal" placeholder="Ej: 0.20">
@@ -54,6 +58,7 @@
 
               <hr>
 
+              <!-- Resultados -->
               <p class="resultado-texto">
                 Energía:
                 <strong class="energia-color">

@@ -4,7 +4,7 @@
 {% block auth_aria %}Registro{% endblock %}
 {% block auth_title %}Crear cuenta{% endblock %}
 {% block auth_subtitle %}Registra un usuario para entrar en la app.{% endblock %}
-
+<!-- Contenido del formulario -->
 {% block auth_content %}
 <form method="post" class="auth-form">
   <label for="username">Usuario</label>
@@ -21,3 +21,8 @@
 
 <p class="auth-alt">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
 {% endblock %}
+
+
+
+
+

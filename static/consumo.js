@@ -9,6 +9,9 @@
   const resultadoC = document.getElementById("resultadoCoste");
   const explicacion = document.getElementById("explicacionEnergia");
 
+
+
+    // Funciones auxiliares...
   function toNum(v) {
     if (!v) return 0;
     return parseFloat(String(v).replace(",", ".")) || 0;
@@ -28,6 +31,10 @@
     }) + " Wh";
   }
 
+
+
+  // Función principal 
+
   function calcular() {
     let P = toNum(Pinput.value);
     let t = toNum(Tinput.value);
@@ -40,6 +47,7 @@
       return;
     }
 
+// Convertir a kW y horas
     if (unidadP.value === "W") P = P / 1000;
     if (unidadT.value === "min") t = t / 60;
 
@@ -61,6 +69,9 @@
         "Mes: " + costeMes.toFixed(2) + " &euro;<br>" +
         "Año: " + costeAnual.toFixed(2) + " &euro;"
       : "0";
+    
+    
+    // Explicación
 
     explicacion.innerHTML =
       "<p><strong>1) Conversión de unidades</strong></p>" +
@@ -88,9 +99,12 @@
           "</ul>"
         : "");
   }
-
+  
+// Eventos
   [Pinput, Tinput, precioInput].forEach(function (el) { el.addEventListener("input", calcular); });
   [unidadP, unidadT].forEach(function (el) { el.addEventListener("change", calcular); });
+
+
 
   calcular();
 });

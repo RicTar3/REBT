@@ -37,6 +37,7 @@ function updateResumen() {
   const g = numFromSpan("pGTotal");
   const ve = numFromSpan("pVeTotal");
 
+
   // formatear numeros
   const f = (v) => format2(v);
 
@@ -65,6 +66,9 @@ function updateResumen() {
   const e8 = document.getElementById("rTotal");
   if (e8) e8.textContent = f(total);
 }
+
+
+
 
 //__________________________________________________________________________Card 1 - Viviendas__________________________________
 
@@ -104,6 +108,7 @@ function recalcularPV() {
     sumaPotencias += cantidad * potencia;
   });
 
+
   const n = Nb + Ne;
 
   const nVivEl = document.getElementById("nViv");
@@ -113,26 +118,29 @@ function recalcularPV() {
   const ksFormulaN = document.getElementById("ksFormulaN");
   const ksFormulaValue = document.getElementById("ksFormulaValue");
 
-  if (ksFormulaLine && ksFormulaN && ksFormulaValue) {
-    if (n > 21) {
-      const ksCalculado = 15.3 + (n - 21) * 0.5;
-      ks = ksCalculado;
 
-      if (ksEl) {
-        ksEl.textContent = formatCompact(ksCalculado);
-        ksEl.dataset.autoKs = "true";
-      }
+  if (n > 21) {
+    const ksCalculado = 15.3 + (n - 21) * 0.5;
+    ks = ksCalculado;
 
+    if (ksEl) {
+      ksEl.textContent = formatCompact(ksCalculado);
+      ksEl.dataset.autoKs = "true";
+    }
+
+    if (ksFormulaLine && ksFormulaN && ksFormulaValue) {
       ksFormulaN.textContent = formatCompact(n);
       ksFormulaValue.textContent = formatCompact(ksCalculado);
       ksFormulaLine.classList.remove("hidden");
-    } else {
-      if (ksEl && ksEl.dataset.autoKs === "true") {
-        ksEl.textContent = "0";
-        delete ksEl.dataset.autoKs;
-        ks = 0;
-      }
+    }
+  } else {
+    if (ksEl && ksEl.dataset.autoKs === "true") {
+      ksEl.textContent = "0";
+      delete ksEl.dataset.autoKs;
+      ks = 0;
+    }
 
+    if (ksFormulaLine && ksFormulaN && ksFormulaValue) {
       ksFormulaLine.classList.add("hidden");
     }
   }
@@ -143,6 +151,7 @@ function recalcularPV() {
     updateResumen();
     return;
   }
+
 
   // media antes del ks
   const pMedia = sumaPotencias / n;
@@ -155,6 +164,7 @@ function recalcularPV() {
 
   updateResumen();
 }
+
 
 document.addEventListener("change", function (e) {
   if (e.target.classList.contains("pv-power")) {
@@ -191,6 +201,7 @@ function openEditor(span) {
     recalcularPV();
   });
 
+
   function commit() {
     const newSpan = document.createElement("span");
     newSpan.className = span.className;
@@ -214,13 +225,17 @@ function openEditor(span) {
   });
 }
 
+
 function addPvTerm(tipo) {
   const containerId = tipo === "basica" ? "pvBasicList" : "pvElevatedList";
   const container = document.getElementById(containerId);
   if (!container) return;
 
+
   const term = document.createElement("span");
   term.className = "pv-term";
+
+
 
   if (tipo === "basica") {
     term.innerHTML = `
@@ -243,6 +258,9 @@ function addPvTerm(tipo) {
     `;
   }
 
+
+
+
   container.appendChild(term);
 
   const editable = term.querySelector(".editable");
@@ -261,6 +279,11 @@ document.addEventListener("click", function (e) {
 
 recalcularPV();
 
+
+
+
+
+
 //____________________________________________________________CARD 2 - Ascensores______________________________________
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -270,6 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const ascSumEl = document.getElementById("ascSum");
   const ascMaxEl = document.getElementById("ascMax");
   const pAscTotalEl = document.getElementById("pAscTotal");
+
 
   function recalcAsc() {
     // ascensores
@@ -303,6 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateResumen();
   });
 
+
   addAscBtn.addEventListener("click", () => {
     const n = ascTable.children.length + 1;
     const tr = document.createElement("tr");
@@ -320,6 +345,10 @@ document.addEventListener("DOMContentLoaded", () => {
   recalcAsc();
   updateResumen();
 });
+
+
+
+
 
 //________________________________________________________________________CARD 3 - Grupo de presion_________________________________
 
@@ -403,6 +432,8 @@ document.addEventListener("input", function (e) {
 
 recalcularGP();
 
+
+
 //________________________________________________________________CARD 4 - Alumbrado_________________________________
 
 function calcAL() {
@@ -447,6 +478,7 @@ function calcAL() {
   updateResumen();
 }
 
+
 const alTable = document.getElementById("alTable");
 const addAlBtn = document.getElementById("addAl");
 
@@ -476,6 +508,7 @@ addAlBtn?.addEventListener("click", () => {
   calcAL();
 });
 
+
 document.addEventListener("input", function (e) {
   if (
     e.target.classList.contains("alArea") ||
@@ -492,6 +525,13 @@ document.addEventListener("change", function (e) {
 });
 
 document.addEventListener("DOMContentLoaded", calcAL);
+
+
+
+
+
+
+
 
 //_____________________________________________________________________CARD 5 - Locales comerciales y oficinas__________
 
@@ -549,6 +589,7 @@ document.addEventListener("input", (e) => {
   updateResumen();
 });
 
+
 document.getElementById("addLc")?.addEventListener("click", () => {
   const table = document.getElementById("lcTable");
   const n = table.children.length + 1;
@@ -573,9 +614,18 @@ document.getElementById("addLc")?.addEventListener("click", () => {
   updateResumen();
 });
 
+
+
+
 recalcLC();
 
+
+
+
+
 //_______________________________________________________________________CARD 6 - Garaje______________________________
+
+
 
 const gTable = document.getElementById("gTable");
 const addGBtn = document.getElementById("addG");
@@ -629,6 +679,7 @@ function calcG() {
   updateResumen();
 }
 
+
 addGBtn?.addEventListener("click", () => {
   const n = gTable.children.length + 1;
 
@@ -662,7 +713,11 @@ document.addEventListener("change", (e) => {
   }
 });
 
+
 //___________________________________________________________________________CARD 7 - Vehiculos electricos______________
+
+
+
 
 function calcVE() {
   // vehiculos electricos
@@ -672,14 +727,19 @@ function calcVE() {
   // fs segun modo
   const FS = mode === "con" ? 0.3 : 1;
 
+
   // base por plazas
   const base = 0.1 * plazas * 3680; // W
+  
   // total VE
   const total = base * FS;
 
   const fsEl = document.getElementById("veFs");
+
   const baseEl = document.getElementById("veBase");
+
   const totalEl = document.getElementById("pVeTotal");
+
 
   if (fsEl) {
     fsEl.textContent = format2(FS);
@@ -690,14 +750,26 @@ function calcVE() {
   updateResumen();
 }
 
+
 document.addEventListener("input", (e) => {
   if (e.target.id === "vePlazas") {
     calcVE();
   }
 });
 
+
 document.getElementById("veMode")?.addEventListener("change", calcVE);
+
 
 // primera carga
 
 calcVE();
+
+
+
+
+
+
+
+
+

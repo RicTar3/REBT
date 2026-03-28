@@ -8,13 +8,13 @@ from flask import Flask, flash, g, redirect, render_template, request, session, 
 from werkzeug.security import generate_password_hash, check_password_hash
 
 
-# ---------------- configuracion basica -----------------
+# -------------------- configuracion basica --------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH  = os.path.join(BASE_DIR, "rebt.db")
 
 app = Flask(__name__)
 
-# Clave de desarrollo; en despliegue conviene usar una variable de entorno
+# Clave de desarrollo; variable de entorno
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "rebt-dev-secret-change-me")
 app.config["DATABASE"]   = DB_PATH
 
@@ -31,7 +31,7 @@ def close_db(_e=None):
     if db is not None:
         db.close()
 
-
+# Registrar el cierre de la conexión al finalizar petición
 app.teardown_appcontext(close_db)
 
 
@@ -47,11 +47,12 @@ def init_db():
     """)
     db.commit()
 
-
+# Inicializar base de datos al arranque la app!!!
 with app.app_context():
     init_db()
 
 
+#----------------------- autenticación y gestión de usuarios ---------------------------
 @app.before_request
 def load_logged_user():
     user_id = session.get("user_id")
@@ -68,7 +69,7 @@ def load_logged_user():
 def inject_user_global():
     return {"current_user": g.get("user")}
 
-
+# protector de rutas privadas
 def login_required(view_fn):
     @wraps(view_fn)
     def wrapped(**kwargs):
@@ -161,7 +162,7 @@ def logout():
     return redirect(url_for("login"))
 
 
-# ---------------- rutas principales ----------------
+# ----------------------rutas principales ---------------------------
 
 @app.route("/")
 @login_required
@@ -176,10 +177,12 @@ def BT10():
 
 
 
+
 @app.route("/Consumo")
 @login_required
 def Consumo():
     return render_template("Consumo.html")
+
 
 
 @app.route("/Ajustes")
@@ -188,7 +191,28 @@ def Ajustes():
     return render_template("Ajustes.html")
 
 
+
 if __name__ == "__main__":
     # Desarrollo local
     app.run(debug=True)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

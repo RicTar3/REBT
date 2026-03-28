@@ -42,6 +42,7 @@ body {
     margin-top: 0.3rem;
 }
 
+
 /* Cuadricula */
 .card-grid {
     flex: 1;
@@ -73,6 +74,8 @@ body {
 .overlay {
     display: none;
 }
+
+
 
 .card-content {
     position: relative;
@@ -120,6 +123,7 @@ body {
 }
 
 
+
 /* ESTRUCTURA GENERAL----------------------------------------*/
 
 .content-wrapper {
@@ -136,6 +140,7 @@ body {
     padding: 1.25rem;
 }
 
+
 .auth-card {
     width: 100%;
     max-width: 420px;
@@ -145,10 +150,12 @@ body {
     padding: 1.5rem;
 }
 
+
 .auth-card h1 {
     font-size: 1.25rem;
     margin-bottom: 0.4rem;
 }
+
 
 .auth-card p {
     color: #4b5563;
@@ -156,15 +163,18 @@ body {
     margin-bottom: 1rem;
 }
 
+
 .auth-form {
     display: grid;
     gap: 0.55rem;
 }
 
+
 .auth-form label {
     font-size: 0.8rem;
     color: #374151;
 }
+
 
 .auth-form input {
     width: 100%;
@@ -174,19 +184,23 @@ body {
     padding: 0.55rem 0.65rem;
 }
 
+
 .auth-alt {
     margin-top: 1rem;
     font-size: 0.85rem;
 }
+
 
 .auth-alt a {
     color: #1d4ed8;
     text-decoration: none;
 }
 
+
 .auth-alt a:hover {
     text-decoration: underline;
 }
+
 
 .flash-wrap {
     display: grid;

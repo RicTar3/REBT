@@ -1,3 +1,6 @@
+
+
+/* Estilos consumo energético */
 :root {
   --bg-page: #f3f4f6;
   --bg-card: #ffffff;
@@ -47,7 +50,7 @@
   display: flex;
   gap: 8px;
 }
-
+/* En pantallas pequeñas, apilar inputs */
 .consumo-card input,
 .consumo-card select {
   border: 1px solid var(--border);
@@ -66,6 +69,9 @@
   border-top: 1px solid #e5e7eb;
   margin: 4px 0;
 }
+
+
+/* Resultados */
 
 .resultado-texto {
   margin: 0;
@@ -102,6 +108,8 @@
   font-weight: 600;
 }
 
+
+/* Responsive */
 @media (max-width: 640px) {
   .consumo-card {
     flex-basis: 100%;

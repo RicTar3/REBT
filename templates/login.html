@@ -5,6 +5,7 @@
 {% block auth_title %}Iniciar sesión{% endblock %}
 {% block auth_subtitle %}Accede para usar las herramientas REBT.{% endblock %}
 
+<!-- Contenido del formulario -->
 {% block auth_content %}
 <form method="post" class="auth-form">
   <label for="username">Usuario</label>
@@ -15,7 +16,9 @@
 
   <button type="submit" class="primary-btn">Entrar</button>
 </form>
-
+<!-- Enlace-->
 <p class="auth-alt">¿No tienes cuenta? <a href="{{ url_for('register') }}">Regístrate</a></p>
 {% endblock %}
+
+
 

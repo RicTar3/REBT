@@ -2,7 +2,7 @@
 block header %}
 <div class="card-header">
   <h1>Previsión de cargas</h1>
-  <a href="{{ url_for('index') }}" class="btn-volver"> &larr; Volver </a>
+  <a href="{{ url_for('index') }}" class="btn-volver"> ← Volver </a>
 </div>
 {% endblock %} {% block content %}
 
@@ -45,7 +45,7 @@ block header %}
 
                 <span class="paren">)</span>
                 <span>
-                  <strong> &sdot; </strong>&thinsp;<strong
+                  <strong> · </strong> <strong
                     >k<sub>s</sub></strong
                   ></span
                 >
@@ -56,7 +56,7 @@ block header %}
             
             
             <div class="section">
-              <div class="section-title">Tu c&aacute;lculo:</div>
+              <div class="section-title">Tu cálculo:</div>
             <p class="note-text">
                           Introduce el número de viviendas con electrificación básica
                           (N<sub>b</sub>) y elevada (N<sub>e</sub>), selecciona la potencia
@@ -72,24 +72,24 @@ block header %}
                   <div class="numerator pv-numerator">
                     <div id="pvBasicList" class="pv-list">
                       <span class="pv-term">
-                        <span class="editable pv-count">0</span><strong> &middot; </strong>
+                        <span class="editable pv-count">0</span><strong> · </strong>
                         <select class="pv-power" data-tipo="basica">
                           <option value="5750">5.750</option>
                           <option value="7360">7.360</option>
                         </select>
-                        <button type="button" class="pv-add-btn" data-tipo="basica" title="A&ntilde;adir grupo b&aacute;sico">+</button>
+                        <button type="button" class="pv-add-btn" data-tipo="basica" title="Añadir grupo básico">+</button>
                       </span>
                     </div>
                     <strong class="pv-mid-plus"> + </strong>
                     <div id="pvElevatedList" class="pv-list">
                       <span class="pv-term">
-                        <span class="editable pv-count">0</span><strong> &middot; </strong>
+                        <span class="editable pv-count">0</span><strong> · </strong>
                         <select class="pv-power" data-tipo="elevada">
                           <option value="9200">9.200</option>
                           <option value="11500">11.500</option>
                           <option value="14490">14.490</option>
                         </select>
-                        <button type="button" class="pv-add-btn" data-tipo="elevada" title="A&ntilde;adir grupo elevado">+</button>
+                        <button type="button" class="pv-add-btn" data-tipo="elevada" title="Añadir grupo elevado">+</button>
                       </span>
                     </div>
                   </div>
@@ -98,20 +98,20 @@ block header %}
                   </div>
                 </div>
 
-                <span class="paren">)</span>
+                  <span class="paren">)</span>
               </div>
 
               <div class="formula pv-result-formula">
                 <span
-                  >P<sub>viv</sub><strong> &middot; </strong>k<sub>s</sub> =&ensp;
+                  >P<sub>viv</sub><strong> · </strong>k<sub>s</sub> = 
                 </span>
-                <span id="pMedia"> 0 </span><strong>&ensp;&middot;&ensp;</strong>
+                <span id="pMedia"> 0 </span><strong> · </strong>
                 <span id="ks" class="editable">0</span>
               </div>
               <p id="ksFormulaLine" class="formula-note pv-ks-note hidden">
                 Para más de 21 viviendas:
                 k<sub>s</sub> = 15,3 + (<span id="ksFormulaN">0</span> - 21)
-                &middot; 0,5 = <span id="ksFormulaValue">0</span>
+                · 0,5 = <span id="ksFormulaValue">0</span>
               </p>
 
               <hr class="section-separator" />
@@ -199,7 +199,7 @@ block header %}
                 <tr>
                   <td>11</td>
                   <td>9,2</td>
-                  <td>&gt;21*</td>
+                  <td>>21*</td>
                   <td>15,3 + (n-21)·0,5</td>
                 </tr>
               </tbody>
@@ -1048,6 +1048,16 @@ block header %}
 <script src="{{ url_for('static', filename='BT10.js') }}"></script>
 
 {% endblock %}
+
+
+
+
+
+
+
+
+
+
 
 
 
