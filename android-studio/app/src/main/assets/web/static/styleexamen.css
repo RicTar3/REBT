@@ -1,0 +1,147 @@
+.examen-inner {
+  display: grid;
+  gap: 12px;
+}
+
+.examen-done {
+  height: 100%;
+  align-content: center;
+  justify-content: center;
+}
+
+.examen-done h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.lead {
+  margin: 0;
+  color: #374151;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 20px;
+  color: #111827;
+}
+
+.steps li {
+  margin: 6px 0;
+}
+
+.small-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.done-note {
+  margin: 0;
+  color: #166534;
+  font-weight: 600;
+}
+
+.exam-summary-card {
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #eff6ff;
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.exam-summary-row {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  color: #1e293b;
+}
+
+.exam-summary-row strong {
+  color: #0f172a;
+  font-size: 0.8rem;
+}
+
+.start-btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.start-btn:hover {
+  background: #1d4ed8;
+}
+
+.exam-repeat-btn {
+  padding: 7px 12px;
+}
+
+.theory-tests-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.theory-test-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.08);
+}
+
+.theory-test-head {
+  display: grid;
+  gap: 4px;
+}
+
+.theory-test-head h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.theory-test-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.theory-test-copy {
+  margin: 0;
+  color: #334155;
+  line-height: 1.45;
+  font-size: 0.94rem;
+}
+
+.theory-test-state {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.78rem;
+  font-weight: 600;
+}

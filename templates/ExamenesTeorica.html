@@ -1,0 +1,88 @@
+{% extends "layout_card.html" %}
+
+{% block title %}Examenes Teorica REBT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styleexamen.css') }}">
+<meta name="theme-color" content="#2563eb">
+{% endblock %}
+
+{% block header %}
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Examenes Teorica REBT</h1>
+      <p class="bt10-title-meta">REBT - Teoria</p>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner examen-inner">
+            <h2>Examenes teoricos</h2>
+            <p class="lead">Aqui vamos a reunir 5 tests teoricos del REBT para repasarlos por bloques.</p>
+            <p class="small-note">He dejado la estructura base preparada para que, en cuanto me pases las preguntas, completemos cada test.</p>
+
+            <div class="theory-tests-grid" aria-label="Listado de tests teoricos">
+              <article class="theory-test-card" data-test-slot="1">
+                <div class="theory-test-head">
+                  <span class="theory-test-kicker">Test 1</span>
+                  <h3>Bloque pendiente</h3>
+                </div>
+                <p class="theory-test-copy">Espacio reservado para el primer bloque de preguntas teoricas.</p>
+                <span class="theory-test-state">Pendiente de contenido</span>
+              </article>
+
+              <article class="theory-test-card" data-test-slot="2">
+                <div class="theory-test-head">
+                  <span class="theory-test-kicker">Test 2</span>
+                  <h3>Bloque pendiente</h3>
+                </div>
+                <p class="theory-test-copy">Espacio reservado para el segundo bloque de preguntas teoricas.</p>
+                <span class="theory-test-state">Pendiente de contenido</span>
+              </article>
+
+              <article class="theory-test-card" data-test-slot="3">
+                <div class="theory-test-head">
+                  <span class="theory-test-kicker">Test 3</span>
+                  <h3>Bloque pendiente</h3>
+                </div>
+                <p class="theory-test-copy">Espacio reservado para el tercer bloque de preguntas teoricas.</p>
+                <span class="theory-test-state">Pendiente de contenido</span>
+              </article>
+
+              <article class="theory-test-card" data-test-slot="4">
+                <div class="theory-test-head">
+                  <span class="theory-test-kicker">Test 4</span>
+                  <h3>Bloque pendiente</h3>
+                </div>
+                <p class="theory-test-copy">Espacio reservado para el cuarto bloque de preguntas teoricas.</p>
+                <span class="theory-test-state">Pendiente de contenido</span>
+              </article>
+
+              <article class="theory-test-card" data-test-slot="5">
+                <div class="theory-test-head">
+                  <span class="theory-test-kicker">Test 5</span>
+                  <h3>Bloque pendiente</h3>
+                </div>
+                <p class="theory-test-copy">Espacio reservado para el quinto bloque de preguntas teoricas.</p>
+                <span class="theory-test-state">Pendiente de contenido</span>
+              </article>
+            </div>
+
+            <a class="start-btn" href="{{ url_for('index') }}">Volver al inicio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

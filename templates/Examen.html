@@ -1,0 +1,67 @@
+{% extends "layout_card.html" %}
+
+{% block title %}Examen REBT{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styleexamen.css') }}">
+<meta name="theme-color" content="#2563eb">
+{% endblock %}
+
+{% block header %}
+
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Examen REBT</h1>
+      <p class="bt10-title-meta">ITC-BT-10/19/22</p>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+
+{% endblock %}
+
+{% block content %}
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner examen-inner{% if request.args.get("done") == "1" %} examen-done{% endif %}">
+            {% if request.args.get("done") == "1" %}
+            <h2>Resumen del examen</h2>
+
+            <div class="exam-summary-card">
+              <p class="exam-summary-row"><span>Total previsión de carga:</span><strong id="examSumPrevision">-</strong></p>
+              <p class="exam-summary-row"><span>Total cálculo de intensidad:</span><strong id="examSumIntensidad">-</strong></p>
+              <p class="exam-summary-row"><span>Total cálculo de sección:</span><strong id="examSumSeccion">-</strong></p>
+              <p class="exam-summary-row"><span>Total cálculo de fusible:</span><strong id="examSumFusible">-</strong></p>
+              <p class="exam-summary-row"><span>Diámetro de tubo:</span><strong id="examSumDiametro">-</strong></p>
+            </div>
+
+            <a id="repeatExamBtn" class="start-btn exam-repeat-btn" href="{{ url_for('BT10') }}?exam=1">Repetir examen</a>
+            {% else %}
+            <h2>Recorrido guiado</h2>
+            <p class="lead">Este modo te lleva paso a paso por la secuencia del examen:</p>
+
+            <ol class="steps">
+              <li>Cálculo de previsión de carga</li>
+              <li>Cálculo de intensidad</li>
+              <li>Cálculo de sección</li>
+              <li>Cálculo de fusible LGA</li>
+            </ol>
+
+            <p class="small-note">En cada pantalla verás un botón para continuar al siguiente paso del examen.</p>
+
+            <a class="start-btn" href="{{ url_for('BT10') }}?exam=1">Comenzar examen</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='examen-summary.js') }}" defer></script>
+{% endblock %}
+

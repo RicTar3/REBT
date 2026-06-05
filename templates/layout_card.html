@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}App{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+    <meta name="rebt-csrf-token" content="{{ csrf_token }}">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="{{ url_for('static', filename='stylecard.css') }}">
 
     {% block extra_css %}{% endblock %}
@@ -19,16 +35,36 @@
         {% block content %}{% endblock %}
     </div>
 
+    <button type="button" id="toolFavoriteFab" class="tool-favorite-fab hidden" aria-pressed="false">
+        Guardar favorito
+    </button>
+
     <nav class="bottom-bar" aria-label="Navegación inferior">
         <a href="{{ url_for('index') }}" class="bottom-item{% if request.endpoint == 'index' %} active{% endif %}">
             <img src="{{ url_for('static', filename='media/home-blue.svg' if request.endpoint == 'index' else 'media/home-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
             <span>Inicio</span>
         </a>
-        <a href="{{ url_for('Ajustes') }}" class="bottom-item{% if request.endpoint == 'Ajustes' %} active{% endif %}">
+        <a href="{{ url_for('KPS6010') }}" class="bottom-item{% if request.endpoint == 'KPS6010' %} active{% endif %}">
+            <img src="{{ url_for('static', filename='media/tester-blue.svg' if request.endpoint == 'KPS6010' else 'media/tester-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
+            <span>Simulador</span>
+        </a>
+        {% if current_user %}
+        <a href="{{ url_for('Ajustes') }}" class="bottom-item account-entry-auth{% if request.endpoint == 'Ajustes' %} active{% endif %}">
             <img src="{{ url_for('static', filename='media/settings-blue.svg' if request.endpoint == 'Ajustes' else 'media/settings-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
             <span>Ajustes</span>
         </a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="bottom-item account-entry-guest">
+            <img src="{{ url_for('static', filename='media/settings-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
+            <span>Entrar</span>
+        </a>
+        {% endif %}
     </nav>
     <script src="{{ url_for('static', filename='back-nav.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='examen-flow.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='theme.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='tool-catalog.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='tool-access.js') }}" defer></script>
 </body>
 </html>
+

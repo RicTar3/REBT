@@ -1,0 +1,569 @@
+﻿.consumo-row {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  align-items: flex-start;
+}
+
+.consumo-row .content-card {
+  min-height: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.consumo-inner {
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.86rem;
+  color: #374151;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.top-selects .form-group label {
+  text-align: center;
+  margin: 0;
+  line-height: 1.08;
+}
+
+.top-selects .form-group {
+  gap: 2px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-full {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.unit-select {
+  max-width: 78px;
+}
+
+.input-full:focus,
+.term-input:focus,
+.compact-input:focus,
+.compact-unit-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.formula-box h3,
+.consumo-inner h3 {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.formula-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.formula-text {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 22px;
+  font-size: 0.8rem;
+  color: #374151;
+  font-family: "Asana Math", "Cambria Math", Cambria, "Times New Roman", serif;
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.formula-prefix {
+  font-size: 0.68rem;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.formula-legend {
+  flex: 0 0 138px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 4px 5px;
+  font-size: 0.62rem;
+  line-height: 1.22;
+  color: #475569;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 5px;
+  align-content: start;
+}
+
+.formula-legend p {
+  margin: 0;
+}
+
+.formula-legend strong {
+  color: #1f2937;
+}
+
+.math-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Asana Math", "Cambria Math", Cambria, "Times New Roman", serif;
+}
+
+.math-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.formula-equation {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.formula-practice {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  padding: 8px;
+}
+
+.practice-help {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: #6b7280;
+}
+
+.consumo-math-line {
+  justify-content: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.consumo-formula-compact {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap !important;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-right: 4px;
+  scroll-padding-right: 4px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.consumo-formula-compact::-webkit-scrollbar {
+  display: none;
+}
+
+.consumo-formula-compact > * {
+  flex: 0 0 auto;
+}
+
+.practice-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.term-symbol {
+  min-width: 18px;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.term-input {
+  width: 78px;
+  min-width: 78px;
+  max-width: 78px;
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: 0.76rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.compact-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+}
+
+.compact-term .term-symbol {
+  min-width: 10px;
+}
+
+.compact-input {
+  width: 58px;
+  min-width: 58px;
+  max-width: 58px;
+  min-height: 26px;
+  padding: 1px 5px;
+  font-size: 0.74rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.compact-unit-select {
+  width: 56px;
+  min-width: 56px;
+  max-width: 56px;
+  min-height: 26px;
+  padding: 1px 12px 1px 3px;
+  font-size: 0.66rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+#unidadPotencia.compact-unit-select {
+  width: 56px;
+  min-width: 56px;
+  max-width: 56px;
+}
+
+#unidadTiempo.compact-unit-select {
+  width: 71px;
+  min-width: 71px;
+  max-width: 71px;
+  padding-right: 14px;
+}
+
+.practice-dot {
+  color: #374151;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.precio-group {
+  margin-top: 4px;
+  gap: 4px;
+}
+
+.precio-group .input-full {
+  min-height: 26px;
+  padding: 2px 6px;
+  font-size: 0.76rem;
+}
+
+.resultado-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.resultado-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  padding: 8px;
+}
+
+.resultado-label {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.resultado-texto {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.energia-color {
+  color: #2563eb;
+}
+
+.coste-color {
+  color: #16a34a;
+}
+
+.detail-card {
+  margin-top: 2px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 10px;
+}
+
+.detail-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+}
+
+#explicacionEnergia {
+  color: #475569;
+  font-size: 0.76rem;
+  line-height: 1.32;
+}
+
+#explicacionEnergia p {
+  margin: 6px 0;
+}
+
+#explicacionEnergia ul {
+  margin: 4px 0 8px 16px;
+  padding: 0;
+}
+
+.exp-highlight {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .top-selects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .top-selects .form-group label {
+    font-size: 0.74rem;
+  }
+
+  .top-selects .input-full {
+    padding: 4px 6px;
+    font-size: 0.78rem;
+    min-height: 25px;
+    border-radius: 7px;
+  }
+
+  .formula-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .formula-legend {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .resultado-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .term-input {
+    width: 64px;
+    min-width: 64px;
+    max-width: 64px;
+  }
+
+  .compact-input {
+    width: 52px;
+    min-width: 52px;
+    max-width: 52px;
+  }
+
+  .compact-unit-select {
+    width: 52px;
+    min-width: 52px;
+    max-width: 52px;
+  }
+
+  #unidadPotencia.compact-unit-select {
+    width: 54px;
+    min-width: 54px;
+    max-width: 54px;
+  }
+
+  #unidadTiempo.compact-unit-select {
+    width: 69px;
+    min-width: 69px;
+    max-width: 69px;
+    padding-right: 14px;
+  }
+
+  .precio-group .input-full {
+    min-height: 25px;
+    padding: 2px 6px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .consumo-formula-compact {
+    gap: 2px;
+    padding-right: 4px;
+    scroll-padding-right: 4px;
+  }
+
+  .consumo-formula-compact .math-label {
+    font-size: 0.84rem;
+  }
+
+  .consumo-formula-compact .term-symbol {
+    min-width: 10px;
+    font-size: 0.74rem;
+  }
+
+  .compact-term {
+    gap: 1px;
+  }
+
+  .compact-input {
+    width: 54px;
+    min-width: 54px;
+    max-width: 54px;
+    min-height: 24px;
+    padding: 1px 4px;
+    font-size: 0.73rem;
+  }
+
+  .compact-unit-select {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    min-height: 24px;
+    padding: 1px 12px 1px 3px;
+    font-size: 0.65rem;
+  }
+
+  #unidadPotencia.compact-unit-select {
+    width: 52px;
+    min-width: 52px;
+    max-width: 52px;
+  }
+
+  #unidadTiempo.compact-unit-select {
+    width: 67px;
+    min-width: 67px;
+    max-width: 67px;
+    padding-right: 14px;
+  }
+
+  .precio-group .input-full {
+    min-height: 24px;
+    padding: 1px 5px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .consumo-formula-compact {
+    gap: 3px;
+  }
+
+  .consumo-formula-compact .math-label {
+    font-size: 0.8rem;
+  }
+
+  .compact-input {
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+    font-size: 0.7rem;
+  }
+
+  .compact-unit-select {
+    width: 56px;
+    min-width: 56px;
+    max-width: 56px;
+    padding: 1px 12px 1px 3px;
+    font-size: 0.63rem;
+  }
+
+  #unidadPotencia.compact-unit-select {
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+  }
+
+  #unidadTiempo.compact-unit-select {
+    width: 63px;
+    min-width: 63px;
+    max-width: 63px;
+    padding-right: 13px;
+  }
+
+  .precio-group .input-full {
+    min-height: 24px;
+    font-size: 0.68rem;
+  }
+}
+
+[data-theme="dark"] .consumo-inner .input-full,
+[data-theme="dark"] .consumo-inner .term-input,
+[data-theme="dark"] .consumo-inner .compact-input,
+[data-theme="dark"] .consumo-inner .compact-unit-select {
+  background: #1c2430;
+  color: #e5e7eb;
+  border-color: #4b586a;
+}
+
+[data-theme="dark"] .consumo-inner .formula-text,
+[data-theme="dark"] .consumo-inner .formula-legend,
+[data-theme="dark"] .consumo-inner .formula-practice,
+[data-theme="dark"] .consumo-inner .resultado-item,
+[data-theme="dark"] .consumo-inner .detail-card {
+  background: #1a1f26;
+  border-color: #2a313b;
+  color: #e5e7eb;
+}
+
+[data-theme="dark"] .consumo-inner .formula-legend strong,
+[data-theme="dark"] .consumo-inner .math-label,
+[data-theme="dark"] .consumo-inner .formula-equation,
+[data-theme="dark"] .consumo-inner .term-symbol {
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .consumo-inner .formula-prefix,
+[data-theme="dark"] .consumo-inner .practice-help,
+[data-theme="dark"] .consumo-inner .resultado-label,
+[data-theme="dark"] .consumo-inner #explicacionEnergia {
+  color: #a2acb8;
+}

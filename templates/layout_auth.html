@@ -4,6 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Auth | REBT{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("rebt_theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.style.colorScheme = t;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
@@ -27,8 +42,7 @@
       {% block auth_content %}{% endblock %}
     </section>
   </main>
+  <script src="{{ url_for('static', filename='theme.js') }}" defer></script>
 </body>
 </html>
-
-
 

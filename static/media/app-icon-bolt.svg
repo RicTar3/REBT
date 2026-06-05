@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Icono REBT">
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="#ffffff"/>
+  <g transform="translate(0 -24)">
+    <g transform="translate(256 256) rotate(3) scale(1.1) translate(-256 -256)">
+      <path d="M236 462h-22l22-154h-77a11 11 0 0 1-9-17l110-187a11 11 0 0 1 9-5h23a11 11 0 0 1 11 13l-21 142h75a11 11 0 0 1 9 17L246 457a11 11 0 0 1-10 5Z" fill="#000000"/>
+    </g>
+  </g>
+</svg>

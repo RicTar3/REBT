@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | REBT</title>
+  <link rel="icon" type="image/svg+xml" href="static/media/app-icon-bolt.svg">
+  <link rel="shortcut icon" href="static/media/app-icon-bolt.svg">
+  <link rel="apple-touch-icon" href="static/media/app-icon-bolt.svg">
+  <link rel="manifest" href="static/site.webmanifest">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("rebt_theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.style.colorScheme = t;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+
+<!-- Página de autenticación -->
+<body>
+  <main class="auth-page">
+    <section class="auth-card" aria-label="Inicio de sesión">
+      <h1>Iniciar sesión</h1>
+      <p>Accede para gestionar tu cuenta, preferencias y futuras funciones guardadas. Las herramientas rapidas tambien se pueden usar como invitado.</p>
+
+      
+
+      
+<form method="post" class="auth-form">
+  <input type="hidden" name="csrf_token" value="">
+  <label for="username">Usuario</label>
+  <input id="username" name="username" type="text" required autocomplete="username">
+
+  <label for="password">Contraseña</label>
+  <input id="password" name="password" type="password" required autocomplete="current-password">
+
+  <button type="submit" class="primary-btn">Entrar</button>
+</form>
+<!-- Enlace-->
+<p class="auth-alt">¿No tienes cuenta? <a href="register.html">Regístrate</a></p>
+
+    </section>
+  </main>
+  <script src="static/theme.js" defer></script>
+<script src="static/offline-auth.js" defer></script>
+</body>
+</html>
+

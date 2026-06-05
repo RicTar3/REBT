@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen REBT</title>
+    <link rel="icon" type="image/svg+xml" href="static/media/app-icon-bolt.svg">
+    <link rel="shortcut icon" href="static/media/app-icon-bolt.svg">
+    <link rel="apple-touch-icon" href="static/media/app-icon-bolt.svg">
+    <link rel="manifest" href="static/site.webmanifest">
+    <meta name="rebt-csrf-token" content="">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="static/stylecard.css">
+
+    
+<link rel="stylesheet" href="static/styleexamen.css">
+<meta name="theme-color" content="#2563eb">
+
+</head>
+<!-- Layout base -->
+<body>
+
+    <div class="top-header">
+        
+
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Examen REBT</h1>
+      <p class="bt10-title-meta">ITC-BT-10/19/22</p>
+    </div>
+  </div>
+  <a href="index.html" class="btn-volver">&larr; Volver</a>
+</div>
+
+
+    </div>
+
+    <div class="content-wrapper has-bottom-bar">
+        
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner examen-inner examen-done">
+            
+            <h2>Resumen del examen</h2>
+
+            <div class="exam-summary-card">
+              <p class="exam-summary-row"><span>Total previsión de carga:</span><strong id="examSumPrevision">-</strong></p>
+              <p class="exam-summary-row"><span>Total cálculo de intensidad:</span><strong id="examSumIntensidad">-</strong></p>
+              <p class="exam-summary-row"><span>Total cálculo de sección:</span><strong id="examSumSeccion">-</strong></p>
+              <p class="exam-summary-row"><span>Total cálculo de fusible:</span><strong id="examSumFusible">-</strong></p>
+              <p class="exam-summary-row"><span>Diámetro de tubo:</span><strong id="examSumDiametro">-</strong></p>
+            </div>
+
+            <a id="repeatExamBtn" class="start-btn exam-repeat-btn" href="BT10.html?exam=1">Repetir examen</a>
+            
+            <h2>Recorrido guiado</h2>
+            <p class="lead">Este modo te lleva paso a paso por la secuencia del examen:</p>
+
+            <ol class="steps">
+              <li>Cálculo de previsión de carga</li>
+              <li>Cálculo de intensidad</li>
+              <li>Cálculo de sección</li>
+              <li>Cálculo de fusible LGA</li>
+            </ol>
+
+            <p class="small-note">En cada pantalla verás un botón para continuar al siguiente paso del examen.</p>
+
+            <a class="start-btn" href="BT10.html?exam=1">Comenzar examen</a>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="static/examen-summary.js" defer></script>
+
+    </div>
+
+    <button type="button" id="toolFavoriteFab" class="tool-favorite-fab hidden" aria-pressed="false">
+        Guardar favorito
+    </button>
+
+    <nav class="bottom-bar" aria-label="Navegación inferior">
+        <a href="index.html" class="bottom-item">
+            <img src="static/media/home-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Inicio</span>
+        </a>
+        <a href="KPS6010.html" class="bottom-item">
+            <img src="static/media/tester-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Simulador</span>
+        </a>
+        
+        <a href="Ajustes.html" class="bottom-item account-entry-auth">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Ajustes</span>
+        </a>
+        
+        <a href="login.html" class="bottom-item account-entry-guest">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Entrar</span>
+        </a>
+        
+    </nav>
+    <script src="static/back-nav.js" defer></script>
+    <script src="static/examen-flow.js" defer></script>
+    <script src="static/theme.js" defer></script>
+    <script src="static/tool-catalog.js" defer></script>
+    <script src="static/tool-access.js" defer></script>
+<script src="static/offline-auth.js" defer></script>
+</body>
+</html>
+

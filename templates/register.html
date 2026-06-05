@@ -3,10 +3,11 @@
 {% block title %}Registro | REBT{% endblock %}
 {% block auth_aria %}Registro{% endblock %}
 {% block auth_title %}Crear cuenta{% endblock %}
-{% block auth_subtitle %}Registra un usuario para entrar en la app.{% endblock %}
+{% block auth_subtitle %}Crea una cuenta para conservar tu acceso y futuras funciones guardadas. Las herramientas tecnicas tambien se pueden usar sin registro.{% endblock %}
 <!-- Contenido del formulario -->
 {% block auth_content %}
 <form method="post" class="auth-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <label for="username">Usuario</label>
   <input id="username" name="username" type="text" required autocomplete="username" minlength="3">
 

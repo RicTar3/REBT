@@ -1,0 +1,467 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetot&eacute;rmico y Diferencial</title>
+    <link rel="icon" type="image/svg+xml" href="static/media/app-icon-bolt.svg">
+    <link rel="shortcut icon" href="static/media/app-icon-bolt.svg">
+    <link rel="apple-touch-icon" href="static/media/app-icon-bolt.svg">
+    <link rel="manifest" href="static/site.webmanifest">
+    <meta name="rebt-csrf-token" content="">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="static/stylecard.css">
+
+    
+<link rel="stylesheet" href="static/styleintensidad.css">
+<link rel="stylesheet" href="static/styleprotecciones.css?v=20260505i">
+<meta name="theme-color" content="#2563eb">
+
+</head>
+<!-- Layout base -->
+<body>
+
+    <div class="top-header">
+        
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Magnetot&eacute;rmico y Diferencial</h1>
+      <p class="bt10-title-meta">ITC-BT-22 &middot; Protecci&oacute;n orientativa</p>
+    </div>
+  </div>
+  <a href="index.html" class="btn-volver">&larr; Volver</a>
+</div>
+
+    </div>
+
+    <div class="content-wrapper has-bottom-bar">
+        
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row intensidad-row protecciones-row">
+        <div class="content-card intensidad-card protecciones-main-card">
+          <div class="card-inner intensidad-inner protecciones-inner">
+            <div class="grid-2 top-selects protecciones-top-selects">
+              <div class="form-group">
+                <label for="modoProteccion">Entrada de carga</label>
+                <select id="modoProteccion" class="input-full">
+                  <option value="potencia" selected>Potencia (P)</option>
+                  <option value="intensidad">Intensidad directa (Ib)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sistemaProteccion">Sistema</label>
+                <select id="sistemaProteccion" class="input-full">
+                  <option value="mono" selected>Monof&aacute;sico</option>
+                  <option value="tri">Trif&aacute;sico</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="usoProteccion">Uso del circuito</label>
+                <select id="usoProteccion" class="input-full">
+                  <option value="tomas" selected>Tomas de uso general</option>
+                  <option value="iluminacion">Iluminaci&oacute;n</option>
+                  <option value="general">Uso mixto</option>
+                  <option value="motor">Motor</option>
+                  <option value="climatizacion">Climatizaci&oacute;n</option>
+                  <option value="variador">Variador / electr&oacute;nica de potencia</option>
+                  <option value="ve">Recarga de veh&iacute;culo el&eacute;ctrico</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <h3>F&oacute;rmula utilizada</h3>
+              <div class="formula-layout protecciones-formula-layout">
+                <div id="formulaMostradaProteccion" class="formula-text protecciones-formula-text"></div>
+                <div class="formula-legend" aria-label="Leyenda del criterio">
+                  <p><strong>Ib</strong>: Intensidad de carga</p>
+                  <p><strong>In</strong>: Calibre del magnetot&eacute;rmico</p>
+                  <p><strong>Iz</strong>: Intensidad admisible del conductor</p>
+                  <p><strong>Icn</strong>: Poder de corte del magnetot&eacute;rmico</p>
+                  <p><strong>Ik</strong>: Cortocircuito previsto</p>
+                  <p><strong>Ra</strong>: Resistencia de tierra</p>
+                  <p><strong>I&Delta;n</strong>: Sensibilidad del diferencial</p>
+                  <p><strong>UL</strong>: Tensi&oacute;n l&iacute;mite convencional</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu c&aacute;lculo</h3>
+              <div class="formula-practice protecciones-practice">
+                <p id="practiceHelpProteccion" class="practice-help">Completa la carga. cos&phi; y &eta; = 1 si no aplican.</p>
+                <div class="practice-equation-wrap protecciones-equation-wrap">
+                  <span id="practiceLeftProteccion" class="formula-equation">Ib =</span>
+                  <span id="practiceFractionProteccion" class="formula-frac practice-frac">
+                    <span id="practiceNumProteccion" class="num"></span>
+                    <span id="practiceDenProteccion" class="den"></span>
+                  </span>
+                  <span id="practiceDirectProteccion" class="practice-product hidden"></span>
+                </div>
+
+                <div id="practicePoolProteccion" class="hidden">
+                  <span id="termPProteccion" class="practice-term">
+                    <span class="term-symbol">P</span>
+                    <input id="inputPProteccion" type="number" step="any" class="input-full input-clear term-input" value="3200" placeholder="W">
+                    <span class="term-unit">W</span>
+                  </span>
+                  <span id="termIbProteccion" class="practice-term">
+                    <span class="term-symbol">Ib</span>
+                    <input id="inputIbProteccion" type="number" step="any" class="input-full input-clear term-input" value="14" placeholder="A">
+                    <span class="term-unit">A</span>
+                  </span>
+                  <span id="termUProteccion" class="practice-term">
+                    <span class="term-symbol">U</span>
+                    <input id="inputUProteccion" type="number" step="any" class="input-full input-clear term-input" value="230" placeholder="V">
+                    <span class="term-unit">V</span>
+                  </span>
+                  <span id="termCosProteccion" class="practice-term">
+                    <span class="term-symbol">cos&phi;</span>
+                    <input id="inputCosProteccion" type="number" step="0.01" min="0.1" max="1" class="input-full input-clear term-input" value="1" placeholder="1">
+                  </span>
+                  <span id="termEtaProteccion" class="practice-term">
+                    <span class="term-symbol">&eta;</span>
+                    <input id="inputEtaProteccion" type="number" step="0.01" min="0.1" max="1" class="input-full input-clear term-input" value="1" placeholder="1">
+                  </span>
+                  <span id="termSqrt3Proteccion" class="practice-fixed">&radic;3</span>
+                </div>
+
+                <div class="protecciones-input-grid">
+                  <div class="form-group">
+                    <label for="izProteccion">Intensidad admisible Iz (A)</label>
+                    <input id="izProteccion" type="number" step="any" min="0" class="input-full" value="20">
+                  </div>
+                  <div class="form-group">
+                    <label for="ikProteccion">Cortocircuito previsto Ik (kA)</label>
+                    <input id="ikProteccion" type="number" step="any" min="0" class="input-full" value="4.5">
+                  </div>
+                </div>
+
+                <div class="advanced-block protecciones-advanced-block">
+                  <button type="button" id="toggleAvanzadasProteccionBtn" class="toggle-btn">Opciones avanzadas</button>
+                  <div id="bloqueAvanzadasProteccion" class="hidden advanced-content protecciones-advanced-grid">
+                    <div class="form-group">
+                      <label for="ubicacionProteccion">Ubicaci&oacute;n</label>
+                      <select id="ubicacionProteccion" class="input-full">
+                        <option value="final" selected>L&iacute;nea final</option>
+                        <option value="cabecera">Cabecera</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="esquemaProteccion">Esquema</label>
+                      <select id="esquemaProteccion" class="input-full">
+                        <option value="TT" selected>TT</option>
+                        <option value="TN">TN</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="curvaMagnetoProteccion">Curva MT</label>
+                      <select id="curvaMagnetoProteccion" class="input-full">
+                        <option value="auto" selected>Auto</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="funcionDiferencialProteccion">Funci&oacute;n RCD</label>
+                      <select id="funcionDiferencialProteccion" class="input-full">
+                        <option value="personas" selected>Protecci&oacute;n de personas</option>
+                        <option value="selectivo">Cabecera selectiva</option>
+                        <option value="incendio">Protecci&oacute;n contra incendio</option>
+                        <option value="no">Sin diferencial autom&aacute;tico</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="tipoDiferencialProteccion">Tipo RCD</label>
+                      <select id="tipoDiferencialProteccion" class="input-full">
+                        <option value="auto" selected>Auto</option>
+                        <option value="A">A</option>
+                        <option value="F">F</option>
+                        <option value="B">B</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="sensibilidadDiferencialProteccion">Sensibilidad RCD</label>
+                      <select id="sensibilidadDiferencialProteccion" class="input-full">
+                        <option value="auto" selected>Auto</option>
+                        <option value="0.03">30 mA</option>
+                        <option value="0.1">100 mA</option>
+                        <option value="0.3">300 mA</option>
+                        <option value="0.5">500 mA</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="selectividadDiferencialProteccion">Selectividad</label>
+                      <select id="selectividadDiferencialProteccion" class="input-full">
+                        <option value="auto" selected>Auto</option>
+                        <option value="estandar">Est&aacute;ndar</option>
+                        <option value="selectivo">Selectiva</option>
+                      </select>
+                    </div>
+                    <div id="raGroupProteccion" class="form-group">
+                      <label for="raProteccion">Resistencia de tierra Ra (&Omega;)</label>
+                      <input id="raProteccion" type="number" step="any" min="0" class="input-full" value="100">
+                    </div>
+                    <div id="ulGroupProteccion" class="form-group">
+                      <label for="ulProteccion">Tensi&oacute;n l&iacute;mite UL</label>
+                      <select id="ulProteccion" class="input-full">
+                        <option value="50" selected>50 V (emplazamiento normal)</option>
+                        <option value="24">24 V (emplazamiento especial)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="detail-card protecciones-result-card">
+              <div class="protecciones-result-main">
+                <span class="protecciones-result-label">Protecci&oacute;n recomendada</span>
+                <strong><span id="resultadoProteccion">-</span></strong>
+              </div>
+              <div class="protecciones-status-grid">
+                <div class="protecciones-status-item">
+                  <span>Magnetot&eacute;rmico</span>
+                  <span id="estadoMagnetoProteccion" class="protecciones-badge">-</span>
+                </div>
+                <div class="protecciones-status-item">
+                  <span>Diferencial</span>
+                  <span id="estadoDiferencialProteccion" class="protecciones-badge">-</span>
+                </div>
+                <div class="protecciones-status-item is-wide">
+                  <span>Conclusi&oacute;n</span>
+                  <strong id="observacionProteccion">-</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <h3>Resumen t&eacute;cnico</h3>
+              <div class="protecciones-summary-grid">
+                <div class="protecciones-summary-tile">
+                  <span class="protecciones-tile-label">Ib calculada</span>
+                  <strong id="ibResumenProteccion">-</strong>
+                  <p id="ibNotaProteccion">Carga base del circuito</p>
+                </div>
+                <div class="protecciones-summary-tile">
+                  <span class="protecciones-tile-label">Magnetot&eacute;rmico</span>
+                  <strong id="magnetoResumenProteccion">-</strong>
+                  <p id="magnetoNotaProteccion">Calibre, curva y polos</p>
+                </div>
+                <div class="protecciones-summary-tile">
+                  <span class="protecciones-tile-label">Poder de corte</span>
+                  <strong id="icnResumenProteccion">-</strong>
+                  <p id="icnNotaProteccion">Verificaci&oacute;n frente a Ik</p>
+                </div>
+                <div class="protecciones-summary-tile">
+                  <span class="protecciones-tile-label">Diferencial</span>
+                  <strong id="diferencialResumenProteccion">-</strong>
+                  <p id="diferencialNotaProteccion">Tipo, sensibilidad y polos</p>
+                </div>
+              </div>
+            </div>
+
+            <section id="proteccionesWorkspaceCard" class="detail-card protecciones-workspace-card" aria-label="Trabajo guardado">
+              <div class="protecciones-workspace-head">
+                <div>
+                  <h3>Trabajo guardado</h3>
+                  <p id="proteccionesWorkspaceMeta" class="practice-help">Guarda escenarios y calculos de Protecciones en tu cuenta.</p>
+                </div>
+              </div>
+
+              <p id="proteccionesGuestHint" class="practice-help hidden">
+                Inicia sesion para guardar y reabrir tus trabajos.
+                <a href="login.html">Entrar ahora</a>
+              </p>
+
+              <div id="proteccionesWorkspaceActions" class="hidden">
+                <div class="protecciones-project-row">
+                  <select id="proteccionesProjectSelect" class="input-full">
+                    <option value="">Sin proyecto</option>
+                  </select>
+                  <button id="proteccionesCreateProjectBtn" type="button" class="protecciones-secondary-btn">Nuevo proyecto</button>
+                </div>
+
+                <div class="protecciones-save-name-row">
+                  <input id="proteccionesSaveName" type="text" class="input-full" maxlength="160" placeholder="Ej. Cuadro planta baja">
+                </div>
+
+                <div class="protecciones-save-buttons">
+                  <button id="proteccionesSaveScenarioBtn" type="button" class="protecciones-secondary-btn">Guardar escenario</button>
+                  <button id="proteccionesSaveCalculationBtn" type="button" class="protecciones-secondary-btn is-strong">Guardar calculo</button>
+                </div>
+
+                <p id="proteccionesSaveStatus" class="practice-help hidden"></p>
+
+                <div class="protecciones-saved-grid">
+                  <section class="protecciones-saved-panel" aria-label="Escenarios guardados">
+                    <div class="protecciones-saved-panel-head">
+                      <h4>Escenarios</h4>
+                      <span class="protecciones-saved-caption">Estado listo para recalcular</span>
+                    </div>
+                    <div id="proteccionesScenarioList" class="protecciones-saved-list"></div>
+                    <p id="proteccionesScenarioEmpty" class="protecciones-saved-empty">Todavia no tienes escenarios guardados.</p>
+                  </section>
+
+                  <section class="protecciones-saved-panel" aria-label="Calculos guardados">
+                    <div class="protecciones-saved-panel-head">
+                      <h4>Calculos</h4>
+                      <span class="protecciones-saved-caption">Entrada + resultado</span>
+                    </div>
+                    <div id="proteccionesCalculationList" class="protecciones-saved-list"></div>
+                    <p id="proteccionesCalculationEmpty" class="protecciones-saved-empty">Todavia no tienes calculos guardados.</p>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <details id="cardExplicacionProteccion" class="detail-card protecciones-disclosure hidden">
+              <summary>Detalle del c&aacute;lculo</summary>
+              <div id="explicacionProteccion" class="explicacion-box"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="content-card protecciones-side-card">
+          <div class="card-inner protecciones-side-inner">
+            <div class="title-row">
+              <h2>Ficha r&aacute;pida</h2>
+            </div>
+
+            <div class="detail-card protecciones-side-focus">
+              <div class="protecciones-focus-grid">
+                <div class="protecciones-focus-tile">
+                  <span>Curva sugerida</span>
+                  <strong id="fichaCurvaProteccion">-</strong>
+                  <p id="fichaCurvaNotaProteccion"></p>
+                </div>
+                <div class="protecciones-focus-tile">
+                  <span>Diferencial</span>
+                  <strong id="fichaTipoProteccion">-</strong>
+                  <p id="fichaTipoNotaProteccion"></p>
+                </div>
+                <div class="protecciones-focus-tile">
+                  <span>Icn m&iacute;nimo</span>
+                  <strong id="fichaIcnProteccion">-</strong>
+                  <p id="fichaIcnNotaProteccion"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-card protecciones-side-block">
+              <h3>Curvas</h3>
+              <div class="protecciones-quick-list">
+                <div class="protecciones-quick-row" data-curve-row="B">
+                  <strong>B</strong>
+                  <span>Iluminaci&oacute;n y cargas poco inductivas</span>
+                </div>
+                <div class="protecciones-quick-row" data-curve-row="C">
+                  <strong>C</strong>
+                  <span>Tomas, climatizaci&oacute;n y uso general</span>
+                </div>
+                <div class="protecciones-quick-row" data-curve-row="D">
+                  <strong>D</strong>
+                  <span>Motores y cargas con alto pico de arranque</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-card protecciones-side-block">
+              <h3>Diferenciales</h3>
+              <div class="protecciones-quick-list">
+                <div class="protecciones-quick-row" data-type-row="A">
+                  <strong>A</strong>
+                  <span>Uso general con electr&oacute;nica habitual</span>
+                </div>
+                <div class="protecciones-quick-row" data-type-row="F">
+                  <strong>F</strong>
+                  <span>Climatizaci&oacute;n e inverter monof&aacute;sico</span>
+                </div>
+                <div class="protecciones-quick-row" data-type-row="B">
+                  <strong>B</strong>
+                  <span>VE, variadores y continua residual</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-card protecciones-side-block">
+              <h3>Calibres comerciales</h3>
+              <div id="calibresComercialesProteccion" class="protecciones-chip-grid" aria-label="Calibres comerciales"></div>
+            </div>
+
+            <div class="detail-card protecciones-side-block">
+              <h3>Icn comerciales</h3>
+              <div id="icnComercialesProteccion" class="protecciones-chip-grid" aria-label="Poderes de corte comerciales"></div>
+            </div>
+
+            <div class="detail-card protecciones-side-block">
+              <h3>Checks clave</h3>
+              <div class="protecciones-checklist">
+                <p><strong>1.</strong> Ib no debe superar In.</p>
+                <p><strong>2.</strong> In no debe superar Iz.</p>
+                <p><strong>3.</strong> Icn debe ser igual o mayor que Ik.</p>
+                <p><strong>4.</strong> En TT, Ra &middot; I&Delta;n debe quedar por debajo de UL.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="static/protecciones.js?v=20260505i" defer></script>
+
+    </div>
+
+    <button type="button" id="toolFavoriteFab" class="tool-favorite-fab hidden" aria-pressed="false">
+        Guardar favorito
+    </button>
+
+    <nav class="bottom-bar" aria-label="Navegación inferior">
+        <a href="index.html" class="bottom-item">
+            <img src="static/media/home-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Inicio</span>
+        </a>
+        <a href="KPS6010.html" class="bottom-item">
+            <img src="static/media/tester-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Simulador</span>
+        </a>
+        
+        <a href="Ajustes.html" class="bottom-item account-entry-auth">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Ajustes</span>
+        </a>
+        
+        <a href="login.html" class="bottom-item account-entry-guest">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Entrar</span>
+        </a>
+        
+    </nav>
+    <script src="static/back-nav.js" defer></script>
+    <script src="static/examen-flow.js" defer></script>
+    <script src="static/theme.js" defer></script>
+    <script src="static/tool-catalog.js" defer></script>
+    <script src="static/tool-access.js" defer></script>
+<script src="static/offline-auth.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,441 @@
+{% extends "layout_card.html" %}
+
+{% block title %}Puestas a Tierra{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styleintensidad.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='styletierra.css', v='20260505f') }}">
+<meta name="theme-color" content="#2563eb">
+{% endblock %}
+
+{% block header %}
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Puestas a Tierra</h1>
+      <p class="bt10-title-meta">Gu&iacute;a-BT-26 &middot; Tabla A</p>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="vertical-slider tierra-slider">
+  <section class="vertical-page tierra-page">
+    <div class="content-wrapper tierra-content-wrapper">
+      <div class="cards-row intensidad-row tierra-row">
+        <div class="content-card intensidad-card tierra-card full-card">
+          <div class="card-inner intensidad-inner tierra-inner">
+            <div class="grid-2 top-selects">
+              <div class="form-group full-width">
+                <label for="modoTierra">Modo de trabajo</label>
+                <select id="modoTierra" class="input-full">
+                  <option value="pro" selected>Predimensionado</option>
+                  <option value="verificacion">Comprobaci&oacute;n por longitud</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="terrenoTierra">Terreno</label>
+                <select id="terrenoTierra" class="input-full">
+                  <option value="organico">Terrenos org&aacute;nicos, arcillas y margas</option>
+                  <option value="arena" selected>Arenas arcillosas y graveras</option>
+                  <option value="caliza">Calizas agrietadas y rocas eruptivas</option>
+                  <option value="grava">Grava y arena sil&iacute;cea</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pararrayosTierra">Protecci&oacute;n exterior</label>
+                <select id="pararrayosTierra" class="input-full">
+                  <option value="sin">Sin pararrayos</option>
+                  <option value="con" selected>Con pararrayos</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="bloqueProTierra" class="detail-card tierra-pro-panel">
+              <h3>Predimensionado</h3>
+              <div class="grid-2 tierra-pro-grid">
+                <div class="form-group">
+                  <label for="objetivoRtEntradaTierra">Rt objetivo (&Omega;)</label>
+                  <input id="objetivoRtEntradaTierra" type="number" step="any" min="0.1" class="input-full" value="15">
+                </div>
+                <div class="form-group">
+                  <label for="objetivoRtAdoptadoTierra">Rt adoptado</label>
+                  <input id="objetivoRtAdoptadoTierra" type="text" class="input-full input-disabled" value="&lt; 15 &Omega;" readonly>
+                </div>
+              </div>
+              <p id="criterioObjetivoTierra" class="practice-help tierra-pro-note">Se parte del objetivo reglamentario y, si pides un Rt m&aacute;s bajo, se aplica un ajuste conservador sobre la tabla.</p>
+            </div>
+
+            <div class="formula-box">
+              <h3>Criterio utilizado</h3>
+              <div class="formula-layout">
+                <div id="formulaMostradaTierra" class="formula-text"></div>
+                <div class="formula-legend" aria-label="Leyenda del criterio">
+                  <p><strong>L</strong>: Longitud enterrada disponible (m)</p>
+                  <p><strong>n</strong>: N&uacute;mero de picas de 2 m</p>
+                  <p><strong>L tabla</strong>: Longitud m&iacute;nima exigida</p>
+                  <p><strong>&Delta;L</strong>: Longitud adicional necesaria</p>
+                  <p><strong>f</strong>: Factor de exigencia Rt</p>
+                  <p><strong>Rt</strong>: &lt; 37 &Omega; sin pararrayos</p>
+                  <p><strong>Rt</strong>: &lt; 15 &Omega; con pararrayos</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu c&aacute;lculo</h3>
+              <div class="formula-practice tierra-practice">
+                <p class="practice-help">Introduce la longitud real en planta del conductor enterrado o anillo.</p>
+                <div class="form-group tierra-input-group">
+                  <label for="longitudTierra">Longitud real (L)</label>
+                  <input id="longitudTierra" type="number" step="any" min="0" class="input-full" placeholder="33">
+                </div>
+                <div class="tierra-equation">
+                  <span class="formula-equation">L<sub>real</sub></span>
+                  <span class="practice-fixed">=</span>
+                  <span id="valorLongitudRealTierra" class="tierra-inline-value">0 m</span>
+                  <span class="practice-fixed">&ge;</span>
+                  <span class="formula-equation">L<sub>tabla</sub></span>
+                  <span class="practice-fixed">=</span>
+                  <span id="valorLongitudTablaTierra" class="tierra-inline-value">-</span>
+                </div>
+                <p id="estadoComparacionTierra" class="tierra-compare-note">Selecciona el terreno e introduce la longitud para buscar la fila m&iacute;nima aplicable.</p>
+                <p class="tierra-side-hint">Consulta la Tabla A en el card lateral. En m&oacute;vil, desliza horizontalmente para verla.</p>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <p class="resultado-principal">
+              <span id="resultadoLabelTierra">Picas m&iacute;nimas</span>:
+              <strong><span id="resultadoTierra">-</span> <span id="resultadoUnidadTierra">picas</span></strong>
+            </p>
+
+            <div id="resumenTierra" class="detail-card hidden">
+              <div class="tierra-summary">
+                <p><strong><span id="labelLongitudMinimaTierra">Longitud m&iacute;nima seg&uacute;n tabla</span>:</strong> <span id="longitudMinimaTierra">-</span></p>
+                <p><strong>Longitud adicional necesaria:</strong> <span id="longitudExtraTierra">-</span></p>
+                <p><strong><span id="labelObjetivoRtTierra">Objetivo Rt</span>:</strong> <span id="objetivoRtTierra">-</span></p>
+                <p><strong>Fila aplicada:</strong> <span id="filaAplicadaTierra">-</span></p>
+              </div>
+            </div>
+
+            <div id="cardDiagnosticoTierra" class="detail-card hidden">
+              <h3>Diagn&oacute;stico</h3>
+              <div class="tierra-diagnostic">
+                <p><strong>Estado:</strong> <span id="estadoDiagnosticoTierra" class="tierra-status-badge">-</span></p>
+                <p><strong>Margen de longitud:</strong> <span id="margenLongitudTierra">-</span></p>
+                <p><strong>Severidad:</strong> <span id="severidadTierra">-</span></p>
+                <p><strong>Lectura t&eacute;cnica:</strong> <span id="lecturaDiagnosticoTierra">-</span></p>
+              </div>
+            </div>
+
+            <div id="avisoTierra" class="detail-card tierra-alert hidden">
+              <h3 id="avisoTituloTierra">Aviso</h3>
+              <p id="avisoTextoTierra"></p>
+            </div>
+
+            <div id="cardPropuestaTierra" class="detail-card hidden">
+              <h3>Propuesta t&eacute;cnica</h3>
+              <ul id="propuestaListaTierra" class="tierra-proposal-list"></ul>
+            </div>
+
+            <div id="cardAlternativasTierra" class="detail-card hidden">
+              <h3>Alternativas de dise&ntilde;o</h3>
+              <div id="alternativasGridTierra" class="tierra-alt-grid"></div>
+            </div>
+
+            <section id="tierraWorkspaceCard" class="detail-card tierra-workspace-card" aria-label="Trabajo guardado">
+              <div class="tierra-workspace-head">
+                <div>
+                  <h3>Trabajo guardado</h3>
+                  <p id="tierraWorkspaceMeta" class="practice-help">Guarda escenarios y calculos de Puestas a tierra en tu cuenta.</p>
+                </div>
+              </div>
+
+              <p id="tierraGuestHint" class="practice-help hidden">
+                Inicia sesion para guardar y reabrir tus trabajos.
+                <a href="{{ url_for('login', next=request.path) }}">Entrar ahora</a>
+              </p>
+
+              <div id="tierraWorkspaceActions" class="hidden">
+                <div class="tierra-project-row">
+                  <select id="tierraProjectSelect" class="input-full">
+                    <option value="">Sin proyecto</option>
+                  </select>
+                  <button id="tierraCreateProjectBtn" type="button" class="tierra-secondary-btn">Nuevo proyecto</button>
+                </div>
+
+                <div class="tierra-save-name-row">
+                  <input id="tierraSaveName" type="text" class="input-full" maxlength="160" placeholder="Ej. Anillo edificio norte">
+                </div>
+
+                <div class="tierra-save-buttons">
+                  <button id="tierraSaveScenarioBtn" type="button" class="tierra-secondary-btn">Guardar escenario</button>
+                  <button id="tierraSaveCalculationBtn" type="button" class="tierra-secondary-btn is-strong">Guardar calculo</button>
+                </div>
+
+                <p id="tierraSaveStatus" class="practice-help hidden"></p>
+
+                <div class="tierra-saved-grid">
+                  <section class="tierra-saved-panel" aria-label="Escenarios guardados">
+                    <div class="tierra-saved-panel-head">
+                      <h4>Escenarios</h4>
+                      <span class="tierra-saved-caption">Estado listo para recalcular</span>
+                    </div>
+                    <div id="tierraScenarioList" class="tierra-saved-list"></div>
+                    <p id="tierraScenarioEmpty" class="tierra-saved-empty">Todavia no tienes escenarios guardados.</p>
+                  </section>
+
+                  <section class="tierra-saved-panel" aria-label="Calculos guardados">
+                    <div class="tierra-saved-panel-head">
+                      <h4>Calculos</h4>
+                      <span class="tierra-saved-caption">Entrada + resultado</span>
+                    </div>
+                    <div id="tierraCalculationList" class="tierra-saved-list"></div>
+                    <p id="tierraCalculationEmpty" class="tierra-saved-empty">Todavia no tienes calculos guardados.</p>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <div id="cardExplicacionTierra" class="detail-card hidden">
+              <h3>Detalle del c&aacute;lculo</h3>
+              <div id="explicacionTierra" class="explicacion-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card tierra-table-card">
+          <div class="card-inner tierra-table-inner">
+            <div class="title-row">
+              <h2>Tabla A</h2>
+            </div>
+
+            <p class="practice-help tierra-table-intro">Referencia visual de la Gu&iacute;a-BT-26 para conductor enterrado horizontalmente y picas verticales de 2 m.</p>
+
+            <div class="tierra-table-wrap">
+              <table class="earth-table" aria-label="Tabla A de puestas a tierra">
+                <thead>
+                  <tr>
+                    <th rowspan="3" class="earth-stub">N&ordm; picas<br>de 2 m</th>
+                    <th colspan="2">Terrenos org&aacute;nicos, arcillas y margas</th>
+                    <th colspan="2">Arenas arcillosas y graveras</th>
+                    <th colspan="2">Calizas agrietadas y rocas eruptivas</th>
+                    <th colspan="2">Grava y arena sil&iacute;cea</th>
+                  </tr>
+                  <tr>
+                    <th colspan="2">Pararrayos</th>
+                    <th colspan="2">Pararrayos</th>
+                    <th colspan="2">Pararrayos</th>
+                    <th colspan="2">Pararrayos</th>
+                  </tr>
+                  <tr>
+                    <th data-terrain="organico" data-mode="sin">SIN</th>
+                    <th data-terrain="organico" data-mode="con">CON</th>
+                    <th data-terrain="arena" data-mode="sin">SIN</th>
+                    <th data-terrain="arena" data-mode="con">CON</th>
+                    <th data-terrain="caliza" data-mode="sin">SIN</th>
+                    <th data-terrain="caliza" data-mode="con">CON</th>
+                    <th data-terrain="grava" data-mode="sin">SIN</th>
+                    <th data-terrain="grava" data-mode="con">CON</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-picas="0">
+                    <th>0</th>
+                    <td data-terrain="organico" data-mode="sin">25*</td>
+                    <td data-terrain="organico" data-mode="con">34</td>
+                    <td data-terrain="arena" data-mode="sin">28</td>
+                    <td data-terrain="arena" data-mode="con">67</td>
+                    <td data-terrain="caliza" data-mode="sin">54</td>
+                    <td data-terrain="caliza" data-mode="con">134</td>
+                    <td data-terrain="grava" data-mode="sin">162</td>
+                    <td data-terrain="grava" data-mode="con">400</td>
+                  </tr>
+                  <tr data-picas="1">
+                    <th>1</th>
+                    <td data-terrain="organico" data-mode="sin">+</td>
+                    <td data-terrain="organico" data-mode="con">30</td>
+                    <td data-terrain="arena" data-mode="sin">25*</td>
+                    <td data-terrain="arena" data-mode="con">63</td>
+                    <td data-terrain="caliza" data-mode="sin">50</td>
+                    <td data-terrain="caliza" data-mode="con">130</td>
+                    <td data-terrain="grava" data-mode="sin">158</td>
+                    <td data-terrain="grava" data-mode="con">396</td>
+                  </tr>
+                  <tr data-picas="2">
+                    <th>2</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con">26*</td>
+                    <td data-terrain="arena" data-mode="sin">+</td>
+                    <td data-terrain="arena" data-mode="con">59</td>
+                    <td data-terrain="caliza" data-mode="sin">46</td>
+                    <td data-terrain="caliza" data-mode="con">126</td>
+                    <td data-terrain="grava" data-mode="sin">154</td>
+                    <td data-terrain="grava" data-mode="con">392</td>
+                  </tr>
+                  <tr data-picas="3">
+                    <th>3</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con">+</td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con">55</td>
+                    <td data-terrain="caliza" data-mode="sin">42</td>
+                    <td data-terrain="caliza" data-mode="con">122</td>
+                    <td data-terrain="grava" data-mode="sin">150</td>
+                    <td data-terrain="grava" data-mode="con">388</td>
+                  </tr>
+                  <tr data-picas="4">
+                    <th>4</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con">51</td>
+                    <td data-terrain="caliza" data-mode="sin">38</td>
+                    <td data-terrain="caliza" data-mode="con">118</td>
+                    <td data-terrain="grava" data-mode="sin">146</td>
+                    <td data-terrain="grava" data-mode="con">384</td>
+                  </tr>
+                  <tr data-picas="5">
+                    <th>5</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con">47</td>
+                    <td data-terrain="caliza" data-mode="sin">34</td>
+                    <td data-terrain="caliza" data-mode="con">114</td>
+                    <td data-terrain="grava" data-mode="sin">142</td>
+                    <td data-terrain="grava" data-mode="con">380</td>
+                  </tr>
+                  <tr data-picas="6">
+                    <th>6</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con">43</td>
+                    <td data-terrain="caliza" data-mode="sin">30*</td>
+                    <td data-terrain="caliza" data-mode="con">110</td>
+                    <td data-terrain="grava" data-mode="sin">138</td>
+                    <td data-terrain="grava" data-mode="con">376</td>
+                  </tr>
+                  <tr data-picas="7">
+                    <th>7</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con">39</td>
+                    <td data-terrain="caliza" data-mode="sin">+</td>
+                    <td data-terrain="caliza" data-mode="con">106</td>
+                    <td data-terrain="grava" data-mode="sin">134</td>
+                    <td data-terrain="grava" data-mode="con">372</td>
+                  </tr>
+                  <tr data-picas="8">
+                    <th>8</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con">35*</td>
+                    <td data-terrain="caliza" data-mode="sin"></td>
+                    <td data-terrain="caliza" data-mode="con">105</td>
+                    <td data-terrain="grava" data-mode="sin">130</td>
+                    <td data-terrain="grava" data-mode="con">368</td>
+                  </tr>
+                  <tr data-picas="9">
+                    <th>9</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con">+</td>
+                    <td data-terrain="caliza" data-mode="sin"></td>
+                    <td data-terrain="caliza" data-mode="con">98</td>
+                    <td data-terrain="grava" data-mode="sin">126</td>
+                    <td data-terrain="grava" data-mode="con">364</td>
+                  </tr>
+                  <tr data-picas="10">
+                    <th>10</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con"></td>
+                    <td data-terrain="caliza" data-mode="sin"></td>
+                    <td data-terrain="caliza" data-mode="con">94</td>
+                    <td data-terrain="grava" data-mode="sin">122</td>
+                    <td data-terrain="grava" data-mode="con">360</td>
+                  </tr>
+                  <tr data-picas="15">
+                    <th>15</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con"></td>
+                    <td data-terrain="caliza" data-mode="sin"></td>
+                    <td data-terrain="caliza" data-mode="con">74*</td>
+                    <td data-terrain="grava" data-mode="sin">102</td>
+                    <td data-terrain="grava" data-mode="con">340</td>
+                  </tr>
+                  <tr data-picas="20">
+                    <th>20</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con"></td>
+                    <td data-terrain="caliza" data-mode="sin"></td>
+                    <td data-terrain="caliza" data-mode="con">+</td>
+                    <td data-terrain="grava" data-mode="sin">82*</td>
+                    <td data-terrain="grava" data-mode="con">320</td>
+                  </tr>
+                  <tr data-picas="30">
+                    <th>30</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con"></td>
+                    <td data-terrain="caliza" data-mode="sin"></td>
+                    <td data-terrain="caliza" data-mode="con"></td>
+                    <td data-terrain="grava" data-mode="sin">+</td>
+                    <td data-terrain="grava" data-mode="con">280</td>
+                  </tr>
+                  <tr data-picas="40">
+                    <th>40</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con"></td>
+                    <td data-terrain="caliza" data-mode="sin"></td>
+                    <td data-terrain="caliza" data-mode="con"></td>
+                    <td data-terrain="grava" data-mode="sin"></td>
+                    <td data-terrain="grava" data-mode="con">240</td>
+                  </tr>
+                  <tr data-picas="50">
+                    <th>50</th>
+                    <td data-terrain="organico" data-mode="sin"></td>
+                    <td data-terrain="organico" data-mode="con"></td>
+                    <td data-terrain="arena" data-mode="sin"></td>
+                    <td data-terrain="arena" data-mode="con"></td>
+                    <td data-terrain="caliza" data-mode="sin"></td>
+                    <td data-terrain="caliza" data-mode="con"></td>
+                    <td data-terrain="grava" data-mode="sin"></td>
+                    <td data-terrain="grava" data-mode="con">200*</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tierra-table-notes detail-card">
+              <p><strong>*</strong> Aumentar la longitud del conductor enterrado.</p>
+              <p><strong>+</strong> No aplicable.</p>
+              <p><strong>Objetivo:</strong> Rt &lt; 15 &Omega; con pararrayos y Rt &lt; 37 &Omega; sin pararrayos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='tierra.js', v='20260505f') }}" defer></script>
+{% endblock %}

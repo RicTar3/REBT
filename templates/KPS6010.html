@@ -1,0 +1,488 @@
+﻿{% extends "layout_card.html" %}
+
+{% block title %}Comprobador Multifunción{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='kps6010.css') }}">
+<meta name="theme-color" content="#1f311f">
+{% endblock %}
+
+{% block header %}
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Comprobador Multifunción</h1>
+      <p class="bt10-title-meta">Simulador - modo práctico</p>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="kps6010-page kps6010-page-streamlined">
+  <div class="app-shell is-positioning-start">
+    <section class="panel maintenance-area">
+      <div class="maintenance-sheet">
+        <h2>Verificaci&oacute;n y mantenimiento</h2>
+
+        <section class="maintenance-group">
+          <h3>Sin tensi&oacute;n</h3>
+          <div class="maintenance-table-wrap">
+            <table class="maintenance-table maintenance-table-check">
+              <colgroup>
+                <col class="maintenance-col-verification">
+                <col class="maintenance-col-value">
+                <col class="maintenance-col-unit">
+                <col class="maintenance-col-result">
+                <col class="maintenance-col-result">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th rowspan="2">Verificaci&oacute;n</th>
+                  <th rowspan="2">Valor</th>
+                  <th rowspan="2">Unidades</th>
+                  <th colspan="2">Resultado</th>
+                </tr>
+                <tr>
+                  <th>Correcto</th>
+                  <th>Incorrecto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Continuidad del conductor de protecci&oacute;n</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Aislamiento F-N, F-CP, N-CP</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="maintenance-group">
+          <h3>Con tensi&oacute;n</h3>
+          <div class="maintenance-table-wrap">
+            <table class="maintenance-table maintenance-table-check">
+              <colgroup>
+                <col class="maintenance-col-verification">
+                <col class="maintenance-col-value">
+                <col class="maintenance-col-unit">
+                <col class="maintenance-col-result">
+                <col class="maintenance-col-result">
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td>Tensi&oacute;n de contacto</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Impedancia de l&iacute;nea</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Tiempo de disparo<br>de diferenciales</td>
+                  <td class="maintenance-trip-cell">
+                    <span>D1</span>
+                    <span>D2</span>
+                    <span>D3</span>
+                  </td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Resistencia de puesta a<br>tierra (m&eacute;todo bucle)</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Lux en sala</td>
+                  <td></td>
+                  <td></td>
+                  <td class="maintenance-na" colspan="2">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="maintenance-group maintenance-group-criteria">
+          <h3>Valores tabla de mantenimiento</h3>
+          <div class="maintenance-table-wrap">
+            <table class="maintenance-table maintenance-criteria-table">
+              <colgroup>
+                <col class="maintenance-criteria-label">
+                <col class="maintenance-criteria-subhead">
+                <col span="9" class="maintenance-criteria-value">
+              </colgroup>
+              <tbody>
+                <tr>
+                  <th rowspan="2">Verificaci&oacute;n</th>
+                  <th colspan="10">Criterios</th>
+                </tr>
+                <tr>
+                  <th class="maintenance-subhead">Corriente del dispositivo de protecci&oacute;n</th>
+                  <th>6</th>
+                  <th>10</th>
+                  <th>16</th>
+                  <th>20</th>
+                  <th>25</th>
+                  <th>32</th>
+                  <th>40</th>
+                  <th>50</th>
+                  <th>63</th>
+                </tr>
+                <tr>
+                  <td rowspan="2">Impedancia de l&iacute;nea</td>
+                  <td class="maintenance-subhead">Zs</td>
+                  <td>&lt;3,81</td>
+                  <td>&lt;2,30</td>
+                  <td>&lt;1,43</td>
+                  <td>&lt;1,15</td>
+                  <td>&lt;0,92</td>
+                  <td>&lt;0,72</td>
+                  <td>&lt;0,57</td>
+                  <td>&lt;0,46</td>
+                  <td>&lt;0,36</td>
+                </tr>
+                <tr class="maintenance-hidden-row">
+                  <td colspan="10"></td>
+                </tr>
+                <tr>
+                  <td>Resistencia de tierra (bucle)</td>
+                  <td colspan="10">Rt &lt; 75 &Omega;</td>
+                </tr>
+                <tr>
+                  <td>Aislamiento de conductores</td>
+                  <td colspan="10">Ra &gt; 0,5 M&Omega;</td>
+                </tr>
+                <tr>
+                  <td>Continuidad</td>
+                  <td colspan="10">RLow &lt; 200 m&Omega;</td>
+                </tr>
+                <tr>
+                  <td>Tensi&oacute;n de contacto</td>
+                  <td colspan="4">Locales mojados: Vc &lt; 24 V</td>
+                  <td colspan="6">Dem&aacute;s emplazamientos: Vc &lt; 50 V</td>
+                </tr>
+                <tr>
+                  <td>Disparo de diferenciales</td>
+                  <td colspan="10">I disparo &lt; 300 mA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel controls">
+      <h2>Simulador Comprobador Multifunción</h2>
+      <p class="subtle">Flujo completo de pruebas con conexion interactiva y validacion IEC.</p>
+
+      <label for="testSelector">Modo de medida</label>
+      <select id="testSelector"></select>
+
+      <label for="circuitSelector">Escenario de circuito</label>
+      <select id="circuitSelector"></select>
+
+      <div id="paramGrid" class="param-grid"></div>
+
+      <div class="actions">
+        <button id="runTestBtn" class="primary">TEST</button>
+        <button id="clearWiresBtn">Limpiar cables</button>
+        <button id="hintBtn">Ver pista de conexion</button>
+        <button id="iecInfoBtn">Reglas IEC</button>
+      </div>
+
+      <div class="guide">
+        <h3>Guia de conexion</h3>
+        <ul id="connectionGuide"></ul>
+      </div>
+
+      <div class="history">
+        <h3>Ultimos resultados</h3>
+        <ul id="historyList"></ul>
+      </div>
+    </section>
+
+    <section class="panel device-area">
+      <button id="connectionErrorCta" class="connection-error-cta" type="button" hidden>-> Desliza para cuadro eléctrico</button>
+      <div class="device-shell">
+        <div class="brand">Comprobador Multifunción</div>
+        <div class="device-stack">
+          <div class="device-screen">
+            <div class="screen-top">
+              <span id="functionLine">R aislamiento</span>
+              <span id="statusBadge" class="status ready">HI</span>
+            </div>
+
+            <div class="screen-main">
+              <div class="results">
+                <div id="mainResult" class="main-result">R: --- MOhm</div>
+                <div id="subResults" class="sub-results"></div>
+              </div>
+              <div class="monitor">
+                <div class="monitor-head">
+                  <div class="terminal-row">
+                    <span class="dot l" data-phase="L"></span>
+                    <span id="monitorL" class="monitor-reading monitor-reading-top">--</span>
+                    <span class="dot pe" data-phase="PE"></span>
+                    <span id="monitorN" class="monitor-reading monitor-reading-top">--</span>
+                    <span class="dot n" data-phase="N"></span>
+                  </div>
+                  <div class="monitor-midline">
+                    <span class="monitor-underline" aria-hidden="true"></span>
+                    <span id="monitorLN" class="monitor-reading monitor-reading-ln">--</span>
+                    <span class="monitor-underline" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div id="optionSnapshot" class="option-snapshot"></div>
+              </div>
+            </div>
+
+            <button id="insulationConfigTip" class="insulation-config-tip" type="button" hidden>Usa 500 V y límite 0,5 MΩ</button>
+            <div id="lineDistanceTip" class="line-distance-tip" hidden>
+              <span class="line-distance-tip-label">Distancia al cuadro</span>
+              <div class="line-distance-tip-options">
+                <button type="button" class="line-distance-tip-btn" data-line-distance="1">1 m</button>
+                <button type="button" class="line-distance-tip-btn" data-line-distance="5">5 m</button>
+                <button type="button" class="line-distance-tip-btn" data-line-distance="12">12 m</button>
+              </div>
+            </div>
+            <div class="screen-bottom">
+              <div class="screen-indicators" aria-hidden="true">
+                <span id="softPlay" class="screen-indicator indicator-play"></span>
+                <span id="softComp" class="screen-indicator indicator-label"></span>
+                <span id="softAux" class="screen-indicator indicator-aux"></span>
+                <span id="softCancel" class="screen-indicator indicator-cancel">&#10006;</span>
+              </div>
+              <div class="screen-message">
+                <div id="screenMessage" class="screen-message-track">Pulsa TEST para iniciar la medida</div>
+              </div>
+              <div class="meta">
+                <span id="clock">--:--</span>
+                <span id="battery" class="battery-icon" aria-label="Nivel de bateria">
+                  <span id="batteryFill" class="battery-fill"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-below">
+            <div class="side-console left-console">
+              <div class="console-row top-row">
+                <button type="button" class="machine-key key-small" data-action="mem-key">MEM</button>
+                <button type="button" class="machine-key key-small" data-action="comp-key">COMP</button>
+                <button type="button" class="machine-key key-small" data-action="hlp-key">HLP</button>
+              </div>
+              <div class="console-row center-row">
+                <button type="button" class="machine-key key-nav" data-action="up-key" aria-label="Arriba">&#9650;</button>
+              </div>
+              <div class="console-row center-row">
+                <button type="button" class="machine-key key-nav" data-action="left-key" aria-label="Izquierda">&#9664;</button>
+                <button type="button" class="machine-key test-key" data-action="test-key">TEST</button>
+                <button type="button" class="machine-key key-nav" data-action="right-key" aria-label="Derecha">&#9654;</button>
+              </div>
+              <div class="console-row center-row">
+                <button type="button" class="machine-key key-nav" data-action="down-key" aria-label="Abajo">&#9660;</button>
+              </div>
+            </div>
+
+            <div class="side-console right-console">
+              <div class="console-row top-row">
+                <button type="button" class="machine-key key-small" data-action="r1-key">R1</button>
+                <button type="button" class="machine-key key-small" data-action="r2-key">R2</button>
+                <button type="button" class="machine-key key-small" data-action="r3-key">R3</button>
+              </div>
+              <div class="console-row right-mid">
+                <button type="button" class="machine-key key-wide key-fct" data-action="fct-key" aria-label="Cambiar modo de medicion">
+                  <span aria-hidden="true">&#9664;</span><span>FCT</span><span aria-hidden="true">&#9654;</span>
+                </button>
+              </div>
+              <div class="console-row right-bottom">
+                <button type="button" class="machine-key key-power" data-action="power-key">POWER</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel board-area">
+      <h3>Cuadro general interactivo</h3>
+      <div class="board-nav">
+        <button id="boardPrevBtn" class="board-arrow" type="button" aria-label="Circuito anterior">&#9664;</button>
+        <span id="boardPageLabel" class="board-page">1 / 4</span>
+        <button id="boardNextBtn" class="board-arrow" type="button" aria-label="Siguiente circuito">&#9654;</button>
+        <button id="boardUndoBtn" class="board-history-btn" type="button" aria-label="Deshacer conexion">&#8630;</button>
+        <button id="boardRedoBtn" class="board-history-btn" type="button" aria-label="Rehacer conexion">&#8631;</button>
+        <button id="boardClearConnectionsBtn" class="board-clear-btn board-clear-btn-nav" type="button">Limpiar cables</button>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board-carousel" id="boardCarousel">
+          <div class="board-track" id="boardTrack">
+            <article class="board-slide is-active" data-board-slide="0">
+              <div class="board-workspace">
+                <svg class="board-wire-canvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="board-wire-layer"></g>
+                </svg>
+                <div class="board-image-stage">
+                  <img class="board-circuit-image" src="{{ url_for('static', filename='media/circuito1.jpg', v='20260416cp') }}" alt="Circuito 1 con interruptor y lampara">
+                  <div class="board-overlay">
+                    <button type="button" class="board-switch sw-iga" data-switch="iga" data-label="IGA" aria-label="IGA"></button>
+                    <button type="button" class="board-switch sw-id" data-switch="id" data-label="ID" aria-label="Diferencial"></button>
+                    <button type="button" class="id-test-btn" data-id-test="id" aria-label="Boton TEST diferencial"></button>
+                    <button type="button" class="board-switch sw-c1" data-switch="c1" data-label="C10" aria-label="PIA C10"></button>
+                    <button type="button" class="board-switch sw-c2" data-switch="c2" data-label="C16" aria-label="PIA C16 tomas"></button>
+                    <button type="button" class="board-switch sw-c3" data-switch="c3" data-label="C25" aria-label="PIA C25"></button>
+                    <button type="button" class="board-switch sw-c4" data-switch="c4" data-label="C20" aria-label="PIA C20"></button>
+                    <button type="button" class="board-switch sw-c5" data-switch="c5" data-label="C16" aria-label="PIA C16"></button>
+                    <button type="button" class="circuit-switch cs-s0a" data-circuit-switch="s0a" data-label="S1" aria-label="Interruptor S1"></button>
+                    <span class="lamp-indicator lamp-s0" data-lamp-slide="0" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="board-kps-rack" data-board-rack></div>
+              </div>
+            </article>
+
+            <article class="board-slide" data-board-slide="1">
+              <div class="board-workspace">
+                <svg class="board-wire-canvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="board-wire-layer"></g>
+                </svg>
+                <div class="board-image-stage">
+                  <img class="board-circuit-image" src="{{ url_for('static', filename='media/circuito2.jpg', v='20260416cp') }}" alt="Circuito 2 con conmutado y lampara">
+                  <div class="board-overlay">
+                    <button type="button" class="board-switch sw-iga" data-switch="iga" data-label="IGA" aria-label="IGA"></button>
+                    <button type="button" class="board-switch sw-id" data-switch="id" data-label="ID" aria-label="Diferencial"></button>
+                    <button type="button" class="id-test-btn" data-id-test="id" aria-label="Boton TEST diferencial"></button>
+                    <button type="button" class="board-switch sw-c1" data-switch="c1" data-label="C10" aria-label="PIA C10"></button>
+                    <button type="button" class="board-switch sw-c2" data-switch="c2" data-label="C16" aria-label="PIA C16 tomas"></button>
+                    <button type="button" class="board-switch sw-c3" data-switch="c3" data-label="C25" aria-label="PIA C25"></button>
+                    <button type="button" class="board-switch sw-c4" data-switch="c4" data-label="C20" aria-label="PIA C20"></button>
+                    <button type="button" class="board-switch sw-c5" data-switch="c5" data-label="C16" aria-label="PIA C16"></button>
+                    <button type="button" class="circuit-switch cs-s1a" data-circuit-switch="s1a" data-label="S1" aria-label="Conmutador izquierdo"></button>
+                    <button type="button" class="circuit-switch cs-s1b" data-circuit-switch="s1b" data-label="S2" aria-label="Conmutador derecho"></button>
+                    <span class="lamp-indicator lamp-s1" data-lamp-slide="1" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="board-kps-rack" data-board-rack></div>
+              </div>
+            </article>
+
+            <article class="board-slide" data-board-slide="2">
+              <div class="board-workspace">
+                <svg class="board-wire-canvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="board-wire-layer"></g>
+                </svg>
+                <div class="board-image-stage">
+                  <img class="board-circuit-image" src="{{ url_for('static', filename='media/circuito3.jpg', v='20260414am') }}" alt="Circuito 3 de enchufe">
+                  <div class="board-overlay">
+                    <button type="button" class="board-switch sw-iga" data-switch="iga" data-label="IGA" aria-label="IGA"></button>
+                    <button type="button" class="board-switch sw-id" data-switch="id" data-label="ID" aria-label="Diferencial"></button>
+                    <button type="button" class="id-test-btn" data-id-test="id" aria-label="Boton TEST diferencial"></button>
+                    <button type="button" class="board-switch sw-c1" data-switch="c1" data-label="C10" aria-label="PIA C10"></button>
+                    <button type="button" class="board-switch sw-c2" data-switch="c2" data-label="C16" aria-label="PIA C16 tomas"></button>
+                    <button type="button" class="board-switch sw-c3" data-switch="c3" data-label="C25" aria-label="PIA C25"></button>
+                    <button type="button" class="board-switch sw-c4" data-switch="c4" data-label="C20" aria-label="PIA C20"></button>
+                    <button type="button" class="board-switch sw-c5" data-switch="c5" data-label="C16" aria-label="PIA C16"></button>
+                  </div>
+                </div>
+                <div class="board-kps-rack" data-board-rack></div>
+              </div>
+            </article>
+
+            <article class="board-slide" data-board-slide="3">
+              <div class="board-workspace">
+                <svg class="board-wire-canvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="board-wire-layer"></g>
+                </svg>
+                <div class="board-image-stage">
+                  <img class="board-circuit-image" src="{{ url_for('static', filename='media/circuito4.jpg', v='20260416cp') }}" alt="Circuito 4 mixto con enchufe">
+                  <div class="board-overlay">
+                    <button type="button" class="board-switch sw-iga" data-switch="iga" data-label="IGA" aria-label="IGA"></button>
+                    <button type="button" class="board-switch sw-id" data-switch="id" data-label="ID" aria-label="Diferencial"></button>
+                    <button type="button" class="id-test-btn" data-id-test="id" aria-label="Boton TEST diferencial"></button>
+                    <button type="button" class="board-switch sw-c1" data-switch="c1" data-label="C10" aria-label="PIA C10"></button>
+                    <button type="button" class="board-switch sw-c2" data-switch="c2" data-label="C16" aria-label="PIA C16 tomas"></button>
+                    <button type="button" class="board-switch sw-c3" data-switch="c3" data-label="C25" aria-label="PIA C25"></button>
+                    <button type="button" class="board-switch sw-c4" data-switch="c4" data-label="C20" aria-label="PIA C20"></button>
+                    <button type="button" class="board-switch sw-c5" data-switch="c5" data-label="C16" aria-label="PIA C16"></button>
+                    <button type="button" class="circuit-switch cs-s2a" data-circuit-switch="s2a" data-label="S1" aria-label="Conmutador izquierdo"></button>
+                    <button type="button" class="circuit-switch cs-s2b" data-circuit-switch="s2b" data-label="S2" aria-label="Conmutador derecho"></button>
+                    <span class="lamp-indicator lamp-s2" data-lamp-slide="3" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="board-kps-rack" data-board-rack></div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <div id="iecModal" class="iec-modal" hidden>
+    <div class="iec-dialog" role="dialog" aria-modal="true" aria-labelledby="iecTitle">
+      <div class="iec-head">
+        <h3 id="iecTitle">Tabla IEC para RCD</h3>
+        <button id="iecCloseBtn" class="iec-close" type="button" aria-label="Cerrar">X</button>
+      </div>
+
+      <div class="iec-body">
+        <p><strong>Envolventes de tiempo de disparo</strong></p>
+        <table class="iec-table">
+          <thead>
+            <tr><th>Curva</th><th>0.5x IDN</th><th>1x IDN</th><th>2x IDN</th><th>5x IDN</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Instantanea</td><td>No dispara</td><td>&le; 300 ms</td><td>&le; 150 ms</td><td>&le; 40 ms (IDN &le; 30 mA), si no &le; 150 ms</td></tr>
+            <tr><td>Selectiva S</td><td>No dispara</td><td>130-500 ms</td><td>60-200 ms</td><td>50-150 ms</td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>Bandas de corriente de disparo (rampa)</strong></p>
+        <table class="iec-table">
+          <thead>
+            <tr><th>Tipo</th><th>Banda</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>AC</td><td>de 0.5x a 1.0x IDN</td></tr>
+            <tr><td>A / F (IDN &ge; 30 mA)</td><td>de 0.5x a 1.0x IDN</td></tr>
+            <tr><td>A / F (IDN &lt; 30 mA)</td><td>de 0.5x a 2.0x IDN</td></tr>
+            <tr><td>B / B+</td><td>de 0.5x a 2.0x IDN</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="{{ url_for('static', filename='kps6010.js') }}" defer></script>
+{% endblock %}
+
+
+
+

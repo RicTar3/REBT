@@ -1,98 +1,103 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Herramientas REBT</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='media/app-icon-bolt.svg') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<!-- Página de inicio -->
 <header class="header">
-    <h1>Herramientas REBT - Baja Tensión</h1>
-    <p>Calculadoras técnicas según el Reglamento Electrotécnico de Baja Tensión</p>
+    <h1>Herramientas REBT - Baja Tension</h1>
+    <p>Calculadoras tecnicas segun el Reglamento Electrotecnico de Baja Tension.</p>
 
     {% if current_user %}
     <div class="header-user">
-        <span class="header-user-name">Sesión: {{ current_user['username'] }}</span>
+        <span class="header-user-name">Sesion: {{ current_user['username'] }}</span>
         <form method="post" action="{{ url_for('logout') }}">
-            <button type="submit" class="logout-btn">Cerrar sesión</button>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="logout-btn">Cerrar sesion</button>
         </form>
     </div>
     {% endif %}
 </header>
-<!-- Contenido principal -->
-<main class="card-grid">
 
-    <a href="{{ url_for('BT10') }}" class="tool-card">
-        <div class="overlay"></div>
-        <div class="card-content">
-            <div>
-                <h2>Previsión de cargas</h2>
-                <p>Previsión de carga de viviendas, locales, servicios generales y VE.</p>
+<main>
+    <section id="catalogCardGrid" class="card-grid catalog-card-grid" aria-live="polite"></section>
+
+    <details class="home-section home-drawer home-quick-drawer">
+        <summary class="home-drawer-summary">
+            <span class="section-kicker">Acceso rapido</span>
+            <div class="section-copy">
+                <h2>Recientes y favoritos</h2>
+                <p>Si quieres retomar algo rapido, aqui tienes lo ultimo que abriste y lo que hayas fijado como favorito.</p>
             </div>
-            <span class="btn">Abrir</span>
-        </div>
-    </a>
+        </summary>
 
-    <a href="{{ url_for('Consumo') }}" class="tool-card">
-        <div class="overlay"></div>
-        <div class="card-content">
-            <div>
-                <h2>Consumo Energético</h2>
-                <p>Cálculo de consumo energético.</p>
+        <div class="home-drawer-body">
+            <div class="quick-access-grid">
+                <section class="quick-access-panel" aria-labelledby="quickRecentTitle">
+                    <div class="quick-access-head">
+                        <h3 id="quickRecentTitle">Recientes</h3>
+                        <p>Vuelve a una herramienta sin buscarla otra vez.</p>
+                    </div>
+                    <div id="quickRecentList" class="quick-access-list"></div>
+                    <p id="quickRecentEmpty" class="quick-access-empty">Todavia no hay herramientas recientes en este dispositivo o sesion.</p>
+                </section>
+
+                <section class="quick-access-panel" aria-labelledby="quickFavoriteTitle">
+                    <div class="quick-access-head">
+                        <h3 id="quickFavoriteTitle">Favoritos</h3>
+                        <p>Tus herramientas de uso frecuente, en un solo sitio.</p>
+                    </div>
+                    <div id="quickFavoriteList" class="quick-access-list"></div>
+                    <p id="quickFavoriteEmpty" class="quick-access-empty">Todavia no has fijado favoritos. Usa el boton "Guardar favorito" dentro de una herramienta.</p>
+                </section>
             </div>
-            <span class="btn">Abrir</span>
         </div>
-    </a>
-
-    <div class="tool-card disabled">
-        <div class="card-content">
-            <div>
-                <h2>Sección y Caída de Tensión</h2>
-                <p>Cálculo de la sección del conductor y la caída de tensión.</p>
-            </div>
-            <span class="btn disabled-btn">Próximamente</span>
-        </div>
-    </div>
-
-    <div class="tool-card disabled">
-        <div class="card-content">
-            <div>
-                <h2>Intensidad y Potencia</h2>
-                <p>Cálculo de intensidad y potencia.</p>
-            </div>
-            <span class="btn disabled-btn">Próximamente</span>
-        </div>
-    </div>
-
-    <div class="tool-card disabled">
-        <div class="card-content">
-            <div>
-                <h2>Cortocircuito</h2>
-                <p>Cálculo de corrientes de cortocircuito.</p>
-            </div>
-            <span class="btn disabled-btn">Próximamente</span>
-        </div>
-    </div>
-
+    </details>
 </main>
 
-
-
-
-<!-- Barra de navegación -->
-<nav class="bottom-bar" aria-label="Navegación inferior">
+<nav class="bottom-bar" aria-label="Navegacion inferior">
     <a href="{{ url_for('index') }}" class="bottom-item active" aria-current="page">
         <img src="{{ url_for('static', filename='media/home-blue.svg' if request.endpoint == 'index' else 'media/home-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
         <span>Inicio</span>
     </a>
-    <a href="{{ url_for('Ajustes') }}" class="bottom-item">
+    <a href="{{ url_for('KPS6010') }}" class="bottom-item{% if request.endpoint == 'KPS6010' %} active{% endif %}">
+        <img src="{{ url_for('static', filename='media/tester-blue.svg' if request.endpoint == 'KPS6010' else 'media/tester-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
+        <span>Simulador</span>
+    </a>
+    {% if current_user %}
+    <a href="{{ url_for('Ajustes') }}" class="bottom-item account-entry-auth{% if request.endpoint == 'Ajustes' %} active{% endif %}">
         <img src="{{ url_for('static', filename='media/settings-blue.svg' if request.endpoint == 'Ajustes' else 'media/settings-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
         <span>Ajustes</span>
     </a>
+    {% else %}
+    <a href="{{ url_for('login') }}" class="bottom-item account-entry-guest">
+        <img src="{{ url_for('static', filename='media/settings-gray.svg') }}" alt="" aria-hidden="true" class="nav-icon">
+        <span>Entrar</span>
+    </a>
+    {% endif %}
 </nav>
+
+<script src="{{ url_for('static', filename='theme.js') }}" defer></script>
+<script src="{{ url_for('static', filename='tool-catalog.js') }}" defer></script>
+<script src="{{ url_for('static', filename='home-catalog.js', v='20260521a') }}" defer></script>
+<script src="{{ url_for('static', filename='tool-access.js') }}" defer></script>
 </body>
 </html>
-
-

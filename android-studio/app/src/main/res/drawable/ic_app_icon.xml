@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/white" />
+    <item>
+        <inset
+            android:drawable="@drawable/ic_bolt_black"
+            android:insetBottom="34dp"
+            android:insetLeft="46dp"
+            android:insetRight="46dp"
+            android:insetTop="18dp" />
+    </item>
+</layer-list>

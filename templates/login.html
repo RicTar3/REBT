@@ -3,11 +3,12 @@
 {% block title %}Iniciar sesión | REBT{% endblock %}
 {% block auth_aria %}Inicio de sesión{% endblock %}
 {% block auth_title %}Iniciar sesión{% endblock %}
-{% block auth_subtitle %}Accede para usar las herramientas REBT.{% endblock %}
+{% block auth_subtitle %}Accede para gestionar tu cuenta, preferencias y futuras funciones guardadas. Las herramientas rapidas tambien se pueden usar como invitado.{% endblock %}
 
 <!-- Contenido del formulario -->
 {% block auth_content %}
 <form method="post" class="auth-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <label for="username">Usuario</label>
   <input id="username" name="username" type="text" required autocomplete="username">
 

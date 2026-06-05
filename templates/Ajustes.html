@@ -1,10 +1,10 @@
 ﻿{% extends "layout_card.html" %}
 
-{% block title %}Ajustes{% endblock %}
+{% block title %}Cuenta y ajustes{% endblock %}
 
 {% block header %}
 <div class="card-header">
-  <h1>Ajustes</h1>
+  <h1>Cuenta y ajustes</h1>
   <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
 </div>
 {% endblock %}
@@ -18,8 +18,21 @@
       <article class="content-card" aria-label="Ajustes de la aplicación">
         <div class="card-inner">
           <h2>Preferencias</h2>
-          <p class="note-text">Opciones globales de la app.</p>
-<form method="post" action="{{ url_for('logout') }}" class="logout-form">
+          <p class="note-text">Gestiona tu cuenta y las opciones globales de la app.</p>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <strong>Modo oscuro</strong>
+              <span class="setting-help">Activa un tema con menor brillo para toda la app.</span>
+            </div>
+            <label class="theme-switch" for="themeToggle">
+              <input id="themeToggle" type="checkbox" aria-label="Activar modo oscuro">
+              <span class="theme-switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <form method="post" action="{{ url_for('logout') }}" class="logout-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <button type="submit" class="logout-btn">Cerrar sesión</button>
           </form>
         </div>
@@ -28,6 +41,5 @@
   </section>
 </main>
 {% endblock %}
-
 
 

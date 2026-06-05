@@ -1,0 +1,379 @@
+﻿{% extends "layout_card.html" %}
+
+{% block title %}Seccion y Caida de Tension{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styleseccion.css') }}">
+<meta name="theme-color" content="#2563eb">
+{% endblock %}
+
+{% block header %}
+<div class="card-header bt10-header seccion-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1 class="seccion-header-title">Sección y Caída de Tensión</h1>
+      <p class="bt10-title-meta">ITC-BT-19</p>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row seccion-row">
+        <div class="content-card seccion-main-card">
+          <div class="card-inner seccion-inner">
+            <div class="grid-2 top-selects">
+              <div class="form-group">
+                <label for="buscar">¿Qué deseas calcular?</label>
+                <select id="buscar" class="input-full">
+                  <option value="">-- Seleccionar --</option>
+                  <option value="caida">Caída de tensión (ΔV)</option>
+                  <option value="ufinal">Tensión final (U2)</option>
+                  <option value="seccion">Sección del conductor (S)</option>
+                  <option value="uinicio">Tensión inicial (U1)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="sistema">Sistema</label>
+                <select id="sistema" class="input-full">
+                  <option value="mono">Monofásico / CC</option>
+                  <option value="tri">Trifásico</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <h3>Fórmula utilizada</h3>
+              <div class="formula-layout">
+                <div id="formulaUsadaBox" class="formula-text">
+                  <span class="formula-prefix">Para caída de tensión</span>
+                  <div class="math-line">
+                    <span class="math-label">ΔV =</span>
+                    <span class="formula-frac">
+                      <span class="num">2 · L · P</span>
+                      <span class="den">γ · S · V</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="formula-legend" aria-label="Leyenda de la fórmula">
+                  <p><strong>L</strong>: Longitud (m)</p>
+                  <p><strong>P</strong>: Potencia (W)</p>
+                  <p><strong>γ</strong>: Conductividad</p>
+                  <p><strong>V</strong>: Tensión (V)</p>
+                  <p><strong>S</strong>: Sección (mm²)</p>
+                  <p><strong>ΔV</strong>: Caída de tensión (V)</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu cálculo</h3>
+              <div class="formula-practice">
+                <p class="practice-help">
+                  Introduce tus valores.
+                </p>
+                <p id="practiceModeHint" class="practice-help"></p>
+
+                <div id="practiceFractionLine" class="math-line">
+                  <span id="practiceEqLeft" class="math-label">ΔV =</span>
+                  <span class="formula-frac practice-frac">
+                    <span class="num">
+                      <span id="termK" class="practice-term">
+                        <span id="kVisual" class="practice-fixed">2</span>
+                      </span>
+                      <span id="dotNum1" class="practice-dot">·</span>
+                      <span id="termL" class="practice-term">
+                        <span class="term-symbol">L</span>
+                        <input id="len" type="number" class="term-input input-clear" value="0" placeholder="m">
+                      </span>
+                      <span id="dotNum2" class="practice-dot">·</span>
+                      <span id="termP" class="practice-term">
+                        <span class="term-symbol">P</span>
+                        <input id="pow" type="number" class="term-input input-clear" value="0" placeholder="W">
+                      </span>
+                    </span>
+                    <span class="den">
+                      <span id="termGamma" class="practice-term">
+                        <span class="term-symbol">γ</span>
+                        <input id="gamma" type="number" step="any" class="term-input" placeholder="tabla">
+                      </span>
+                      <span id="dotDen1" class="practice-dot">·</span>
+                      <span id="termS" class="practice-term">
+                        <span class="term-symbol">S</span>
+                        <input id="sec" type="number" class="term-input input-clear" value="0" placeholder="mm²">
+                      </span>
+                      <span id="termCaida" class="practice-term hidden">
+                        <span class="term-symbol">ΔV</span>
+                        <input id="caidaInline" type="number" class="term-input input-clear" value="0" placeholder="V/%">
+                      </span>
+                      <span id="dotDen2" class="practice-dot">·</span>
+                      <span id="termU" class="practice-term">
+                        <span class="term-symbol">U</span>
+                        <input id="volt" type="number" class="term-input input-clear" value="0" placeholder="V">
+                      </span>
+                    </span>
+                  </span>
+                </div>
+
+                <div id="practiceLinearLine" class="math-line hidden">
+                  <span id="practiceLinearText" class="math-label">U2 = U1 - dV</span>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="advanced-block">
+              <button type="button" onclick="toggleIntensidad()" class="toggle-btn">
+                Comprobación por intensidad admisible
+              </button>
+
+              <div id="bloqueIntensidad" class="hidden advanced-content">
+                <div class="form-group">
+                  <label for="metodoInstalacion">Método instalación</label>
+                  <select id="metodoInstalacion" class="input-full">
+                    <option value="A">A - Empotrado</option>
+                    <option value="B" selected>B - Tubo en pared</option>
+                    <option value="C">C - Al aire</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="agrupamiento">Nº circuitos agrupados</label>
+                  <select id="agrupamiento" class="input-full">
+                    <option value="1" selected>1 circuito</option>
+                    <option value="2">2 circuitos</option>
+                    <option value="3">3 circuitos</option>
+                    <option value="4">4 circuitos</option>
+                    <option value="5">5 circuitos</option>
+                    <option value="6">6 circuitos</option>
+                    <option value="7">Más de 6</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="simultaneidad">Coeficiente simultaneidad (Cs)</label>
+                  <input id="simultaneidad" type="number" step="0.01" value="1" class="input-full">
+                </div>
+
+                <div class="form-group">
+                  <label for="servicio">Tipo servicio</label>
+                  <select id="servicio" class="input-full">
+                    <option value="normal">No continuo</option>
+                    <option value="continuo">Continuo (&gt;3h)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button onclick="iniciarCalculo()" class="primary-btn">Calcular</button>
+            </div>
+
+            <section id="seccionWorkspaceCard" class="seccion-workspace-card" aria-label="Trabajo guardado">
+              <div class="seccion-workspace-head">
+                <div>
+                  <h3>Trabajo guardado</h3>
+                  <p id="seccionWorkspaceMeta" class="practice-help">Guarda escenarios y calculos de Seccion en tu cuenta.</p>
+                </div>
+              </div>
+
+              <p id="seccionGuestHint" class="practice-help hidden">
+                Inicia sesion para guardar y reabrir tus trabajos.
+                <a href="{{ url_for('login', next=request.path) }}">Entrar ahora</a>
+              </p>
+
+              <div id="seccionWorkspaceActions" class="hidden">
+                <div class="seccion-project-row">
+                  <select id="seccionProjectSelect" class="input-full">
+                    <option value="">Sin proyecto</option>
+                  </select>
+                  <button id="seccionCreateProjectBtn" type="button" class="secondary-btn">Nuevo proyecto</button>
+                </div>
+
+                <div class="seccion-save-name-row">
+                  <input id="seccionSaveName" type="text" class="input-full" maxlength="160" placeholder="Ej. Linea principal 45 m">
+                </div>
+
+                <div class="seccion-save-buttons">
+                  <button id="seccionSaveScenarioBtn" type="button" class="secondary-btn">Guardar escenario</button>
+                  <button id="seccionSaveCalculationBtn" type="button" class="secondary-btn is-strong">Guardar calculo</button>
+                </div>
+
+                <p id="seccionSaveStatus" class="practice-help hidden"></p>
+
+                <div class="seccion-saved-grid">
+                  <section class="seccion-saved-panel" aria-label="Escenarios guardados">
+                    <div class="seccion-saved-panel-head">
+                      <h4>Escenarios</h4>
+                      <span class="seccion-saved-caption">Estado listo para recalcular</span>
+                    </div>
+                    <div id="seccionScenarioList" class="seccion-saved-list"></div>
+                    <p id="seccionScenarioEmpty" class="seccion-saved-empty">Todavia no tienes escenarios guardados.</p>
+                  </section>
+
+                  <section class="seccion-saved-panel" aria-label="Calculos guardados">
+                    <div class="seccion-saved-panel-head">
+                      <h4>Calculos</h4>
+                      <span class="seccion-saved-caption">Entrada + resultado</span>
+                    </div>
+                    <div id="seccionCalculationList" class="seccion-saved-list"></div>
+                    <p id="seccionCalculationEmpty" class="seccion-saved-empty">Todavia no tienes calculos guardados.</p>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <div class="seccion-swipe-indicator-bar" aria-label="Navegación a subcards">
+              <span id="goConversionCard" class="row-swipe-indicator right" role="button" tabindex="0">Conversión ›</span>
+              <span id="goTablaCard" class="row-swipe-indicator right" role="button" tabindex="0">Tabla ›</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card seccion-side-card">
+          <div class="card-inner seccion-side-inner">
+            <h3>Conversión conductividad/ resistividad</h3>
+            <div class="formula-box">
+              <h3>Fórmula utilizada</h3>
+              <div class="formula-layout converter-formula-layout">
+                <div class="formula-text converter-formula-text">
+                  <span class="formula-prefix">Conversión entre magnitudes</span>
+                  <div class="converter-inline-eqs">
+                    <div class="math-line converter-math-line">
+                      <span class="math-label">γ =</span>
+                      <span class="formula-frac converter-frac">
+                        <span class="num">1</span>
+                        <span class="den">ρ</span>
+                      </span>
+                    </div>
+                    <div class="math-line converter-math-line">
+                      <span class="math-label">ρ =</span>
+                      <span class="formula-frac converter-frac">
+                        <span class="num">1</span>
+                        <span class="den">γ</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="formula-legend converter-legend" aria-label="Leyenda del conversor">
+                  <p><strong>γ</strong>: Conductividad</p>
+                  <p><strong>ρ</strong>: Resistividad</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu cálculo</h3>
+              <div class="formula-practice converter-practice">
+                <p class="practice-help">Introduce un valor y el otro se calcula automáticamente.</p>
+
+                <div class="converter-inline-eqs">
+                  <div class="math-line converter-math-line">
+                    <span class="math-label">γ =</span>
+                    <span class="formula-frac converter-frac">
+                      <span class="num">1</span>
+                      <span class="den">
+                        <span class="practice-term converter-term">
+                          <span class="term-symbol">ρ</span>
+                          <input id="convRhoMain" type="number" step="any" class="term-input converter-input" placeholder="0.0178" aria-label="Resistividad rho">
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="math-line converter-math-line">
+                    <span class="math-label">ρ =</span>
+                    <span class="formula-frac converter-frac">
+                      <span class="num">1</span>
+                      <span class="den">
+                        <span class="practice-term converter-term">
+                          <span class="term-symbol">γ</span>
+                          <input id="convGammaMain" type="number" step="any" class="term-input converter-input" placeholder="56" aria-label="Conductividad gamma">
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
+
+                <p id="convInfoMain" class="converter-info">Fórmula: γ = 1 / ρ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card seccion-side-card">
+          <div class="card-inner seccion-side-inner">
+            <h3>Tabla de conductividad</h3>
+            <div class="formula-practice seccion-tabla-box">
+              <p class="practice-help">Conductividades en m/Ω·mm² para cobre y aluminio.</p>
+              <div class="seccion-table-wrap">
+                <table class="seccion-table">
+                  <thead>
+                    <tr>
+                      <th>Temp.</th>
+                      <th>20°C</th>
+                      <th>30°C</th>
+                      <th>40°C</th>
+                      <th>50°C</th>
+                      <th>60°C</th>
+                      <th>70°C</th>
+                      <th>80°C</th>
+                      <th>90°C</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Cu</th>
+                      <td>56</td>
+                      <td>54</td>
+                      <td>52</td>
+                      <td>50</td>
+                      <td>48</td>
+                      <td>47</td>
+                      <td>45</td>
+                      <td>44</td>
+                    </tr>
+                    <tr>
+                      <th>Al</th>
+                      <td>35</td>
+                      <td>34</td>
+                      <td>32</td>
+                      <td>31</td>
+                      <td>30</td>
+                      <td>29</td>
+                      <td>28</td>
+                      <td>27</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pantalla-resultado" class="vertical-page hidden">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card seccion-result-card">
+          <div class="card-inner seccion-result-inner">
+            <div class="title-row">
+              <h2 id="titulo"></h2>
+            </div>
+            <div id="explicacion"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='seccion.js') }}" defer></script>
+{% endblock %}

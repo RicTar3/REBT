@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumo Energético</title>
+    <link rel="icon" type="image/svg+xml" href="static/media/app-icon-bolt.svg">
+    <link rel="shortcut icon" href="static/media/app-icon-bolt.svg">
+    <link rel="apple-touch-icon" href="static/media/app-icon-bolt.svg">
+    <link rel="manifest" href="static/site.webmanifest">
+    <meta name="rebt-csrf-token" content="">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="static/stylecard.css">
+
+    
+<link rel="stylesheet" href="static/styleconsumo.css">
+<meta name="theme-color" content="#2563eb">
+
+</head>
+<!-- Layout base -->
+<body>
+
+    <div class="top-header">
+        
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Consumo Energético</h1>
+      <p class="bt10-title-meta">REBT · Apoyo</p>
+    </div>
+  </div>
+  <a href="index.html" class="btn-volver">&larr; Volver</a>
+</div>
+
+    </div>
+
+    <div class="content-wrapper has-bottom-bar">
+        
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row consumo-row">
+        <div class="content-card consumo-card full-card">
+          <div class="card-inner consumo-inner">
+            <div class="formula-box">
+              <h3>Fórmula utilizada</h3>
+              <div class="formula-layout">
+                <div id="formulaUsadaConsumo" class="formula-text">
+                  <span class="formula-prefix">Energía consumida</span>
+                  <div class="math-line">
+                    <span class="math-label">E =</span>
+                    <span class="formula-equation">P · t</span>
+                  </div>
+                </div>
+                <div class="formula-legend" aria-label="Leyenda de la fórmula">
+                  <p><strong>E</strong>: Energía</p>
+                  <p><strong>P</strong>: Potencia</p>
+                  <p><strong>t</strong>: Tiempo de uso</p>
+                  <p><strong>Coste</strong>: E · precio</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu cálculo</h3>
+              <div class="formula-practice">
+                <p class="practice-help">Introduce tus valores.</p>
+                <div class="math-line consumo-math-line consumo-formula-compact">
+                  <span class="math-label">E =</span>
+
+                  <span class="compact-term">
+                    <span class="term-symbol">P</span>
+                    <input id="potencia" type="text" inputmode="decimal" class="compact-input" placeholder="0" aria-label="Potencia">
+                    <select id="unidadPotencia" class="compact-unit-select" aria-label="Unidad de potencia">
+                      <option value="W">W</option>
+                      <option value="kW">kW</option>
+                    </select>
+                  </span>
+
+                  <span class="practice-dot">·</span>
+
+                  <span class="compact-term">
+                    <span class="term-symbol">t</span>
+                    <input id="tiempo" type="text" inputmode="decimal" class="compact-input" placeholder="0" aria-label="Tiempo de uso">
+                    <select id="unidadTiempo" class="compact-unit-select" aria-label="Unidad de tiempo">
+                      <option value="h">Horas</option>
+                      <option value="min">Minutos</option>
+                    </select>
+                  </span>
+                </div>
+
+                <div class="form-group precio-group">
+                  <label for="precio">Precio de la electricidad (€/kWh) - opcional</label>
+                  <input id="precio" type="text" inputmode="decimal" class="input-full" placeholder="0">
+                </div>
+              </div>
+            </div>
+
+            <div class="resultado-grid">
+              <div class="resultado-item">
+                <p class="resultado-label">Energía</p>
+                <p id="resultadoEnergia" class="resultado-texto energia-color">0</p>
+              </div>
+              <div class="resultado-item">
+                <p class="resultado-label">Coste</p>
+                <p id="resultadoCoste" class="resultado-texto coste-color">0</p>
+              </div>
+            </div>
+
+            <div id="cardExplicacion" class="detail-card hidden">
+              <h3>Detalle del cálculo</h3>
+              <div id="explicacionEnergia" class="explicacion-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="static/consumo.js?v=consumo-engine-1" defer></script>
+
+    </div>
+
+    <button type="button" id="toolFavoriteFab" class="tool-favorite-fab hidden" aria-pressed="false">
+        Guardar favorito
+    </button>
+
+    <nav class="bottom-bar" aria-label="Navegación inferior">
+        <a href="index.html" class="bottom-item">
+            <img src="static/media/home-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Inicio</span>
+        </a>
+        <a href="KPS6010.html" class="bottom-item">
+            <img src="static/media/tester-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Simulador</span>
+        </a>
+        
+        <a href="Ajustes.html" class="bottom-item account-entry-auth">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Ajustes</span>
+        </a>
+        
+        <a href="login.html" class="bottom-item account-entry-guest">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Entrar</span>
+        </a>
+        
+    </nav>
+    <script src="static/back-nav.js" defer></script>
+    <script src="static/examen-flow.js" defer></script>
+    <script src="static/theme.js" defer></script>
+    <script src="static/tool-catalog.js" defer></script>
+    <script src="static/tool-access.js" defer></script>
+<script src="static/offline-auth.js" defer></script>
+</body>
+</html>
+

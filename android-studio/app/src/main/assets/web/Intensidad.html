@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intensidad y Potencia</title>
+    <link rel="icon" type="image/svg+xml" href="static/media/app-icon-bolt.svg">
+    <link rel="shortcut icon" href="static/media/app-icon-bolt.svg">
+    <link rel="apple-touch-icon" href="static/media/app-icon-bolt.svg">
+    <link rel="manifest" href="static/site.webmanifest">
+    <meta name="rebt-csrf-token" content="">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="static/stylecard.css">
+
+    
+<link rel="stylesheet" href="static/styleintensidad.css">
+<meta name="theme-color" content="#2563eb">
+
+</head>
+<!-- Layout base -->
+<body>
+
+    <div class="top-header">
+        
+
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Intensidad y Potencia</h1>
+      <p class="bt10-title-meta">REBT · Cálculo base</p>
+    </div>
+  </div>
+  <a href="index.html" class="btn-volver">&larr; Volver</a>
+</div>
+
+
+    </div>
+
+    <div class="content-wrapper has-bottom-bar">
+        
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row intensidad-row">
+        <div class="content-card intensidad-card full-card">
+          <div class="card-inner intensidad-inner">
+            <div class="grid-2 top-selects">
+              <div class="form-group">
+                <label for="modoCalculo">¿Qué deseas calcular?</label>
+                <select id="modoCalculo" class="input-full">
+                  <option value="intensidad">Intensidad (I)</option>
+                  <option value="potencia">Potencia (P)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sistema">Sistema</label>
+                <select id="sistema" class="input-full">
+                  <option value="mono">Monofásico</option>
+                  <option value="tri">Trifásico</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <h3>Fórmula utilizada</h3>
+              <div class="formula-layout">
+                <div id="formulaMostrada" class="formula-text"></div>
+                <div class="formula-legend" aria-label="Leyenda de la fórmula">
+                  <p><strong>P</strong>: Potencia (W)</p>
+                  <p><strong>I</strong>: Intensidad (A)</p>
+                  <p><strong>U</strong>: Tensión (V)</p>
+                  <p><strong>cosφ</strong>: Factor de potencia</p>
+                  <p><strong>η</strong>: Rendimiento</p>
+                  <p><strong>√3</strong>: 1,73 (constante trifásica)</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu cálculo</h3>
+              <div class="formula-practice">
+                <p class="practice-help">Introduce tus valores.</p>
+                <div class="practice-equation-wrap">
+                  <span id="practiceLeft" class="formula-equation">I =</span>
+                  <span id="practiceFraction" class="formula-frac practice-frac">
+                    <span id="practiceNum" class="num"></span>
+                    <span id="practiceDen" class="den"></span>
+                  </span>
+                  <span id="practiceProduct" class="practice-product hidden"></span>
+                </div>
+
+                <div id="practicePool" class="hidden">
+                  <span id="termP" class="practice-term">
+                    <span class="term-symbol">P</span>
+                    <input id="intP" type="number" class="input-full input-clear term-input" placeholder="W">
+                  </span>
+                  <span id="termI" class="practice-term">
+                    <span class="term-symbol">I</span>
+                    <input id="intI" type="number" class="input-full input-clear term-input" placeholder="A">
+                  </span>
+                  <span id="termU" class="practice-term">
+                    <span class="term-symbol">U</span>
+                    <input id="intU" type="number" class="input-full input-clear term-input" placeholder="V">
+                  </span>
+                  <span id="campoCos" class="practice-term cos-container">
+                    <span class="term-symbol">cosφ</span>
+                    <input id="cosphi" type="number" step="0.01" min="0" max="1" placeholder="1" class="input-full input-clear term-input">
+                  </span>
+                  <span id="termEta" class="practice-term term-eta">
+                    <span class="term-symbol">η</span>
+                    <input id="rendimiento" type="number" step="0.01" placeholder="0.9" class="input-full input-clear term-input">
+                    <label class="check-inline" for="incluirEta">
+                      <input id="incluirEta" type="checkbox" checked>
+                      <span class="check-text">Incluir η</span>
+                    </label>
+                  </span>
+                  <span id="termSqrt3" class="practice-fixed">√3</span>
+                </div>
+              </div>
+
+              <div class="advanced-block full-width">
+                <button type="button" id="toggleOtrosBtn" class="toggle-btn">Otros parámetros</button>
+                <div id="bloqueOtros" class="hidden advanced-content otros-grid">
+                  <div class="form-group">
+                    <label for="metodoInstalacion">Método de instalación</label>
+                    <select id="metodoInstalacion" class="input-full">
+                      <option value="A">A - Empotrado</option>
+                      <option value="B">B - Tubo en pared</option>
+                      <option value="C">C - Al aire</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="agrupamiento">Nº circuitos agrupados</label>
+                    <input id="agrupamiento" type="number" class="input-full" value="1" min="1">
+                  </div>
+                  <div class="form-group">
+                    <label for="tipoCarga">Tipo de carga</label>
+                    <select id="tipoCarga" class="input-full">
+                      <option value="resistiva">Resistiva</option>
+                      <option value="motor">Motor</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <p class="resultado-principal">
+              <span id="resultadoLabel">Intensidad</span>:
+              <strong><span id="resultadoI">0</span> <span id="resultadoUnidad">A</span></strong>
+            </p>
+
+            <div id="cardExplicacion" class="detail-card hidden">
+              <h3>Detalle del cálculo</h3>
+              <div id="explicacionI" class="explicacion-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="static/IntensidadNom.js?v=intensidad-engine-1" defer></script>
+
+    </div>
+
+    <button type="button" id="toolFavoriteFab" class="tool-favorite-fab hidden" aria-pressed="false">
+        Guardar favorito
+    </button>
+
+    <nav class="bottom-bar" aria-label="Navegación inferior">
+        <a href="index.html" class="bottom-item">
+            <img src="static/media/home-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Inicio</span>
+        </a>
+        <a href="KPS6010.html" class="bottom-item">
+            <img src="static/media/tester-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Simulador</span>
+        </a>
+        
+        <a href="Ajustes.html" class="bottom-item account-entry-auth">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Ajustes</span>
+        </a>
+        
+        <a href="login.html" class="bottom-item account-entry-guest">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Entrar</span>
+        </a>
+        
+    </nav>
+    <script src="static/back-nav.js" defer></script>
+    <script src="static/examen-flow.js" defer></script>
+    <script src="static/theme.js" defer></script>
+    <script src="static/tool-catalog.js" defer></script>
+    <script src="static/tool-access.js" defer></script>
+<script src="static/offline-auth.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ley de Ohm</title>
+    <link rel="icon" type="image/svg+xml" href="static/media/app-icon-bolt.svg">
+    <link rel="shortcut icon" href="static/media/app-icon-bolt.svg">
+    <link rel="apple-touch-icon" href="static/media/app-icon-bolt.svg">
+    <link rel="manifest" href="static/site.webmanifest">
+    <meta name="rebt-csrf-token" content="">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="static/stylecard.css">
+
+    
+<link rel="stylesheet" href="static/styleintensidad.css">
+<link rel="stylesheet" href="static/styleohm.css?v=20260505b">
+<meta name="theme-color" content="#2563eb">
+
+</head>
+<!-- Layout base -->
+<body>
+
+    <div class="top-header">
+        
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Ley de Ohm</h1>
+      <p class="bt10-title-meta">REBT &middot; C&aacute;lculo base</p>
+    </div>
+  </div>
+  <a href="index.html" class="btn-volver">&larr; Volver</a>
+</div>
+
+    </div>
+
+    <div class="content-wrapper has-bottom-bar">
+        
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row intensidad-row ohm-row">
+        <div class="content-card intensidad-card ohm-card full-card">
+          <div class="card-inner intensidad-inner ohm-inner">
+            <div class="grid-2 top-selects ohm-top-selects">
+              <div class="form-group full-width">
+                <label for="modoOhm">&iquest;Qu&eacute; deseas calcular?</label>
+                <select id="modoOhm" class="input-full">
+                  <option value="tension">Tensi&oacute;n (U)</option>
+                  <option value="intensidad">Intensidad (I)</option>
+                  <option value="resistencia">Resistencia (R)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <h3>F&oacute;rmula utilizada</h3>
+              <div class="formula-layout">
+                <div id="formulaMostradaOhm" class="formula-text"></div>
+                <div class="formula-legend" aria-label="Leyenda de la f&oacute;rmula">
+                  <p><strong>U</strong>: Tensi&oacute;n (V)</p>
+                  <p><strong>I</strong>: Intensidad (A)</p>
+                  <p><strong>R</strong>: Resistencia (&Omega;)</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu c&aacute;lculo</h3>
+              <div class="formula-practice">
+                <p class="practice-help">Introduce dos magnitudes y la tercera se calcula autom&aacute;ticamente.</p>
+                <div class="practice-equation-wrap">
+                  <span id="practiceLeftOhm" class="formula-equation">U =</span>
+                  <span id="practiceFractionOhm" class="formula-frac practice-frac hidden">
+                    <span id="practiceNumOhm" class="num"></span>
+                    <span id="practiceDenOhm" class="den"></span>
+                  </span>
+                  <span id="practiceProductOhm" class="practice-product"></span>
+                </div>
+
+                <div id="practicePoolOhm" class="hidden">
+                  <span id="termUOhm" class="practice-term">
+                    <span class="term-symbol">U</span>
+                    <input id="inputUOhm" type="number" step="any" class="input-full input-clear term-input" placeholder="0">
+                    <span class="term-unit">V</span>
+                  </span>
+                  <span id="termIOhm" class="practice-term">
+                    <span class="term-symbol">I</span>
+                    <input id="inputIOhm" type="number" step="any" class="input-full input-clear term-input" placeholder="0">
+                    <span class="term-unit">A</span>
+                  </span>
+                  <span id="termROhm" class="practice-term">
+                    <span class="term-symbol">R</span>
+                    <input id="inputROhm" type="number" step="any" class="input-full input-clear term-input" placeholder="0">
+                    <span class="term-unit">&Omega;</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <p class="resultado-principal">
+              <span id="resultadoLabelOhm">Tensi&oacute;n</span>:
+              <strong><span id="resultadoOhm">0</span> <span id="resultadoUnidadOhm">V</span></strong>
+            </p>
+
+            <div id="cardExplicacionOhm" class="detail-card hidden">
+              <h3>Detalle del c&aacute;lculo</h3>
+              <div id="explicacionOhm" class="explicacion-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="static/ohm.js?v=20260604a" defer></script>
+
+    </div>
+
+    <button type="button" id="toolFavoriteFab" class="tool-favorite-fab hidden" aria-pressed="false">
+        Guardar favorito
+    </button>
+
+    <nav class="bottom-bar" aria-label="Navegación inferior">
+        <a href="index.html" class="bottom-item">
+            <img src="static/media/home-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Inicio</span>
+        </a>
+        <a href="KPS6010.html" class="bottom-item">
+            <img src="static/media/tester-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Simulador</span>
+        </a>
+        
+        <a href="Ajustes.html" class="bottom-item account-entry-auth">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Ajustes</span>
+        </a>
+        
+        <a href="login.html" class="bottom-item account-entry-guest">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Entrar</span>
+        </a>
+        
+    </nav>
+    <script src="static/back-nav.js" defer></script>
+    <script src="static/examen-flow.js" defer></script>
+    <script src="static/theme.js" defer></script>
+    <script src="static/tool-catalog.js" defer></script>
+    <script src="static/tool-access.js" defer></script>
+<script src="static/offline-auth.js" defer></script>
+</body>
+</html>
+

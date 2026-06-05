@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intensidad del Neutro</title>
+    <link rel="icon" type="image/svg+xml" href="static/media/app-icon-bolt.svg">
+    <link rel="shortcut icon" href="static/media/app-icon-bolt.svg">
+    <link rel="apple-touch-icon" href="static/media/app-icon-bolt.svg">
+    <link rel="manifest" href="static/site.webmanifest">
+    <meta name="rebt-csrf-token" content="">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="static/stylecard.css">
+
+    
+<link rel="stylesheet" href="static/styleneutro.css">
+<meta name="theme-color" content="#2563eb">
+
+</head>
+<!-- Layout base -->
+<body>
+
+    <div class="top-header">
+        
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Intensidad del Neutro</h1>
+      <p id="neutroMeta" class="bt10-title-meta neutro-meta">rebt · trifásica</p>
+    </div>
+  </div>
+  <a href="index.html" class="btn-volver">&larr; Volver</a>
+</div>
+
+    </div>
+
+    <div class="content-wrapper has-bottom-bar">
+        
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner neutro-inner">
+            <div class="title-row">
+              <h2 id="neutroTitle">Cálculo en sistema trifásico</h2>
+            </div>
+
+            <div class="neutro-mode-switch" role="group" aria-label="Modo de cálculo de neutro">
+              <button type="button" id="modoTriBtn" class="mode-btn active" aria-pressed="true">Trifásico</button>
+              <button type="button" id="modoMonoBtn" class="mode-btn" aria-pressed="false">Monofásico</button>
+            </div>
+
+            <p id="neutroIntro" class="note-text">
+              La corriente del neutro es la suma vectorial de las corrientes de fase.
+            </p>
+
+            <div class="formula-box">
+              <h3>Fórmula utilizada</h3>
+              <div id="formulaTriBlock">
+                <p class="formula-title">Fórmula vectorial (general)</p>
+                <p class="formula-main formula-main-inline">
+                  <span class="math-iv">I</span><sub>n</sub> = |
+                  <span class="math-iv var-a">I</span><sub>a</sub> +
+                  <span class="math-iv var-b">I</span><sub>b</sub> +
+                  <span class="math-iv var-c">I</span><sub>c</sub> |
+                </p>
+                <p class="formula-title">Para fases separadas 120° (magnitudes)</p>
+                <p class="formula-main formula-main-inline">
+                  <span class="math-iv">I</span><sub>n</sub> = &radic;(
+                  (<span class="math-iv var-a">I</span><sub>a</sub><sup>2</sup> +
+                  <span class="math-iv var-b">I</span><sub>b</sub><sup>2</sup> +
+                  <span class="math-iv var-c">I</span><sub>c</sub><sup>2</sup>)
+                  - (<span class="math-iv var-a">I</span><sub>a</sub>·<span class="math-iv var-b">I</span><sub>b</sub> +
+                  <span class="math-iv var-b">I</span><sub>b</sub>·<span class="math-iv var-c">I</span><sub>c</sub> +
+                  <span class="math-iv var-c">I</span><sub>c</sub>·<span class="math-iv var-a">I</span><sub>a</sub>))
+                </p>
+                <p class="formula-note">En sistema equilibrado: <span class="math-iv">I</span><sub>a</sub> = <span class="math-iv">I</span><sub>b</sub> = <span class="math-iv">I</span><sub>c</sub> -> <span class="math-iv">I</span><sub>n</sub> = 0 A.</p>
+              </div>
+              <div id="formulaMonoBlock" hidden>
+                <p class="formula-title">Sistema monofásico (fase + neutro)</p>
+                <p class="formula-main formula-main-inline">
+                  <span class="math-iv">I</span><sub>n</sub> = <span class="math-iv">I</span><sub>fase</sub>
+                </p>
+                <p class="formula-note">Sin desequilibrio de fases, la corriente del neutro coincide con la de fase.</p>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu cálculo</h3>
+              <div class="formula-practice">
+                <p id="practiceHelp" class="practice-help">Rellena los valores directamente en la fórmula (A).</p>
+                <div id="practiceTri" class="neutro-formula-clean" aria-label="Fórmula editable de corriente del neutro trifásico">
+                  <span class="math-label"><span class="math-iv">I</span><sub>n</sub> = &radic;(</span>
+                  <input id="ia" type="text" inputmode="decimal" class="neutro-var neutro-var-a" aria-label="Ia" placeholder="Ia">
+                  <sup>2</sup>
+                  <span class="formula-op">+</span>
+                  <input id="ib" type="text" inputmode="decimal" class="neutro-var neutro-var-b" aria-label="Ib" placeholder="Ib">
+                  <sup>2</sup>
+                  <span class="formula-op">+</span>
+                  <input id="ic" type="text" inputmode="decimal" class="neutro-var neutro-var-c" aria-label="Ic" placeholder="Ic">
+                  <sup>2</sup>
+                  <span class="formula-op">-</span>
+                  <span id="iaView1" class="neutro-mirror var-a">Ia</span><span class="formula-op">·</span><span id="ibView1" class="neutro-mirror var-b">Ib</span>
+                  <span class="formula-op">-</span>
+                  <span id="ibView2" class="neutro-mirror var-b">Ib</span><span class="formula-op">·</span><span id="icView1" class="neutro-mirror var-c">Ic</span>
+                  <span class="formula-op">-</span>
+                  <span id="icView2" class="neutro-mirror var-c">Ic</span><span class="formula-op">·</span><span id="iaView2" class="neutro-mirror var-a">Ia</span>
+                  <span class="formula-root">)</span>
+                </div>
+                <div id="practiceMono" class="neutro-formula-clean" aria-label="Fórmula editable de corriente del neutro monofásico" hidden>
+                  <span class="math-label"><span class="math-iv">I</span><sub>n</sub> = <span class="math-iv">I</span><sub>fase</sub> = </span>
+                  <input id="ifase" type="text" inputmode="decimal" class="neutro-var neutro-var-a" aria-label="Corriente de fase" placeholder="Ifase">
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="result-box">
+              <p class="result-line">Intensidad del neutro:</p>
+              <p class="result-strong"><span id="resultadoNeutro">0,00 A</span></p>
+              <p id="estadoSistema" class="result-sub">Introduce las corrientes de fase.</p>
+            </div>
+
+            <div id="detalleNeutro" class="explain-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="static/neutro.js" defer></script>
+
+    </div>
+
+    <button type="button" id="toolFavoriteFab" class="tool-favorite-fab hidden" aria-pressed="false">
+        Guardar favorito
+    </button>
+
+    <nav class="bottom-bar" aria-label="Navegación inferior">
+        <a href="index.html" class="bottom-item">
+            <img src="static/media/home-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Inicio</span>
+        </a>
+        <a href="KPS6010.html" class="bottom-item">
+            <img src="static/media/tester-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Simulador</span>
+        </a>
+        
+        <a href="Ajustes.html" class="bottom-item account-entry-auth">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Ajustes</span>
+        </a>
+        
+        <a href="login.html" class="bottom-item account-entry-guest">
+            <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+            <span>Entrar</span>
+        </a>
+        
+    </nav>
+    <script src="static/back-nav.js" defer></script>
+    <script src="static/examen-flow.js" defer></script>
+    <script src="static/theme.js" defer></script>
+    <script src="static/tool-catalog.js" defer></script>
+    <script src="static/tool-access.js" defer></script>
+<script src="static/offline-auth.js" defer></script>
+</body>
+</html>
+

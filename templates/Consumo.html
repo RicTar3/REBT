@@ -8,74 +8,94 @@
 {% endblock %}
 
 {% block header %}
-<div class="card-header">
-  <h1>Cálculo de Consumo Energético</h1>
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Consumo Energético</h1>
+      <p class="bt10-title-meta">REBT · Apoyo</p>
+    </div>
+  </div>
   <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
 </div>
 {% endblock %}
-<!-- Contenido -->
+
 {% block content %}
 <main class="vertical-slider">
   <section class="vertical-page">
     <div class="content-wrapper">
       <div class="cards-row consumo-row">
-        <div class="content-card consumo-card">
+        <div class="content-card consumo-card full-card">
           <div class="card-inner consumo-inner">
-
-            <h2>Energía consumida (E)</h2>
-
-            <!-- Formulario de entrada -->
-             
-            <!--Potencia y tiempo de uso -->
-            <div class="form-stack">
-              <div>
-                <label for="potencia">Potencia</label>
-                <div class="input-row">
-                  <input id="potencia" type="text" inputmode="decimal" placeholder="Ej: 1500">
-                  <select id="unidadPotencia">
-                    <option value="W">W</option>
-                    <option value="kW">kW</option>
-                  </select>
+            <div class="formula-box">
+              <h3>Fórmula utilizada</h3>
+              <div class="formula-layout">
+                <div id="formulaUsadaConsumo" class="formula-text">
+                  <span class="formula-prefix">Energía consumida</span>
+                  <div class="math-line">
+                    <span class="math-label">E =</span>
+                    <span class="formula-equation">P · t</span>
+                  </div>
+                </div>
+                <div class="formula-legend" aria-label="Leyenda de la fórmula">
+                  <p><strong>E</strong>: Energía</p>
+                  <p><strong>P</strong>: Potencia</p>
+                  <p><strong>t</strong>: Tiempo de uso</p>
+                  <p><strong>Coste</strong>: E · precio</p>
                 </div>
               </div>
-                
-              <!-- Tiempo de uso-->
-              <div>
-                <label for="tiempo">Tiempo de uso</label>
-                <div class="input-row">
-                  <input id="tiempo" type="text" inputmode="decimal" placeholder="Ej: 5">
-                  <select id="unidadTiempo">
-                    <option value="h">Horas</option>
-                    <option value="min">Minutos</option>
-                  </select>
-                </div>
-              </div>
-              <!-- Precio opcional -->
-              <div>
-                <label for="precio">Precio de la electricidad (&euro;/kWh) - opcional</label>
-                <input id="precio" type="text" step="0.01" inputmode="decimal" placeholder="Ej: 0.20">
-              </div>
-
-              <hr>
-
-              <!-- Resultados -->
-              <p class="resultado-texto">
-                Energía:
-                <strong class="energia-color">
-                  <span id="resultadoEnergia">0</span>
-                </strong>
-              </p>
-
-              <p class="resultado-texto">
-                Coste:
-                <strong class="coste-color">
-                  <span id="resultadoCoste">0</span>
-                </strong>
-              </p>
-
-              <div id="explicacionEnergia"></div>
             </div>
 
+            <div>
+              <h3>Tu cálculo</h3>
+              <div class="formula-practice">
+                <p class="practice-help">Introduce tus valores.</p>
+                <div class="math-line consumo-math-line consumo-formula-compact">
+                  <span class="math-label">E =</span>
+
+                  <span class="compact-term">
+                    <span class="term-symbol">P</span>
+                    <input id="potencia" type="text" inputmode="decimal" class="compact-input" placeholder="0" aria-label="Potencia">
+                    <select id="unidadPotencia" class="compact-unit-select" aria-label="Unidad de potencia">
+                      <option value="W">W</option>
+                      <option value="kW">kW</option>
+                    </select>
+                  </span>
+
+                  <span class="practice-dot">·</span>
+
+                  <span class="compact-term">
+                    <span class="term-symbol">t</span>
+                    <input id="tiempo" type="text" inputmode="decimal" class="compact-input" placeholder="0" aria-label="Tiempo de uso">
+                    <select id="unidadTiempo" class="compact-unit-select" aria-label="Unidad de tiempo">
+                      <option value="h">Horas</option>
+                      <option value="min">Minutos</option>
+                    </select>
+                  </span>
+                </div>
+
+                <div class="form-group precio-group">
+                  <label for="precio">Precio de la electricidad (€/kWh) - opcional</label>
+                  <input id="precio" type="text" inputmode="decimal" class="input-full" placeholder="0">
+                </div>
+              </div>
+            </div>
+
+            <div class="resultado-grid">
+              <div class="resultado-item">
+                <p class="resultado-label">Energía</p>
+                <p id="resultadoEnergia" class="resultado-texto energia-color">0</p>
+              </div>
+              <div class="resultado-item">
+                <p class="resultado-label">Coste</p>
+                <p id="resultadoCoste" class="resultado-texto coste-color">0</p>
+              </div>
+            </div>
+
+            <div id="cardExplicacion" class="detail-card hidden">
+              <h3>Detalle del cálculo</h3>
+              <div id="explicacionEnergia" class="explicacion-box"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -83,5 +103,5 @@
   </section>
 </main>
 
-<script src="{{ url_for('static', filename='consumo.js') }}" defer></script>
+<script src="{{ url_for('static', filename='consumo.js') }}?v=consumo-engine-1" defer></script>
 {% endblock %}

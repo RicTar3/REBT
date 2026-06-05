@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador KPS Multicheck 6010</title>
+  <link rel="stylesheet" href="./styles.css?v=20260414j">
+</head>
+<body>
+  <main class="kps6010-page">
+    <div class="app-shell">
+      <section class="panel controls">
+        <h2>Simulador KPS Multicheck6010</h2>
+        <p class="subtle">Flujo completo de pruebas con conexion interactiva y validacion IEC.</p>
+
+        <label for="testSelector">Modo de medida</label>
+        <select id="testSelector"></select>
+
+        <label for="circuitSelector">Escenario de circuito</label>
+        <select id="circuitSelector"></select>
+
+        <div id="paramGrid" class="param-grid"></div>
+
+        <div class="actions">
+          <button id="runTestBtn" class="primary">TEST</button>
+          <button id="clearWiresBtn">Limpiar cables</button>
+          <button id="hintBtn">Ver pista de conexion</button>
+          <button id="iecInfoBtn">Reglas IEC</button>
+        </div>
+
+        <div class="guide">
+          <h3>Guia de conexion</h3>
+          <ul id="connectionGuide"></ul>
+        </div>
+
+        <div class="history">
+          <h3>Ultimos resultados</h3>
+          <ul id="historyList"></ul>
+        </div>
+      </section>
+
+      <section class="panel device-area">
+        <div class="device-shell">
+          <div class="brand">KPS - MULTICHECK6010</div>
+          <div class="device-stack">
+            <div class="device-screen">
+              <div class="screen-top">
+                <span id="functionLine">R insulation</span>
+                <span id="statusBadge" class="status ready">READY</span>
+              </div>
+
+              <div class="screen-main">
+                <div class="results">
+                  <div id="mainResult" class="main-result">R: --- MOhm</div>
+                  <div id="subResults" class="sub-results"></div>
+                </div>
+                <div class="monitor">
+                  <div class="terminal-row">
+                    <span class="dot l">L</span>
+                    <span class="dot pe">PE</span>
+                    <span class="dot n">N</span>
+                  </div>
+                  <div class="monitor-values">
+                    <div id="monitorL">0 V</div>
+                    <div id="monitorPE">0 V</div>
+                    <div id="monitorN">0 V</div>
+                  </div>
+                  <div id="optionSnapshot" class="option-snapshot"></div>
+                </div>
+              </div>
+
+              <div class="screen-bottom">
+                <div id="screenMessage" class="screen-message">Pulsa TEST para iniciar la medida</div>
+                <div class="meta">
+                  <span id="clock">--:--</span>
+                  <span id="battery">||||</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-below">
+              <div class="side-console left-console">
+                <div class="console-row top-row">
+                  <button type="button" class="machine-key key-small" data-action="mem-key">MEM</button>
+                  <button type="button" class="machine-key key-small" data-action="comp-key">COMP</button>
+                  <button type="button" class="machine-key key-small" data-action="hlp-key">HLP</button>
+                </div>
+                <div class="console-row center-row">
+                  <button type="button" class="machine-key key-nav" data-action="up-key">UP</button>
+                </div>
+                <div class="console-row center-row">
+                  <button type="button" class="machine-key key-nav" data-action="left-key">LEFT</button>
+                  <button type="button" class="machine-key test-key" data-action="test-key">TEST</button>
+                  <button type="button" class="machine-key key-nav" data-action="right-key">RIGHT</button>
+                </div>
+                <div class="console-row center-row">
+                  <button type="button" class="machine-key key-nav" data-action="down-key">DOWN</button>
+                </div>
+              </div>
+
+              <div class="side-console right-console">
+                <div class="console-row top-row">
+                  <button type="button" class="machine-key key-small" data-action="r1-key">R1</button>
+                  <button type="button" class="machine-key key-small" data-action="r2-key">R2</button>
+                  <button type="button" class="machine-key key-small" data-action="r3-key">R3</button>
+                </div>
+                <div class="console-row right-mid">
+                  <button type="button" class="machine-key key-wide" data-action="fct-key">FCT</button>
+                </div>
+                <div class="console-row right-bottom">
+                  <button type="button" class="machine-key key-power" data-action="power-key">POWER</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel wiring-area">
+        <h3>Banco de conexion interactivo</h3>
+        <p class="subtle">Pulsa un borne del equipo y uno del circuito para anadir o quitar un cable.</p>
+        <div class="wiring-canvas-wrap">
+          <svg id="wiringCanvas" viewBox="0 0 920 800" role="img" aria-label="Area de conexion">
+            <g id="benchGuides"></g>
+            <g id="wireLayer"></g>
+            <g id="nodeLayer"></g>
+          </svg>
+        </div>
+        <div class="wire-list-wrap">
+          <h3>Cables activos</h3>
+          <ul id="activeLeads"></ul>
+        </div>
+      </section>
+
+      <section class="panel board-area">
+      <h3>Cuadro general interactivo</h3>
+
+      <div class="board-wrap">
+        <div class="board-carousel" id="boardCarousel">
+          <div class="board-track" id="boardTrack">
+            <article class="board-slide is-active" data-board-slide="0">
+              <div class="board-workspace">
+                <svg class="board-wire-canvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="board-wire-layer"></g>
+                </svg>
+                <div class="board-image-stage">
+                  <img class="board-circuit-image" src="./media/circuito1.jpg" alt="Circuito 1 con interruptor y lampara">
+                  <div class="board-overlay">
+                    <button type="button" class="board-switch sw-iga" data-switch="iga" data-label="IGA" aria-label="IGA"></button>
+                    <button type="button" class="board-switch sw-id" data-switch="id" data-label="ID" aria-label="Diferencial"></button>
+                    <button type="button" class="board-switch sw-c1" data-switch="c1" data-label="C10" aria-label="PIA C10"></button>
+                    <button type="button" class="board-switch sw-c2" data-switch="c2" data-label="C16" aria-label="PIA C16 tomas"></button>
+                    <button type="button" class="board-switch sw-c3" data-switch="c3" data-label="C25" aria-label="PIA C25"></button>
+                    <button type="button" class="board-switch sw-c4" data-switch="c4" data-label="C20" aria-label="PIA C20"></button>
+                    <button type="button" class="board-switch sw-c5" data-switch="c5" data-label="C16" aria-label="PIA C16"></button>
+                    <button type="button" class="circuit-switch cs-s0a" data-circuit-switch="s0a" data-label="S1" aria-label="Interruptor S1"></button>
+                    <span class="lamp-indicator lamp-s0" data-lamp-slide="0" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="board-kps-rack" data-board-rack></div>
+              </div>
+            </article>
+
+            <article class="board-slide" data-board-slide="1">
+              <div class="board-workspace">
+                <svg class="board-wire-canvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="board-wire-layer"></g>
+                </svg>
+                <div class="board-image-stage">
+                  <img class="board-circuit-image" src="./media/circuito2.jpg" alt="Circuito 2 con conmutado y lampara">
+                  <div class="board-overlay">
+                    <button type="button" class="board-switch sw-iga" data-switch="iga" data-label="IGA" aria-label="IGA"></button>
+                    <button type="button" class="board-switch sw-id" data-switch="id" data-label="ID" aria-label="Diferencial"></button>
+                    <button type="button" class="board-switch sw-c1" data-switch="c1" data-label="C10" aria-label="PIA C10"></button>
+                    <button type="button" class="board-switch sw-c2" data-switch="c2" data-label="C16" aria-label="PIA C16 tomas"></button>
+                    <button type="button" class="board-switch sw-c3" data-switch="c3" data-label="C25" aria-label="PIA C25"></button>
+                    <button type="button" class="board-switch sw-c4" data-switch="c4" data-label="C20" aria-label="PIA C20"></button>
+                    <button type="button" class="board-switch sw-c5" data-switch="c5" data-label="C16" aria-label="PIA C16"></button>
+                    <button type="button" class="circuit-switch cs-s1a" data-circuit-switch="s1a" data-label="S1" aria-label="Conmutador izquierdo"></button>
+                    <button type="button" class="circuit-switch cs-s1b" data-circuit-switch="s1b" data-label="S2" aria-label="Conmutador derecho"></button>
+                    <span class="lamp-indicator lamp-s1" data-lamp-slide="1" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="board-kps-rack" data-board-rack></div>
+              </div>
+            </article>
+
+            <article class="board-slide" data-board-slide="2">
+              <div class="board-workspace">
+                <svg class="board-wire-canvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="board-wire-layer"></g>
+                </svg>
+                <div class="board-image-stage">
+                  <img class="board-circuit-image slide3-shift-down" src="./media/circuito3.jpg" alt="Circuito 3 mixto con enchufe">
+                  <div class="board-overlay slide3-shift-down">
+                    <button type="button" class="board-switch sw-iga" data-switch="iga" data-label="IGA" aria-label="IGA"></button>
+                    <button type="button" class="board-switch sw-id" data-switch="id" data-label="ID" aria-label="Diferencial"></button>
+                    <button type="button" class="board-switch sw-c1" data-switch="c1" data-label="C10" aria-label="PIA C10"></button>
+                    <button type="button" class="board-switch sw-c2" data-switch="c2" data-label="C16" aria-label="PIA C16 tomas"></button>
+                    <button type="button" class="board-switch sw-c3" data-switch="c3" data-label="C25" aria-label="PIA C25"></button>
+                    <button type="button" class="board-switch sw-c4" data-switch="c4" data-label="C20" aria-label="PIA C20"></button>
+                    <button type="button" class="board-switch sw-c5" data-switch="c5" data-label="C16" aria-label="PIA C16"></button>
+                    <button type="button" class="circuit-switch cs-s2a" data-circuit-switch="s2a" data-label="S1" aria-label="Conmutador izquierdo"></button>
+                    <button type="button" class="circuit-switch cs-s2b" data-circuit-switch="s2b" data-label="S2" aria-label="Conmutador derecho"></button>
+                    <span class="lamp-indicator lamp-s2" data-lamp-slide="2" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="board-kps-rack" data-board-rack></div>
+              </div>
+            </article>
+
+            <article class="board-slide" data-board-slide="3">
+              <div class="board-workspace">
+                <svg class="board-wire-canvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="board-wire-layer"></g>
+                </svg>
+                <div class="board-image-stage">
+                  <img class="board-circuit-image slide4-shift-up" src="./media/circuito4.jpg" alt="Circuito 4 de enchufe">
+                  <div class="board-overlay slide4-shift-up">
+                    <button type="button" class="board-switch sw-iga" data-switch="iga" data-label="IGA" aria-label="IGA"></button>
+                    <button type="button" class="board-switch sw-id" data-switch="id" data-label="ID" aria-label="Diferencial"></button>
+                    <button type="button" class="board-switch sw-c1" data-switch="c1" data-label="C10" aria-label="PIA C10"></button>
+                    <button type="button" class="board-switch sw-c2" data-switch="c2" data-label="C16" aria-label="PIA C16 tomas"></button>
+                    <button type="button" class="board-switch sw-c3" data-switch="c3" data-label="C25" aria-label="PIA C25"></button>
+                    <button type="button" class="board-switch sw-c4" data-switch="c4" data-label="C20" aria-label="PIA C20"></button>
+                    <button type="button" class="board-switch sw-c5" data-switch="c5" data-label="C16" aria-label="PIA C16"></button>
+                  </div>
+                </div>
+                <div class="board-kps-rack" data-board-rack></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="board-connection-strip">
+            <span id="boardWiringHint" class="board-wiring-hint">Selecciona un borne del KPS y luego un borne del esquema.</span>
+            <button id="boardClearConnectionsBtn" class="board-clear-btn" type="button">Limpiar cables</button>
+          </div>
+
+          <div class="board-nav">
+            <button id="boardPrevBtn" class="board-arrow" type="button" aria-label="Circuito anterior">&#9664;</button>
+            <span id="boardPageLabel" class="board-page">1 / 4</span>
+            <button id="boardNextBtn" class="board-arrow" type="button" aria-label="Siguiente circuito">&#9654;</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+    </div>
+
+    <div id="iecModal" class="iec-modal" hidden>
+      <div class="iec-dialog" role="dialog" aria-modal="true" aria-labelledby="iecTitle">
+        <div class="iec-head">
+          <h3 id="iecTitle">Tabla IEC para RCD</h3>
+          <button id="iecCloseBtn" class="iec-close" type="button" aria-label="Cerrar">X</button>
+        </div>
+        <div class="iec-body">
+          <p><strong>Envolventes de tiempo de disparo</strong></p>
+          <table class="iec-table">
+            <thead>
+              <tr><th>Curva</th><th>0.5x IDN</th><th>1x IDN</th><th>2x IDN</th><th>5x IDN</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Instantanea</td><td>No dispara</td><td>&le; 300 ms</td><td>&le; 150 ms</td><td>&le; 40 ms (IDN &le; 30 mA), si no &le; 150 ms</td></tr>
+              <tr><td>Selectiva S</td><td>No dispara</td><td>130-500 ms</td><td>60-200 ms</td><td>50-150 ms</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Bandas de corriente de disparo (rampa)</strong></p>
+          <table class="iec-table">
+            <thead>
+              <tr><th>Tipo</th><th>Banda</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AC</td><td>de 0.5x a 1.0x IDN</td></tr>
+              <tr><td>A / F (IDN &ge; 30 mA)</td><td>de 0.5x a 1.0x IDN</td></tr>
+              <tr><td>A / F (IDN &lt; 30 mA)</td><td>de 0.5x a 2.0x IDN</td></tr>
+              <tr><td>B / B+</td><td>de 0.5x a 2.0x IDN</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./app.js?v=20260414j"></script>
+</body>
+</html>
+
+
+
+
+
+

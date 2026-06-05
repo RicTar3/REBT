@@ -1,0 +1,23 @@
+{
+  "name": "Herramientas REBT",
+  "short_name": "REBT",
+  "description": "Calculadoras tecnicas REBT",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/static/media/app-icon-bolt.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/media/app-icon-bolt.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

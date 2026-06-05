@@ -1,0 +1,23 @@
+.ohm-top-selects {
+  grid-template-columns: minmax(0, 380px);
+  justify-content: center;
+}
+
+.ohm-top-selects .form-group {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.ohm-inner .formula-text {
+  min-width: min(100%, 220px);
+}
+
+@media (max-width: 640px) {
+  .ohm-top-selects {
+    grid-template-columns: 1fr;
+  }
+
+  .ohm-top-selects .form-group {
+    max-width: none;
+  }
+}

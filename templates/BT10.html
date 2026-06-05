@@ -1,11 +1,18 @@
-﻿{% extends "layout_card.html" %} {% block title %}ITC-BT-10{% endblock %} {%
-block header %}
-<div class="card-header">
-  <h1>Previsión de cargas</h1>
-  <a href="{{ url_for('index') }}" class="btn-volver"> ← Volver </a>
+﻿{% extends "layout_card.html" %}
+{% block title %}ITC-BT-10{% endblock %}
+{% block header %}
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Previsión de cargas</h1>
+      <p class="bt10-title-meta">ITC-BT-10</p>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
 </div>
-{% endblock %} {% block content %}
-
+{% endblock %}
+{% block content %}
 <main class="vertical-slider">
   <!-- CARD 0 · CÁLCULO VIVIENDAS -->
   <section class="vertical-page">
@@ -13,14 +20,13 @@ block header %}
       <div class="cards-row">
         <!--   CARD 0  -->
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner viviendas-inner">
             <!-- Titulo card y button -->
             <div class="title-row">
               <h2>Viviendas (P<sub>VIV</sub>)</h2>
             </div>
             <p class="note-text"><strong
                 >Desliza a la derecha para ver tabla de coeficientes</strong></p>
-            
 
             <!-- FORMULA -->
             <div class="formula-card">
@@ -61,7 +67,8 @@ block header %}
                           Introduce el número de viviendas con electrificación básica
                           (N<sub>b</sub>) y elevada (N<sub>e</sub>), selecciona la potencia
                           del IGA correspondiente y el coeficiente de
-                          simultaneidad (k<sub>s</sub>). Si necesitas otro grupo, pulsa +.
+                          simultaneidad (k<sub>s</sub>). Si necesitas otro grupo, pulsa
+                          <button type="button" class="pv-add-btn pv-add-btn-demo" disabled tabindex="-1" aria-hidden="true">+</button>.
                           <br />
                         </p>
               <div class="formula pv-formula">
@@ -114,7 +121,6 @@ block header %}
                 · 0,5 = <span id="ksFormulaValue">0</span>
               </p>
 
-              <hr class="section-separator" />
             <p class="resultado">
               Potencia total P<sub>VIV</sub>:
               <strong><span id="pv">0</span> W</strong>
@@ -124,8 +130,9 @@ block header %}
       </div>
         <!-- Card 0.1 · Coeficientes -->
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner viviendas-tablas-inner">
             <h4>Coeficientes de simultaneidad</h4>
+            <p class="coef-help-text">Selecciona el coeficiente a aplicar</p>
             <table class="tabla-coeficientes">
               <thead>
                 <tr>
@@ -200,7 +207,7 @@ block header %}
                   <td>11</td>
                   <td>9,2</td>
                   <td>>21*</td>
-                  <td>15,3 + (n-21)·0,5</td>
+                  <td class="ks-formula-cell">15,3 + (n-21)·0,5</td>
                 </tr>
               </tbody>
             </table>
@@ -210,7 +217,7 @@ block header %}
         </div>
         <!-- Card 0.2 · Potencias -->
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner viviendas-tablas-inner">
             <h4>Potencias por electrificación</h4>
             <table class="tabla-potencias">
               <thead>
@@ -259,7 +266,7 @@ block header %}
     <div class="content-wrapper">
       <div class="cards-row">
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner locales-inner">
             <!-- contenido -->
 
             <div class="title-row">
@@ -323,8 +330,6 @@ block header %}
 
             <button id="addLc" class="btn-add">+ Añadir local</button>
 
-            <hr class="section-separator" />
-
             <div class="resultado">
               <div>
                 Potencia total P<sub>LC</sub>:
@@ -343,7 +348,7 @@ block header %}
     <div class="content-wrapper">
       <div class="cards-row">
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner ascensores-inner">
             <!-- Titulo card y button -->
             <div class="title-row">
               <h2>Servicios generales - Ascensores(P<sub>ASC</sub>)</h2>
@@ -396,31 +401,40 @@ block header %}
 
             <button id="addAsc" class="btn-add">+ Añadir ascensor</button>
 
-            <div class="resultado">
+            <div class="asc-results">
+              <div>
+                Tipos detectados (ITA):
+                <span id="ascIta">-</span>
+              </div>
+
               <div>
                 Suma total:
+                <strong>&Sigma;P</strong> =
+                <span id="ascSumExpr">0</span>
+                =
                 <span id="ascSum">0</span> kW
               </div>
 
               <div>
                 Mayor potencia:
+                <strong>P<sub>max</sub></strong> = max(
+                <span id="ascMaxExpr">0</span>)
+                =
                 <span id="ascMax">0</span> kW
               </div>
 
-            
-              <hr class="section-separator" />
+            </div>
 
-              <div class="resultado">
-                Potencia total P<sub>ASC</sub>:
-                <strong><span id="pAscTotal">0</span> W</strong>
-              </div>
-              </div>
+            <div class="resultado">
+              Potencia total P<sub>ASC</sub>:
+              <strong><span id="pAscTotal">0</span> W</strong>
+            </div>
             </div>
           </div>
         </div>
         <!-- CARD 1.1 · TABLA POTENCIAS -->
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner ascensores-inner">
             <h4>Potencias de ascensores y montacargas</h4>
 
             <div class="tabla-asc">
@@ -485,7 +499,7 @@ block header %}
 
         <!-- CARD 1.2 · COEFICIENTE -->
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner ascensores-inner">
             <h4>Coeficiente - Ascensores</h4>
 
             <div class="coef-box">
@@ -528,7 +542,7 @@ block header %}
     <div class="content-wrapper">
       <div class="cards-row">
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner gp-inner">
             <!-- contenido -->
 
             <div class="title-row">
@@ -592,8 +606,6 @@ block header %}
                 <div>Suma total: <span id="gpSuma">0</span> W</div>
                 <div>Mayor potencia: <span id="gpMayor">0</span> W</div>
                 
-                <hr class="section-separator" />
-
                 <div class="resultado">
                   Potencia total P<sub>GP</sub>:
                   <strong><span id="gpResultado">0</span> W</strong>
@@ -605,9 +617,9 @@ block header %}
         <!-- CARD 2.1 · explicación -->
 
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner gp-inner">
             <!-- contenido -->
-            <p>1 CV = 736 W</p>
+            <p style="text-align: center;">1CV = 735 W</p>
           </div>
         </div>
       </div>
@@ -618,7 +630,7 @@ block header %}
     <div class="content-wrapper">
       <div class="cards-row">
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner al-inner">
             <!-- contenido -->
 
             <div class="title-row">
@@ -708,10 +720,8 @@ block header %}
 
 </div>
 
-            <hr class="section-separator" />
-
             <p class="resultado">
-              Potencia total P<sub>al</sub>:
+              Potencia total P<sub>AL</sub>:
               <strong><span id="pAlTotal">0</span> W</strong>
             </p>
           </div>
@@ -719,7 +729,7 @@ block header %}
         </div>
         <!-- CARD 3.1 · tabla alumbrado-->
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner al-inner">
             <h4 class="card-subtitle">Potencias de alumbrado</h4>
 
             <div class="table-scroll">
@@ -777,7 +787,7 @@ block header %}
     <div class="content-wrapper">
       <div class="cards-row">
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner garaje-inner">
             <div class="title-row">
               <h2>Garaje (P<sub>G</sub>)</h2>
             </div>
@@ -845,7 +855,6 @@ block header %}
               <button id="addG" class="btn-add">+ Añadir planta</button>
 
               <!-- RESULTADOS -->
-               <hr class="section-separator" />
 
               <div class="form-block">
                 <div> Superficie natural: <span id="gSuperficie">0</span> m²</div>
@@ -865,7 +874,7 @@ block header %}
 
         <!-- CARD 3.1 · tabla alumbrado-->
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner garaje-inner">
             <h4 class="card-subtitle">Potencias de alumbrado</h4>
 
             <div class="table-scroll">
@@ -898,9 +907,9 @@ block header %}
     <div class="content-wrapper">
       <div class="cards-row">
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner ve-inner">
             <div class="title-row">
-              <h2>Puntos de recarga de vehículos eléctricos (P<sub>ve</sub>)</h2>
+              <h2>Puntos de recarga de vehículos eléctricos (P<sub>VE</sub>)</h2>
             </div>
             <p class="note-text"><strong
                 >Desliza a la derecha para ver instrucción</strong></p>
@@ -951,7 +960,7 @@ block header %}
               </div>
 
               <div class="form-row">
-                <label>Factor F<sub>s</sub>:</label>
+                <label>Factor F<sub>s</sub> (Según esquema):</label>
                 <span id="veFs">1</span>
               </div>
 
@@ -962,10 +971,8 @@ block header %}
               </div>
             </div>
 
-            <hr class="section-separator" />
-
             <p class="resultado">
-              Resultado:
+              Potencia total P<sub>VE</sub>:
               <strong><span id="pVeTotal">0</span> W</strong>
             </p>
           </div>
@@ -979,7 +986,7 @@ block header %}
     <div class="content-wrapper">
       <div class="cards-row">
         <div class="content-card">
-          <div class="card-inner">
+          <div class="card-inner resumen-inner">
             <div class="title-row">
               <h2>Resumen de previsión de carga</h2>
             </div>
@@ -1038,28 +1045,65 @@ block header %}
               Este resumen se actualiza automáticamente a medida que completas
               cada cálculo.
             </p>
+
+            <section id="bt10WorkspaceCard" class="bt10-workspace-card" aria-label="Trabajo guardado">
+              <div class="bt10-workspace-head">
+                <div>
+                  <h3>Trabajo guardado</h3>
+                  <p id="bt10WorkspaceMeta" class="note-text">Guarda escenarios y calculos completos de BT10 en tu cuenta.</p>
+                </div>
+              </div>
+
+              <p id="bt10GuestHint" class="note-text hidden">
+                Inicia sesion para guardar y reabrir tus previsiones de carga.
+                <a href="{{ url_for('login', next=request.path) }}">Entrar ahora</a>
+              </p>
+
+              <div id="bt10WorkspaceActions" class="hidden">
+                <div class="bt10-project-row">
+                  <select id="bt10ProjectSelect" class="input-full">
+                    <option value="">Sin proyecto</option>
+                  </select>
+                  <button id="bt10CreateProjectBtn" type="button" class="bt10-secondary-btn">Nuevo proyecto</button>
+                </div>
+
+                <div class="bt10-save-name-row">
+                  <input id="bt10SaveName" type="text" class="input-full" maxlength="160" placeholder="Ej. BT10 edificio 32 viviendas">
+                </div>
+
+                <div class="bt10-save-buttons">
+                  <button id="bt10SaveScenarioBtn" type="button" class="bt10-secondary-btn">Guardar escenario</button>
+                  <button id="bt10SaveCalculationBtn" type="button" class="bt10-secondary-btn is-strong">Guardar calculo</button>
+                </div>
+
+                <p id="bt10SaveStatus" class="note-text hidden"></p>
+
+                <div class="bt10-saved-grid">
+                  <section class="bt10-saved-panel" aria-label="Escenarios guardados">
+                    <div class="bt10-saved-panel-head">
+                      <h4>Escenarios</h4>
+                      <span class="bt10-saved-caption">Configuración lista para recalcular</span>
+                    </div>
+                    <div id="bt10ScenarioList" class="bt10-saved-list"></div>
+                    <p id="bt10ScenarioEmpty" class="bt10-saved-empty">Todavia no tienes escenarios guardados.</p>
+                  </section>
+
+                  <section class="bt10-saved-panel" aria-label="Calculos guardados">
+                    <div class="bt10-saved-panel-head">
+                      <h4>Calculos</h4>
+                      <span class="bt10-saved-caption">Bloques + resumen final</span>
+                    </div>
+                    <div id="bt10CalculationList" class="bt10-saved-list"></div>
+                    <p id="bt10CalculationEmpty" class="bt10-saved-empty">Todavia no tienes calculos guardados.</p>
+                  </section>
+                </div>
+              </div>
+            </section>
           </div>
         </div>
       </div>
     </div>
   </section>
 </main>
-
-<script src="{{ url_for('static', filename='BT10.js') }}"></script>
-
+<script src="{{ url_for('static', filename='BT10.js') }}?v=bt10-workspace-1"></script>
 {% endblock %}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

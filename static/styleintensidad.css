@@ -1,0 +1,711 @@
+.intensidad-card {
+  min-height: auto;
+}
+
+.full-card {
+  width: 100%;
+  max-width: 100%;
+  grid-column: 1 / -1;
+}
+
+.result-row {
+  flex: 0 0 auto;
+  height: auto;
+  overflow: visible;
+  padding-top: 8px;
+}
+
+.result-section {
+  width: 100%;
+  padding: 8px 10px 10px;
+}
+
+.result-card {
+  min-height: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.detail-card {
+  margin-top: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 10px;
+}
+
+.intensidad-row {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  align-items: flex-start;
+}
+
+.intensidad-row .content-card {
+  min-height: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.card-header h1 {
+  font-size: 1rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.intensidad-inner {
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  color: #374151;
+}
+
+.top-selects .form-group label {
+  text-align: center;
+  margin: 0;
+  line-height: 1.08;
+}
+
+.top-selects .form-group {
+  gap: 1px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.formula-practice {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  padding: 8px 8px;
+  margin-bottom: 10px;
+}
+
+.practice-help {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: #6b7280;
+}
+
+
+.practice-equation-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  text-align: center;
+  font-family: "Asana Math", "Cambria Math", Cambria, "Times New Roman", serif;
+}
+
+.practice-frac {
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  display: inline-flex;
+}
+
+.practice-product {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.practice-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.term-symbol {
+  min-width: 22px;
+  text-align: left;
+  padding: 0;
+  font-family: "Asana Math", "Cambria Math", Cambria, "Times New Roman", serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}
+
+.term-input {
+  width: 64px;
+  min-width: 64px;
+  max-width: 64px;
+  min-height: 25px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  line-height: 1.1;
+}
+
+#termP,
+#termU {
+  gap: 2px;
+}
+
+#campoCos {
+  gap: 6px;
+}
+
+#campoCos .term-symbol {
+  min-width: 34px;
+}
+
+.practice-frac .num,
+.practice-frac .den {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  width: fit-content;
+  line-height: 1.45;
+  padding: 3px 0;
+  margin: 0 auto;
+}
+
+.practice-frac .den {
+  line-height: 1.45;
+  padding-top: 8px;
+}
+
+.practice-dot {
+  color: #374151;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.practice-fixed {
+  display: inline-flex;
+  align-items: center;
+  color: #374151;
+  padding: 0 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.term-eta {
+  flex-wrap: wrap;
+}
+
+.term-eta .check-inline {
+  margin-left: 2px;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  gap: 3px;
+}
+
+.advanced-block {
+  margin-top: 8px;
+}
+
+.toggle-btn {
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-radius: 9px;
+  background: #f3f4f6;
+  color: #1f2937;
+  padding: 9px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  background: #e5e7eb;
+}
+
+.advanced-content {
+  margin-top: 9px;
+}
+
+.otros-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.otros-grid .form-group {
+  gap: 2px;
+}
+
+.otros-grid .form-group label {
+  font-size: 0.74rem;
+  line-height: 1.1;
+}
+
+.otros-grid .input-full {
+  min-height: 25px;
+  padding: 3px 6px;
+  font-size: 0.78rem;
+  border-radius: 7px;
+}
+
+.input-full {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.92rem;
+  background: #fff;
+}
+
+.input-disabled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.formula-box h3,
+.intensidad-inner h3 {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.formula-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.formula-text {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 36px;
+  font-size: 0.78rem;
+  color: #374151;
+  font-family: "Asana Math", "Cambria Math", Cambria, "Times New Roman", serif;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.formula-prefix {
+  font-size: 0.68rem;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.formula-equation {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.formula-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  min-width: 0;
+  width: fit-content;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.formula-frac .num {
+  border-bottom: 1.5px solid #374151;
+  width: fit-content;
+  text-align: center;
+  line-height: 1.2;
+  margin: 0 auto;
+  padding: 1px 2px;
+}
+
+.formula-frac .den {
+  width: fit-content;
+  text-align: center;
+  line-height: 1.45;
+  margin: 0 auto;
+  padding: 2px 2px 1px;
+}
+
+.formula-legend {
+  flex: 0 0 138px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 4px 5px;
+  font-size: 0.62rem;
+  line-height: 1.22;
+  color: #475569;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 5px;
+  align-content: start;
+}
+
+.formula-legend p {
+  margin: 0;
+}
+
+.formula-legend strong {
+  color: #1f2937;
+}
+
+.cos-container {
+  position: relative;
+}
+
+.rendimiento-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rendimiento-row .input-full {
+  flex: 1 1 auto;
+}
+
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.check-otros {
+  gap: 5px;
+  font-size: 0.74rem;
+  line-height: 1.05;
+  margin: 0;
+  padding: 0;
+}
+
+.otros-grid .otros-toggle {
+  margin-bottom: -1px;
+}
+
+.check-inline input[type="checkbox"] {
+  accent-color: #2563eb;
+}
+
+.bandeja-cos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+}
+
+.bandeja-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+}
+
+.opcion-cos {
+  border: 0;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #111827;
+  padding: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.opcion-cos:hover {
+  background: #dbeafe;
+}
+
+.hidden {
+  display: none;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 2px 0;
+}
+
+.resultado-principal {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.resultado-principal strong {
+  color: #2563eb;
+}
+
+.explicacion-box {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+  color: #374151;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.explicacion-box p {
+  margin: 4px 0;
+}
+
+.math-line {
+  font-family: "Asana Math", "Cambria Math", Cambria, "Times New Roman", serif;
+  font-size: 0.86rem;
+}
+
+.result-highlight {
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .card-header h1 {
+    font-size: 0.84rem;
+    letter-spacing: -0.01em;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .top-selects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .top-selects .form-group {
+    gap: 1px;
+  }
+
+  .top-selects .form-group label {
+    font-size: 0.74rem;
+  }
+
+  .top-selects .input-full {
+    padding: 3px 6px;
+    font-size: 0.78rem;
+    min-height: 25px;
+    border-radius: 7px;
+  }
+
+  .intensidad-inner {
+    gap: 10px;
+  }
+
+  .formula-layout {
+    gap: 8px;
+  }
+
+  .formula-text {
+    padding: 7px 30px;
+  }
+
+  .formula-equation,
+  .formula-frac {
+    font-size: 0.86rem;
+  }
+
+  .formula-practice {
+    padding: 7px 8px;
+  }
+
+  .practice-help {
+    font-size: 0.76rem;
+    margin-bottom: 6px;
+    line-height: 1.28;
+  }
+
+
+  .practice-equation-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
+    overflow: visible;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .practice-frac {
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .practice-frac .num,
+  .practice-frac .den {
+    gap: 3px;
+    width: fit-content;
+  }
+
+  .otros-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .rendimiento-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .formula-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .formula-legend {
+    flex: 1 1 auto;
+    font-size: 0.62rem;
+    padding: 3px 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px 3px;
+  }
+
+  .practice-term {
+    gap: 2px;
+  }
+
+  .term-input {
+    width: 48px;
+    min-width: 48px;
+    max-width: 48px;
+    min-height: 24px;
+    font-size: 0.72rem;
+    padding: 2px 5px;
+  }
+
+  .term-symbol {
+    min-width: 18px;
+    font-size: 0.86rem;
+  }
+
+  #campoCos .term-symbol {
+    min-width: 24px;
+  }
+
+  .practice-fixed {
+    font-size: 0.76rem;
+  }
+
+  .term-eta .check-inline {
+    font-size: 0;
+    margin-left: 0;
+    gap: 0;
+  }
+
+  .term-eta .check-inline input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+  }
+
+  .term-eta .check-inline .check-text {
+    display: none;
+  }
+
+  .practice-product.compact-tri-power {
+    gap: 2px;
+  }
+
+  .practice-product.compact-tri-power .practice-term {
+    gap: 1px;
+  }
+
+  .practice-product.compact-tri-power .term-input {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    padding: 2px 4px;
+  }
+
+  .practice-product.compact-tri-power .term-symbol {
+    font-size: 0.8rem;
+  }
+
+  .practice-product.compact-tri-power #campoCos .term-symbol {
+    min-width: 21px;
+  }
+}
+
+[data-theme="dark"] .intensidad-inner .input-full,
+[data-theme="dark"] .intensidad-inner .term-input,
+[data-theme="dark"] .intensidad-inner .bandeja-cos {
+  background: #1c2430;
+  color: #e5e7eb;
+  border-color: #4b586a;
+}
+
+[data-theme="dark"] .intensidad-inner .input-disabled {
+  background: #262d37;
+  color: #a2acb8;
+}
+
+[data-theme="dark"] .intensidad-inner .formula-text,
+[data-theme="dark"] .intensidad-inner .formula-legend,
+[data-theme="dark"] .intensidad-inner .formula-practice,
+[data-theme="dark"] .intensidad-inner .detail-card,
+[data-theme="dark"] .intensidad-inner .toggle-btn,
+[data-theme="dark"] .intensidad-inner .opcion-cos {
+  background: #1a1f26;
+  border-color: #2a313b;
+  color: #e5e7eb;
+}
+
+[data-theme="dark"] .intensidad-inner .toggle-btn:hover,
+[data-theme="dark"] .intensidad-inner .opcion-cos:hover {
+  background: #2b3440;
+}
+
+[data-theme="dark"] .intensidad-inner .formula-legend strong,
+[data-theme="dark"] .intensidad-inner .practice-product,
+[data-theme="dark"] .intensidad-inner .term-symbol,
+[data-theme="dark"] .intensidad-inner .formula-equation,
+[data-theme="dark"] .intensidad-inner .formula-frac {
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .intensidad-inner .formula-prefix,
+[data-theme="dark"] .intensidad-inner .practice-help,
+[data-theme="dark"] .intensidad-inner .check-inline,
+[data-theme="dark"] .intensidad-inner .practice-dot,
+[data-theme="dark"] .intensidad-inner .practice-fixed,
+[data-theme="dark"] .intensidad-inner .explicacion-box {
+  color: #a2acb8;
+}

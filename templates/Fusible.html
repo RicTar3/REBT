@@ -1,0 +1,455 @@
+﻿{% extends "layout_card.html" %}
+
+{% block title %}Fusible{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='stylefusible.css') }}">
+<meta name="theme-color" content="#2563eb">
+{% endblock %}
+
+{% block header %}
+
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Fusible</h1>
+      <p class="bt10-title-meta">ITC-BT-22</p>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+
+{% endblock %}
+
+{% block content %}
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card fuse-mini-card">
+          <div class="card-inner fuse-mini-inner">
+            <div class="title-row">
+              <h2>Tablas adjuntas</h2>
+            </div>
+
+            <div class="fuse-mini-block">
+              <p class="fuse-mini-title">FUSIBLES NORMALIZADOS BAJA TENSIÓN</p>
+              <table class="fuse-mini-table fuse-mini-table-fuses" aria-label="Fusibles normalizados de baja tension">
+                <tbody>
+                  <tr>
+                    <td>2</td><td>4</td><td>6</td><td>10</td><td>16</td><td>20</td><td>25</td><td>35</td>
+                  </tr>
+                  <tr>
+                    <td>40</td><td>50</td><td>63</td><td>80</td><td>100</td><td>125</td><td>160</td><td>200</td>
+                  </tr>
+                  <tr>
+                    <td>250</td><td>315</td><td>400</td><td>425</td><td>500</td><td>630</td><td>800</td><td>1000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="fuse-mini-block">
+              <p class="fuse-mini-title">SECCIONES Y DIÁMETROS NORMALIZADOS</p>
+              <table class="fuse-mini-table fuse-mini-table-lga" aria-label="Seccion de conductor y diametro de tubo LGA">
+                <thead>
+                  <tr>
+                    <th scope="col">Sección conductores de fase de la LGA (mm<sup>2</sup>)</th>
+                    <th scope="col">Diámetro exterior del tubo de la LGA (mm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>&le;16</td><td>75</td></tr>
+                  <tr><td>25</td><td>110</td></tr>
+                  <tr><td>35</td><td>110</td></tr>
+                  <tr><td>50</td><td>125</td></tr>
+                  <tr><td>70</td><td>140</td></tr>
+                  <tr><td>95</td><td>140</td></tr>
+                  <tr><td>120</td><td>160</td></tr>
+                  <tr><td>150</td><td>160</td></tr>
+                  <tr><td>185</td><td>180</td></tr>
+                  <tr><td>240</td><td>200</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-inner">
+            <div class="title-row">
+              <h2>Cálculo de fusible</h2>
+            </div>
+            <div id="detalle" class="explain-box"></div>
+
+            <div class="scheme-box">
+              <p class="scheme-title">Esquema de verificación</p>
+              <div class="scheme-row">
+                <div class="scheme-item">
+                  <span class="scheme-label">Intensidad conductor (<em>I<sub>z</sub></em>)</span>
+                  <input id="iz" type="text" inputmode="decimal" class="scheme-input" placeholder="0">
+                  <small id="izHint" class="scheme-hint">Mín. recomendado: -</small>
+                </div>
+                <span class="scheme-sign" aria-hidden="true">&gt;</span>
+                <div class="scheme-item">
+                  <span class="scheme-label">Intensidad fusible (<em>I<sub>n</sub></em>)</span>
+                  <input id="in" type="text" inputmode="decimal" class="scheme-input" placeholder="0">
+                  <small id="inHint" class="scheme-hint">Comercial recomendado: -</small>
+                </div>
+                <span class="scheme-sign" aria-hidden="true">&gt;</span>
+                <div class="scheme-item">
+                  <span class="scheme-label">Intensidad circuito (<em>I<sub>b</sub></em>)</span>
+                  <input id="ib" type="text" inputmode="decimal" class="scheme-input" placeholder="0">
+                  <small id="ibHint" class="scheme-hint">Máx. recomendado: -</small>
+                </div>
+              </div>
+              <p id="schemeEstado" class="scheme-status"></p>
+            </div>
+
+            <div class="result-box">
+              <p class="result-line">Fusible comercial recomendado: <strong><span id="fusibleResultado">-</span></strong></p>
+              <p class="result-line">Sección: <strong><span id="seccionResultado">-</span></strong> · Diámetro tubo: <strong><span id="diametroTuboResultado">-</span></strong></p>
+              <p class="result-line">Verificación: <strong><span id="verificacion">-</span></strong></p>
+            </div>
+
+            <section id="fusibleWorkspaceCard" class="fusible-workspace-card" aria-label="Trabajo guardado">
+              <div class="fusible-workspace-head">
+                <div>
+                  <h3>Trabajo guardado</h3>
+                  <p id="fusibleWorkspaceMeta" class="practice-help">Guarda escenarios y calculos de Fusible en tu cuenta.</p>
+                </div>
+              </div>
+
+              <p id="fusibleGuestHint" class="practice-help hidden">
+                Inicia sesion para guardar y reabrir tus trabajos.
+                <a href="{{ url_for('login', next=request.path) }}">Entrar ahora</a>
+              </p>
+
+              <div id="fusibleWorkspaceActions" class="hidden">
+                <div class="fusible-project-row">
+                  <select id="fusibleProjectSelect" class="input-full">
+                    <option value="">Sin proyecto</option>
+                  </select>
+                  <button id="fusibleCreateProjectBtn" type="button" class="fusible-secondary-btn">Nuevo proyecto</button>
+                </div>
+
+                <div class="fusible-save-name-row">
+                  <input id="fusibleSaveName" type="text" class="input-full" maxlength="160" placeholder="Ej. LGA portal principal">
+                </div>
+
+                <div class="fusible-save-buttons">
+                  <button id="fusibleSaveScenarioBtn" type="button" class="fusible-secondary-btn">Guardar escenario</button>
+                  <button id="fusibleSaveCalculationBtn" type="button" class="fusible-secondary-btn is-strong">Guardar calculo</button>
+                </div>
+
+                <p id="fusibleSaveStatus" class="practice-help hidden"></p>
+
+                <div class="fusible-saved-grid">
+                  <section class="fusible-saved-panel" aria-label="Escenarios guardados">
+                    <div class="fusible-saved-panel-head">
+                      <h4>Escenarios</h4>
+                      <span class="fusible-saved-caption">Estado listo para recalcular</span>
+                    </div>
+                    <div id="fusibleScenarioList" class="fusible-saved-list"></div>
+                    <p id="fusibleScenarioEmpty" class="fusible-saved-empty">Todavia no tienes escenarios guardados.</p>
+                  </section>
+
+                  <section class="fusible-saved-panel" aria-label="Calculos guardados">
+                    <div class="fusible-saved-panel-head">
+                      <h4>Calculos</h4>
+                      <span class="fusible-saved-caption">Entrada + resultado</span>
+                    </div>
+                    <div id="fusibleCalculationList" class="fusible-saved-list"></div>
+                    <p id="fusibleCalculationEmpty" class="fusible-saved-empty">Todavia no tienes calculos guardados.</p>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="content-card fuse-table-card">
+          <div class="card-inner fuse-table-inner">
+            <div class="title-row">
+              <h2>Tablas de referencia</h2>
+            </div>
+            <div class="fuse-table-frame" aria-label="Tabla de intensidades maximas admisibles">
+              <div class="fuse-top-note">Tablas simplificadas Anexo C, de la norma actualmente vigente UNE-HD 60.364-5-52</div>
+              <table class="fuse-met-table">
+                <colgroup>
+                  <col class="fuse-col-left">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" class="met-col-title">Metodo de instalacion</th>
+                    <th scope="col" colspan="18">Numero de conductores cargados y tipo de aislamiento</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">A1</th>
+                    <td></td><td>3x<br>PVC</td><td>2x<br>PVC</td><td></td><td></td><td></td><td>3x<br>XLPE</td><td>2x<br>XLPE</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">A2</th>
+                    <td>3x<br>PVC</td><td>2x<br>PVC</td><td></td><td></td><td>3x<br>XLPE</td><td></td><td>2x<br>XLPE</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">B1</th>
+                    <td></td><td></td><td></td><td>3x<br>PVC</td><td></td><td>2x<br>PVC</td><td></td><td></td><td></td><td>3x<br>XLPE</td><td></td><td></td><td></td><td>2x<br>XLPE</td><td></td><td></td><td></td><td></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">B2</th>
+                    <td></td><td></td><td>3x<br>PVC</td><td>2x<br>PVC</td><td></td><td></td><td></td><td>3x<br>XLPE</td><td></td><td>2x<br>XLPE</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C</th>
+                    <td></td><td></td><td></td><td></td><td></td><td>3x<br>PVC</td><td></td><td></td><td>2x<br>PVC</td><td></td><td>3x<br>XLPE</td><td></td><td></td><td></td><td>2x<br>XLPE</td><td></td><td></td><td></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="d12-cell">D1/D2</th>
+                    <td colspan="18" class="d12-ref">Ver Tabla D1/D2 (Tabla 4: C-52-2 bis)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">E</th>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td>3x<br>PVC</td><td></td><td></td><td>2x<br>PVC</td><td></td><td></td><td>3x<br>XLPE</td><td></td><td>2x<br>XLPE</td><td></td><td></td><td></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">F</th>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3x<br>PVC</td><td></td><td></td><td>2x<br>PVC</td><td></td><td></td><td>3x<br>XLPE</td><td></td><td>2x<br>XLPE</td><td></td><td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <button
+                id="fuseCuToggle"
+                type="button"
+                class="fuse-table-caption fuse-table-toggle"
+                aria-expanded="false"
+                aria-controls="fuseCuDrawer"
+              >
+                <span class="fuse-toggle-label">INTENSIDADES MAXIMAS ADMISIBLES (A) <span class="fuse-cobre-tag">COBRE</span></span>
+                <span class="fuse-toggle-action" data-open-text="Ocultar tabla" data-closed-text="Mostrar tabla">Mostrar tabla</span>
+                <span class="fuse-table-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div id="fuseCuDrawer" class="fuse-drawer" aria-hidden="true">
+              <table class="fuse-int-table">
+                <colgroup>
+                  <col class="fuse-col-left">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" class="seccion-col">Seccion<br>mm<sup>2</sup></th>
+                    <th scope="col">2</th>
+                    <th scope="col">3</th>
+                    <th scope="col">4</th>
+                    <th scope="col">5a</th>
+                    <th scope="col">5b</th>
+                    <th scope="col">6a</th>
+                    <th scope="col">6b</th>
+                    <th scope="col">7a</th>
+                    <th scope="col">7b</th>
+                    <th scope="col">8a</th>
+                    <th scope="col">8b</th>
+                    <th scope="col">9a</th>
+                    <th scope="col">9b</th>
+                    <th scope="col">10a</th>
+                    <th scope="col">10b</th>
+                    <th scope="col">11</th>
+                    <th scope="col">12</th>
+                    <th scope="col">13</th>
+                  </tr>
+                </thead>
+                <tbody class="cobre-body">
+                  <tr><th scope="row">1,5</th><td>11</td><td>11,5</td><td>12,5</td><td>13,5</td><td>14</td><td>14,5</td><td>15,5</td><td>16</td><td>16,5</td><td>17</td><td>17,5</td><td>19</td><td>20</td><td>20</td><td>20</td><td>21</td><td>23</td><td>--</td></tr>
+                  <tr><th scope="row">2,5</th><td>15</td><td>15,5</td><td>17</td><td>18</td><td>19</td><td>20</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>26</td><td>27</td><td>26</td><td>28</td><td>30</td><td>32</td><td>--</td></tr>
+                  <tr><th scope="row">4</th><td>20</td><td>20</td><td>22</td><td>24</td><td>25</td><td>26</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>34</td><td>36</td><td>36</td><td>38</td><td>40</td><td>44</td><td>--</td></tr>
+                  <tr><th scope="row">6</th><td>25</td><td>26</td><td>29</td><td>31</td><td>32</td><td>34</td><td>36</td><td>37</td><td>39</td><td>40</td><td>41</td><td>44</td><td>46</td><td>46</td><td>49</td><td>52</td><td>57</td><td>--</td></tr>
+                  <tr><th scope="row">10</th><td>33</td><td>36</td><td>40</td><td>43</td><td>45</td><td>46</td><td>49</td><td>52</td><td>54</td><td>54</td><td>57</td><td>60</td><td>63</td><td>65</td><td>68</td><td>72</td><td>78</td><td>--</td></tr>
+                  <tr><th scope="row">16</th><td>45</td><td>48</td><td>53</td><td>59</td><td>61</td><td>63</td><td>66</td><td>69</td><td>72</td><td>73</td><td>77</td><td>81</td><td>85</td><td>87</td><td>91</td><td>97</td><td>104</td><td>--</td></tr>
+                  <tr><th scope="row">25</th><td>59</td><td>63</td><td>69</td><td>77</td><td>80</td><td>82</td><td>86</td><td>87</td><td>91</td><td>95</td><td>100</td><td>103</td><td>108</td><td>110</td><td>115</td><td>122</td><td>135</td><td>146</td></tr>
+                  <tr><th scope="row">35</th><td>--</td><td>--</td><td>--</td><td>95</td><td>100</td><td>101</td><td>106</td><td>109</td><td>114</td><td>119</td><td>124</td><td>127</td><td>133</td><td>137</td><td>143</td><td>153</td><td>168</td><td>182</td></tr>
+                  <tr><th scope="row">50</th><td>--</td><td>--</td><td>--</td><td>116</td><td>121</td><td>122</td><td>128</td><td>133</td><td>139</td><td>145</td><td>151</td><td>155</td><td>162</td><td>167</td><td>174</td><td>188</td><td>204</td><td>220</td></tr>
+                  <tr><th scope="row">70</th><td>--</td><td>--</td><td>--</td><td>148</td><td>155</td><td>155</td><td>162</td><td>170</td><td>178</td><td>185</td><td>193</td><td>199</td><td>208</td><td>214</td><td>223</td><td>243</td><td>262</td><td>282</td></tr>
+                  <tr><th scope="row">95</th><td>--</td><td>--</td><td>--</td><td>180</td><td>188</td><td>187</td><td>196</td><td>207</td><td>216</td><td>224</td><td>234</td><td>241</td><td>252</td><td>259</td><td>271</td><td>298</td><td>320</td><td>343</td></tr>
+                  <tr><th scope="row">120</th><td>--</td><td>--</td><td>--</td><td>207</td><td>217</td><td>216</td><td>226</td><td>240</td><td>251</td><td>260</td><td>272</td><td>280</td><td>293</td><td>301</td><td>314</td><td>350</td><td>373</td><td>397</td></tr>
+                  <tr><th scope="row">150</th><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>247</td><td>259</td><td>276</td><td>289</td><td>299</td><td>313</td><td>322</td><td>337</td><td>343</td><td>359</td><td>401</td><td>430</td><td>458</td></tr>
+                  <tr><th scope="row">185</th><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>281</td><td>294</td><td>314</td><td>329</td><td>341</td><td>356</td><td>368</td><td>385</td><td>391</td><td>409</td><td>460</td><td>493</td><td>523</td></tr>
+                  <tr><th scope="row">240</th><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>330</td><td>345</td><td>368</td><td>385</td><td>401</td><td>419</td><td>435</td><td>455</td><td>468</td><td>489</td><td>545</td><td>583</td><td>617</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <div id="fusePoint3CuSlot" class="fuse-point3-slot"></div>
+
+              <button
+                id="fuseAlToggle"
+                type="button"
+                class="fuse-table-caption fuse-table-caption-al fuse-table-toggle"
+                aria-expanded="false"
+                aria-controls="fuseAlDrawer"
+              >
+                <span class="fuse-toggle-label">INTENSIDADES MAXIMAS ADMISIBLES (A) <span class="fuse-al-tag">ALUMINIO</span></span>
+                <span class="fuse-toggle-action" data-open-text="Ocultar tabla" data-closed-text="Mostrar tabla">Mostrar tabla</span>
+                <span class="fuse-table-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div id="fuseAlDrawer" class="fuse-drawer" aria-hidden="true">
+              <table class="fuse-int-table fuse-int-table-al">
+                <colgroup>
+                  <col class="fuse-col-left">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                  <col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col"><col class="fuse-col">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" class="seccion-col">Seccion<br>mm<sup>2</sup></th>
+                    <th scope="col">2</th>
+                    <th scope="col">3</th>
+                    <th scope="col">4</th>
+                    <th scope="col">5a</th>
+                    <th scope="col">5b</th>
+                    <th scope="col">6a</th>
+                    <th scope="col">6b</th>
+                    <th scope="col">7a</th>
+                    <th scope="col">7b</th>
+                    <th scope="col">8a</th>
+                    <th scope="col">8b</th>
+                    <th scope="col">9a</th>
+                    <th scope="col">9b</th>
+                    <th scope="col">10a</th>
+                    <th scope="col">10b</th>
+                    <th scope="col">11</th>
+                    <th scope="col">12</th>
+                    <th scope="col">13</th>
+                  </tr>
+                </thead>
+                <tbody class="aluminio-body">
+                  <tr><th scope="row">2,5</th><td>11,5</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>16,5</td><td>17</td><td>17,5</td><td>18</td><td>19</td><td>20</td><td>20</td><td>20</td><td>21</td><td>23</td><td>25</td><td>--</td></tr>
+                  <tr><th scope="row">4</th><td>15</td><td>16</td><td>17</td><td>19</td><td>20</td><td>21</td><td>22</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>28</td><td>27</td><td>29</td><td>31</td><td>34</td><td>--</td></tr>
+                  <tr><th scope="row">6</th><td>20</td><td>20</td><td>22</td><td>24</td><td>25</td><td>27</td><td>29</td><td>28</td><td>30</td><td>31</td><td>32</td><td>33</td><td>35</td><td>36</td><td>38</td><td>40</td><td>44</td><td>--</td></tr>
+                  <tr><th scope="row">10</th><td>26</td><td>27</td><td>31</td><td>33</td><td>35</td><td>38</td><td>40</td><td>40</td><td>41</td><td>42</td><td>44</td><td>46</td><td>49</td><td>50</td><td>52</td><td>56</td><td>60</td><td>--</td></tr>
+                  <tr><th scope="row">16</th><td>35</td><td>37</td><td>41</td><td>46</td><td>48</td><td>50</td><td>52</td><td>53</td><td>55</td><td>57</td><td>60</td><td>63</td><td>66</td><td>66</td><td>70</td><td>76</td><td>82</td><td>--</td></tr>
+                  <tr><th scope="row">25</th><td>46</td><td>49</td><td>54</td><td>60</td><td>63</td><td>63</td><td>66</td><td>67</td><td>70</td><td>72</td><td>75</td><td>78</td><td>81</td><td>84</td><td>88</td><td>91</td><td>98</td><td>110</td></tr>
+                  <tr><th scope="row">35</th><td>--</td><td>--</td><td>--</td><td>74</td><td>78</td><td>78</td><td>81</td><td>83</td><td>87</td><td>89</td><td>93</td><td>97</td><td>101</td><td>104</td><td>109</td><td>114</td><td>122</td><td>136</td></tr>
+                  <tr><th scope="row">50</th><td>--</td><td>--</td><td>--</td><td>90</td><td>94</td><td>95</td><td>100</td><td>101</td><td>106</td><td>108</td><td>113</td><td>118</td><td>123</td><td>127</td><td>132</td><td>140</td><td>149</td><td>167</td></tr>
+                  <tr><th scope="row">70</th><td>--</td><td>--</td><td>--</td><td>115</td><td>121</td><td>121</td><td>127</td><td>130</td><td>136</td><td>139</td><td>145</td><td>151</td><td>158</td><td>162</td><td>170</td><td>180</td><td>192</td><td>215</td></tr>
+                  <tr><th scope="row">95</th><td>--</td><td>--</td><td>--</td><td>140</td><td>146</td><td>147</td><td>154</td><td>159</td><td>166</td><td>169</td><td>177</td><td>183</td><td>192</td><td>197</td><td>206</td><td>219</td><td>233</td><td>262</td></tr>
+                  <tr><th scope="row">120</th><td>--</td><td>--</td><td>--</td><td>161</td><td>169</td><td>171</td><td>179</td><td>184</td><td>192</td><td>196</td><td>205</td><td>213</td><td>222</td><td>228</td><td>239</td><td>254</td><td>273</td><td>306</td></tr>
+                  <tr><th scope="row">150</th><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>196</td><td>205</td><td>213</td><td>222</td><td>227</td><td>237</td><td>246</td><td>257</td><td>264</td><td>276</td><td>294</td><td>314</td><td>353</td></tr>
+                  <tr><th scope="row">185</th><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>222</td><td>232</td><td>243</td><td>254</td><td>259</td><td>271</td><td>281</td><td>293</td><td>301</td><td>315</td><td>337</td><td>361</td><td>406</td></tr>
+                  <tr><th scope="row">240</th><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>261</td><td>273</td><td>287</td><td>300</td><td>306</td><td>320</td><td>332</td><td>347</td><td>355</td><td>372</td><td>399</td><td>427</td><td>482</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <div id="fusePoint3AlSlot" class="fuse-point3-slot"></div>
+
+              <div class="fuse-d12-section" aria-label="Tabla D1 D2 para cables enterrados">
+                <p id="fusePoint3Legend" class="fuse-d12-title fuse-d12-point3" hidden>
+                  <span class="fuse-d12-badge">3</span>
+                  <span class="fuse-d12-title-mark">Tabla C-52-1 bis -- UNE-HD 60.364-5-52.</span>
+                  I. admisible (A) para cables no enterrados. T&ordf; amb.
+                  <span class="fuse-d12-temp">40 &deg;C</span> en el aire.
+                </p>
+
+                <button
+                  id="fuseD12Toggle"
+                  type="button"
+                  class="fuse-table-caption fuse-table-toggle fuse-d12-main-toggle"
+                  aria-expanded="false"
+                  aria-controls="fuseD12Drawer"
+                >
+                  <span class="fuse-toggle-label">
+                    D1/D2 - Cables enterrados
+                    <span class="fuse-d12-cobre">COBRE</span>/<span class="fuse-d12-aluminio">ALUMINIO</span>
+                  </span>
+                  <span class="fuse-toggle-action" data-open-text="Ocultar tabla" data-closed-text="Mostrar tabla">Mostrar tabla</span>
+                  <span class="fuse-table-chevron" aria-hidden="true">▼</span>
+                </button>
+
+                <div id="fuseD12Drawer" class="fuse-drawer fuse-d12-drawer" aria-hidden="true">
+
+                <table class="fuse-d12-table">
+                  <thead>
+                    <tr>
+                      <th class="d12-head d12-head-code">D1 / D2</th>
+                      <th class="d12-head d12-head-seccion">Seccion (mm<sup>2</sup>)</th>
+                      <th class="d12-head d12-head-num d12-red">6</th>
+                      <th class="d12-head d12-head-num">10</th>
+                      <th class="d12-head d12-head-num d12-red">16</th>
+                      <th class="d12-head d12-head-num">25</th>
+                      <th class="d12-head d12-head-num">35</th>
+                      <th class="d12-head d12-head-num">50</th>
+                      <th class="d12-head d12-head-num">70</th>
+                      <th class="d12-head d12-head-num">95</th>
+                      <th class="d12-head d12-head-num">120</th>
+                      <th class="d12-head d12-head-num">150</th>
+                      <th class="d12-head d12-head-num">185</th>
+                      <th class="d12-head d12-head-num">240</th>
+                      <th class="d12-head d12-head-num">300</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="d12-cu-row-a">
+                      <th class="d12-metal-cu" rowspan="4">Cu</th>
+                      <th class="d12-type">2 PVC</th>
+                      <td>44</td><td>59</td><td>76</td><td>98</td><td>118</td><td>140</td><td>173</td><td>205</td><td>233</td><td>264</td><td>296</td><td>342</td><td>387</td>
+                    </tr>
+                    <tr class="d12-cu-row-b">
+                      <th class="d12-type">3 PVC</th>
+                      <td>37</td><td>49</td><td>63</td><td>81</td><td>97</td><td>115</td><td>143</td><td>170</td><td>192</td><td>218</td><td>245</td><td>282</td><td>319</td>
+                    </tr>
+                    <tr class="d12-cu-row-a">
+                      <th class="d12-type">2 XLPE</th>
+                      <td>53</td><td>70</td><td>91</td><td>116</td><td>140</td><td>166</td><td>204</td><td>241</td><td>275</td><td>311</td><td>348</td><td>402</td><td>455</td>
+                    </tr>
+                    <tr class="d12-cu-row-b">
+                      <th class="d12-type">3 XLPE</th>
+                      <td>44</td><td>58</td><td>75</td><td>96</td><td>117</td><td>138</td><td>170</td><td>202</td><td>230</td><td>260</td><td>291</td><td>336</td><td>380</td>
+                    </tr>
+                    <tr class="d12-al-row-a">
+                      <th class="d12-metal-al" rowspan="2">Al</th>
+                      <th class="d12-type">2 XLPE</th>
+                      <td class="d12-empty"></td><td class="d12-empty"></td><td>70</td><td>89</td><td>107</td><td>126</td><td>156</td><td>185</td><td>211</td><td>239</td><td>267</td><td>309</td><td>349</td>
+                    </tr>
+                    <tr class="d12-al-row-b">
+                      <th class="d12-type">3 XLPE</th>
+                      <td class="d12-empty"></td><td class="d12-empty"></td><td>58</td><td>74</td><td>90</td><td>107</td><td>132</td><td>157</td><td>178</td><td>201</td><td>226</td><td>261</td><td>295</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <p class="fuse-d12-note">
+                  Resistividad termica del terreno: <strong class="d12-note-red">2,5 K&middot;m/W.</strong>
+                  Temperatura del terreno: <strong>25 &deg;C.</strong> Profundidad de instalacion: <strong>0,70 m.</strong>
+                </p>
+                <p class="fuse-d12-note">
+                  <strong class="d12-note-red">Seccion minima</strong> en instalacion enterrada segun ITC-BT-07:
+                  <strong>6 mm<sup>2</sup></strong> (Cu); <strong>16 mm<sup>2</sup></strong> (Al)
+                </p>
+
+                <p class="fuse-d12-title fuse-d12-title-next">
+                  <span class="fuse-d12-badge">4</span>
+                  <span class="fuse-d12-title-mark">Tabla C-52-2 bis -- UNE-HD 60.364-5-52.</span>
+                  I. admisible (A) para cables enterrados. T&ordf; amb.
+                  <span class="fuse-d12-temp">25 &deg;C</span> en el terreno.
+                </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='fusible.js') }}" defer></script>
+{% endblock %}
+
+

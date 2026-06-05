@@ -1,0 +1,211 @@
+{% extends "layout_card.html" %}
+
+{% block title %}Cortocircuito{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='stylecortocircuito.css') }}">
+<meta name="theme-color" content="#2563eb">
+{% endblock %}
+
+{% block header %}
+<div class="card-header bt10-header">
+  <div class="bt10-title-wrap">
+    <span class="bt10-bolt" aria-hidden="true"></span>
+    <div class="bt10-title-block">
+      <h1>Cortocircuito</h1>
+      <p class="bt10-title-meta">ITC-BT-22</p>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="btn-volver">&larr; Volver</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="vertical-slider">
+  <section class="vertical-page">
+    <div class="content-wrapper">
+      <div class="cards-row">
+        <div class="content-card">
+          <div class="card-inner cortocircuito-inner">
+            <div class="grid-2 top-selects">
+              <div class="form-group full-width">
+                <label for="metodoIcc">Método de cálculo</label>
+                <select id="metodoIcc" class="input-full">
+                  <option value="scc">Por potencia de cortocircuito (Scc)</option>
+                  <option value="zeq">Por impedancia equivalente (Zeq)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="sistemaIcc">Sistema</label>
+                <select id="sistemaIcc" class="input-full">
+                  <option value="tri">Trifásico</option>
+                  <option value="mono">Monofásico</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <h3>Fórmula utilizada</h3>
+              <div class="formula-layout">
+                <div class="formula-stack">
+                  <div id="formulaIcc" class="formula-text"></div>
+                  <div class="formula-legend" aria-label="Leyenda de la fórmula">
+                    <p><strong>Icc</strong>: Corriente de cortocircuito (A)</p>
+                    <p><strong>Scc</strong>: Potencia de cortocircuito (VA)</p>
+                    <p><strong>U</strong>: Tensión del sistema (V)</p>
+                    <p><strong>Zeq</strong>: Impedancia equivalente (ohm)</p>
+                    <p><strong>√3</strong>: 1,73 (trifásico)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Tu cálculo</h3>
+              <div class="formula-practice">
+                <p class="practice-help">
+                  Introduce los datos en cada símbolo y calcula Icc.
+                </p>
+
+                <div id="bloqueScc" class="math-block">
+                  <div class="math-line">
+                    <span class="math-label">Icc =</span>
+                    <span class="formula-frac">
+                      <span class="num">
+                        <span class="practice-term">
+                          <span class="symbol">Scc</span>
+                          <input id="sccValor" type="text" inputmode="decimal" class="term-input-inline" placeholder="500">
+                          <select id="sccUnidad" class="term-select-inline">
+                            <option value="kva">kVA</option>
+                            <option value="mva">MVA</option>
+                          </select>
+                        </span>
+                      </span>
+                      <span class="den tri-only">
+                        <span class="practice-term">
+                          <span class="symbol">√3 · U</span>
+                          <input id="tensionIccScc" type="text" inputmode="decimal" class="term-input-inline" placeholder="400">
+                        </span>
+                      </span>
+                      <span class="den mono-only hidden">
+                        <span class="practice-term">
+                          <span class="symbol">U</span>
+                          <input id="tensionIccSccMono" type="text" inputmode="decimal" class="term-input-inline" placeholder="230">
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
+
+                <div id="bloqueZeq" class="math-block hidden">
+                  <div class="math-line">
+                    <span class="math-label">Icc =</span>
+                    <span class="formula-frac">
+                      <span class="num">
+                        <span class="practice-term">
+                          <span class="symbol">U</span>
+                          <input id="tensionIccZeq" type="text" inputmode="decimal" class="term-input-inline" placeholder="400">
+                        </span>
+                      </span>
+                      <span class="den tri-only">
+                        <span class="practice-term">
+                          <span class="symbol">√3 · Zeq</span>
+                          <input id="zeqValor" type="text" inputmode="decimal" class="term-input-inline" placeholder="0,08">
+                          <select id="zeqUnidad" class="term-select-inline">
+                            <option value="ohm">ohm</option>
+                            <option value="mohm">mohm</option>
+                          </select>
+                        </span>
+                      </span>
+                      <span class="den mono-only hidden">
+                        <span class="practice-term">
+                          <span class="symbol">Zeq</span>
+                          <input id="zeqValorMono" type="text" inputmode="decimal" class="term-input-inline" placeholder="0,08">
+                          <select id="zeqUnidadMono" class="term-select-inline">
+                            <option value="ohm">ohm</option>
+                            <option value="mohm">mohm</option>
+                          </select>
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <p class="resultado-principal">
+              Corriente de cortocircuito:
+              <strong><span id="resultadoIcc">0</span></strong>
+            </p>
+            <p class="result-sub"><span id="resultadoIccA">0 A</span></p>
+
+            <div class="detail-card">
+              <h3>Detalle del cálculo</h3>
+              <div id="detalleIcc" class="explicacion-box"></div>
+            </div>
+
+            <section id="iccWorkspaceCard" class="icc-workspace-card" aria-label="Trabajo guardado">
+              <div class="icc-workspace-head">
+                <div>
+                  <h3>Trabajo guardado</h3>
+                  <p id="iccWorkspaceMeta" class="practice-help">Guarda escenarios y calculos de Cortocircuito en tu cuenta.</p>
+                </div>
+              </div>
+
+              <p id="iccGuestHint" class="practice-help hidden">
+                Inicia sesion para guardar y reabrir tus trabajos.
+                <a href="{{ url_for('login', next=request.path) }}">Entrar ahora</a>
+              </p>
+
+              <div id="iccWorkspaceActions" class="hidden">
+                <div class="icc-project-row">
+                  <select id="iccProjectSelect" class="input-full">
+                    <option value="">Sin proyecto</option>
+                  </select>
+                  <button id="iccCreateProjectBtn" type="button" class="icc-secondary-btn">Nuevo proyecto</button>
+                </div>
+
+                <div class="icc-save-name-row">
+                  <input id="iccSaveName" type="text" class="input-full" maxlength="160" placeholder="Ej. Acometida cuadro general">
+                </div>
+
+                <div class="icc-save-buttons">
+                  <button id="iccSaveScenarioBtn" type="button" class="icc-secondary-btn">Guardar escenario</button>
+                  <button id="iccSaveCalculationBtn" type="button" class="icc-secondary-btn is-strong">Guardar calculo</button>
+                </div>
+
+                <p id="iccSaveStatus" class="practice-help hidden"></p>
+
+                <div class="icc-saved-grid">
+                  <section class="icc-saved-panel" aria-label="Escenarios guardados">
+                    <div class="icc-saved-panel-head">
+                      <h4>Escenarios</h4>
+                      <span class="icc-saved-caption">Estado listo para recalcular</span>
+                    </div>
+                    <div id="iccScenarioList" class="icc-saved-list"></div>
+                    <p id="iccScenarioEmpty" class="icc-saved-empty">Todavia no tienes escenarios guardados.</p>
+                  </section>
+
+                  <section class="icc-saved-panel" aria-label="Calculos guardados">
+                    <div class="icc-saved-panel-head">
+                      <h4>Calculos</h4>
+                      <span class="icc-saved-caption">Entrada + resultado</span>
+                    </div>
+                    <div id="iccCalculationList" class="icc-saved-list"></div>
+                    <p id="iccCalculationEmpty" class="icc-saved-empty">Todavia no tienes calculos guardados.</p>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='cortocircuito.js') }}?v=cortocircuito-workspace-1" defer></script>
+{% endblock %}

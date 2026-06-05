@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas REBT</title>
+    <link rel="icon" type="image/svg+xml" href="static/media/app-icon-bolt.svg">
+    <link rel="shortcut icon" href="static/media/app-icon-bolt.svg">
+    <link rel="apple-touch-icon" href="static/media/app-icon-bolt.svg">
+    <link rel="manifest" href="static/site.webmanifest">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rebt_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="header">
+    <h1>Herramientas REBT - Baja Tension</h1>
+    <p>Calculadoras tecnicas segun el Reglamento Electrotecnico de Baja Tension.</p>
+
+    
+    <div class="header-user">
+        <span class="header-user-name">Sesion: offline</span>
+        <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <button type="submit" class="logout-btn">Cerrar sesion</button>
+        </form>
+    </div>
+    
+</header>
+
+<main>
+    <section id="catalogCardGrid" class="card-grid catalog-card-grid" aria-live="polite"></section>
+
+    <details class="home-section home-drawer home-quick-drawer">
+        <summary class="home-drawer-summary">
+            <span class="section-kicker">Acceso rapido</span>
+            <div class="section-copy">
+                <h2>Recientes y favoritos</h2>
+                <p>Si quieres retomar algo rapido, aqui tienes lo ultimo que abriste y lo que hayas fijado como favorito.</p>
+            </div>
+        </summary>
+
+        <div class="home-drawer-body">
+            <div class="quick-access-grid">
+                <section class="quick-access-panel" aria-labelledby="quickRecentTitle">
+                    <div class="quick-access-head">
+                        <h3 id="quickRecentTitle">Recientes</h3>
+                        <p>Vuelve a una herramienta sin buscarla otra vez.</p>
+                    </div>
+                    <div id="quickRecentList" class="quick-access-list"></div>
+                    <p id="quickRecentEmpty" class="quick-access-empty">Todavia no hay herramientas recientes en este dispositivo o sesion.</p>
+                </section>
+
+                <section class="quick-access-panel" aria-labelledby="quickFavoriteTitle">
+                    <div class="quick-access-head">
+                        <h3 id="quickFavoriteTitle">Favoritos</h3>
+                        <p>Tus herramientas de uso frecuente, en un solo sitio.</p>
+                    </div>
+                    <div id="quickFavoriteList" class="quick-access-list"></div>
+                    <p id="quickFavoriteEmpty" class="quick-access-empty">Todavia no has fijado favoritos. Usa el boton "Guardar favorito" dentro de una herramienta.</p>
+                </section>
+            </div>
+        </div>
+    </details>
+</main>
+
+<nav class="bottom-bar" aria-label="Navegacion inferior">
+    <a href="index.html" class="bottom-item active" aria-current="page">
+        <img src="static/media/home-blue.svg" alt="" aria-hidden="true" class="nav-icon">
+        <span>Inicio</span>
+    </a>
+    <a href="KPS6010.html" class="bottom-item">
+        <img src="static/media/tester-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+        <span>Simulador</span>
+    </a>
+    
+    <a href="Ajustes.html" class="bottom-item account-entry-auth">
+        <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+        <span>Ajustes</span>
+    </a>
+    
+    <a href="login.html" class="bottom-item account-entry-guest">
+        <img src="static/media/settings-gray.svg" alt="" aria-hidden="true" class="nav-icon">
+        <span>Entrar</span>
+    </a>
+    
+</nav>
+
+<script src="static/theme.js" defer></script>
+<script src="static/tool-catalog.js" defer></script>
+<script src="static/home-catalog.js?v=20260521a" defer></script>
+<script src="static/tool-access.js" defer></script>
+<script src="static/offline-auth.js" defer></script>
+</body>
+</html>
